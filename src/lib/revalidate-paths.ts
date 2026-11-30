@@ -10,7 +10,8 @@ export function profilePaths(
   footprints: { slug: string; niches: string[]; region_slug: string | null }[],
   spheres: string[]
 ): string[] {
-  const paths = new Set<string>(['/'])
+  // Sākumlapa un lapas "Mentori Latvijā" un "Kouči Latvijā" rāda visus
+  const paths = new Set<string>(['/', '/mentori', '/kouci'])
   for (const f of footprints) {
     if (SAFE.test(f.slug)) paths.add(`/${f.slug}`)
     for (const niche of f.niches) {

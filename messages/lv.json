@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "title": "Mentori, kouči, privātskolotāji, kursi un retrīti — MentorMe.lv",
+    "title": "Mentori un kouči Latvijā, privātskolotāji un kursi — MentorMe.lv",
     "description": "Atrodi mentoru, kouču, privātskolotāju vai meistaru Rīgā un visā Latvijā. Biznesa koučings, privātstundas, kursi, meistarklases un retrīti. Bez komisijas.",
     "keywords": "mentors, mentorings, koučs, koučings, biznesa koučs, biznesa mentors, dzīves koučs, vadītāju koučings, privātskolotājs, privātstundas, skolotājs, pasniedzējs, kursi, meistarklases, retrīti, konsultācijas, apmācības, psihologs, mentors Rīgā, koučs Rīgā, mentori Latvijā"
   },
@@ -143,6 +143,8 @@
   "Footer": {
     "tagline": "Latvijas zināšanu un prasmju direktorija.",
     "addProfile": "Pievienot profilu",
+    "mentors": "Mentori Latvijā",
+    "coaches": "Kouči Latvijā",
     "contact": "Kontakti",
     "banners": "Baneri",
     "privacy": "Privātuma politika",
