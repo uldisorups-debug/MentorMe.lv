@@ -41,6 +41,7 @@ import { authErrorKey, passwordTooShort } from '../src/lib/auth-errors.ts'
 import { extractMetaTags, withoutMetaTags } from '../src/lib/site-code-meta.ts'
 import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
+import { matchesRole } from '../src/lib/role-match.ts'
 import { firstFitting, titleWithBrand, ogLocale } from '../src/lib/seo-title.ts'
 import {
   buildTopicIndex,
@@ -912,7 +913,7 @@ check(
 check(
   'profila lapas: pats, sākumlapa, tēmas, vieta, nozares',
   profilePaths([{ slug: 'inesestade', niches: ['kouc-bizness', 'bizness'], region_slug: 'riga' }], ['koucings', 'nauda']),
-  ['/', '/inesestade', '/tema/kouc-bizness', '/tema/bizness', '/vieta/riga', '/nozare/koucings', '/nozare/nauda']
+  ['/', '/mentori', '/kouci', '/inesestade', '/tema/kouc-bizness', '/tema/bizness', '/vieta/riga', '/nozare/koucings', '/nozare/nauda']
 )
 check(
   'vecā un jaunā adrese bez dublikātiem',
@@ -923,14 +924,14 @@ check(
     ],
     []
   ),
-  ['/', '/jauna', '/tema/finanses', '/veca', '/tema/karjera']
+  ['/', '/mentori', '/kouci', '/jauna', '/tema/finanses', '/veca', '/tema/karjera']
 )
 check(
   'bīstams slug netiek atsvaidzināts',
   profilePaths([{ slug: '../admin', niches: ['a/b'], region_slug: '' }], []),
-  ['/']
+  ['/', '/mentori', '/kouci']
 )
-check('latviešu burti slugā der', profilePaths([{ slug: 'x', niches: ['val-angļu'], region_slug: null }], []), ['/', '/x', '/tema/val-angļu'])
+check('latviešu burti slugā der', profilePaths([{ slug: 'x', niches: ['val-angļu'], region_slug: null }], []), ['/', '/mentori', '/kouci', '/x', '/tema/val-angļu'])
 check('iepriekšējais — nederīgs', parsePrevious('x'), null)
 check(
   'iepriekšējais — tēmas tikai virknes, līdz 10',
@@ -1014,6 +1015,15 @@ check('BUJ: bez sadaļas tukšs', extractFaq('## Cits\n\n**A?**\nB'), [])
   check('meklē: māksla nav MI', find('māksla'), ['c'])
   check('tukša tēma', emptyTopics('kokles', [{ value: 'kokle', label: 'Kokle' }], new Set()), ['Kokle'])
 }
+
+const roleBase = { niches: [] as string[], tagline: null as string | null, bio: null as string | null, is_background: false }
+check('loma: dzīves koučings ir koučs', matchesRole('kouci', { ...roleBase, niches: ['kouc-dzive'] }), true)
+check('loma: "ICF coach" virsrakstā ir koučs', matchesRole('kouci', { ...roleBase, tagline: 'ICF coach' }), true)
+check('loma: joga nav koučs', matchesRole('kouci', { ...roleBase, niches: ['joga'] }), false)
+check('loma: mentors aprakstā', matchesRole('mentori', { ...roleBase, bio: 'Esmu biznesa mentore.' }), true)
+check('loma: bizness ir mentors', matchesRole('mentori', { ...roleBase, niches: ['bizness'] }), true)
+check('loma: skropstas nav mentors', matchesRole('mentori', { ...roleBase, niches: ['skropstas'] }), false)
+check('loma: fona profils nekur', matchesRole('kouci', { ...roleBase, niches: ['kouc-dzive'], is_background: true }), false)
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
 process.exit(failed === 0 ? 0 : 1)

@@ -73,6 +73,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...entry('/', 'daily', 1, listsModified),
     ...entry('/blog', 'daily', 0.9, listsModified),
+    // Tikai latviski (teksts ir latviešu valodā), tāpēc viena adrese
+    { url: url(routing.defaultLocale, '/mentori'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: url(routing.defaultLocale, '/kouci'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
     ...entry('/ka-tas-darbojas', 'monthly', 0.7, staticModified),
     ...entry('/kontakti', 'monthly', 0.3, staticModified),
     ...entry('/baneri', 'monthly', 0.2, staticModified),

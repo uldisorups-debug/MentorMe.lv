@@ -57,6 +57,8 @@ export async function GET() {
 ## Galvenās lapas
 
 - [Visi profili ar filtriem](${SITE_URL}/)
+- [Mentori Latvijā](${SITE_URL}/mentori): biznesa, karjeras un vadības mentori
+- [Kouči Latvijā](${SITE_URL}/kouci): dzīves, biznesa, vadītāju un karjeras kouči
 - [Kā tas darbojas un biežākie jautājumi](${SITE_URL}/ka-tas-darbojas)
 - [Raksti](${SITE_URL}/blog)
 - [Pilns adrešu saraksts](${SITE_URL}/sitemap.xml)

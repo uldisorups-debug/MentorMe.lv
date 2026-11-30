@@ -1,6 +1,7 @@
 import type { CoachCardData } from '@/lib/coaches'
 import { createPublicClient } from '@/lib/supabase/public'
 import { loadTaxonomy } from '@/lib/taxonomy'
+import { matchesRole, type Role } from '@/lib/role-match'
 import {
   buildTopicIndex,
   coachMatches,
@@ -95,6 +96,51 @@ export async function loadTopicPage(
       kind === 'tema' ? slug : '',
     ).filter((r) => !children.some((c) => c.slug === r.slug)),
     children,
+    nicheNames: Object.fromEntries(taxonomy.groups.map((g) => [g.value, g.label])),
+    regionNames: Object.fromEntries(taxonomy.regions.map((r) => [r.value, r.label])),
+  }
+}
+
+export type RolePageData = {
+  coaches: CoachCardData[]
+  index: TopicIndex
+  nicheNames: Record<string, string>
+  regionNames: Record<string, string>
+}
+
+/**
+ * Lapa "Mentori Latvijā" vai "Kouči Latvijā": visi atbilstošie profili.
+ *
+ * Apraksts (bio) tiek nolasīts tikai atlasei ("mentors" var būt tikai
+ * aprakstā) un lapā netiek sūtīts tālāk.
+ */
+export async function loadRolePage(role: Role, locale: string): Promise<RolePageData> {
+  const supabase = createPublicClient()
+  const [{ data, error }, all, taxonomy] = await Promise.all([
+    supabase
+      .from('coach_profiles')
+      .select('id, tagline, bio, niches, is_background')
+      .eq('is_published', true)
+      .limit(1000),
+    loadPublishedCards(),
+    loadTaxonomy(locale),
+  ])
+  if (error) console.error('Neizdevās ielādēt profilus lapai', role, error.message)
+
+  const ids = new Set((data ?? []).filter((row) => matchesRole(role, row)).map((row) => row.id))
+  const coaches = all
+    .filter((coach) => ids.has(coach.id))
+    // Pārbaudītie un tie, kam ir atsauksmes, pirmie; tad jaunākie
+    .sort(
+      (a, b) =>
+        Number(b.is_verified) - Number(a.is_verified) ||
+        b.review_count - a.review_count ||
+        b.created_at.localeCompare(a.created_at)
+    )
+
+  return {
+    coaches,
+    index: buildTopicIndex(all, taxonomy),
     nicheNames: Object.fromEntries(taxonomy.groups.map((g) => [g.value, g.label])),
     regionNames: Object.fromEntries(taxonomy.regions.map((r) => [r.value, r.label])),
   }
