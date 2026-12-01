@@ -5,6 +5,7 @@ import { useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import { ExternalLink, Save } from 'lucide-react'
 import { AvatarUpload } from '@/components/dashboard/avatar-upload'
+import { cleanText } from '@/lib/linkify'
 import { ChipPicker } from '@/components/dashboard/chip-picker'
 import { useUnsavedGuard } from '@/components/dashboard/unsaved-guard'
 import {
@@ -316,7 +317,8 @@ export function ProfileEditor({
         slug: draft.slug.trim(),
         full_name: draft.full_name.trim(),
         tagline: draft.tagline.trim() || null,
-        bio: draft.bio.trim() || null,
+        // Bez neredzamām rakstzīmēm no telefona (rādās kā "OBJ")
+        bio: cleanText(draft.bio).trim() || null,
         /*
          * avatar_url te apzināti nav. Bildi profilā ieraksta pats
          * AvatarUpload uzreiz pēc augšupielādes. Ja to rakstītu arī

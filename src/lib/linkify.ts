@@ -11,6 +11,19 @@
 
 export type BioPart = { text: string } | { text: string; href: string }
 
+/*
+ * Neredzamas rakstzīmes, kas iekopējas no telefona vai Mac (saites
+ * priekšskatījuma vietā U+FFFC, vārdu savienotājs U+2060 u.c.). Pārlūks
+ * U+FFFC rāda kā kastīti "OBJ", un saitē tās padara adresi nederīgu.
+ * U+200D (ZWJ) te apzināti nav: tas savieno emocijzīmes (👩‍💻).
+ */
+const INVISIBLE = /[\u200B\u2060\uFEFF\uFFFC\uFFFD]/g
+
+/** Teksts bez neredzamajām rakstzīmēm. */
+export function cleanText(text: string): string {
+  return text.replace(INVISIBLE, '')
+}
+
 const TLDS = 'lv|com|eu|net|org|io|ee|lt|de|co|me|info|app|dev|uk|fi|se|no|pl'
 
 const URL_PATTERN = new RegExp(
@@ -36,7 +49,8 @@ export function toHref(raw: string): string | null {
   }
 }
 
-export function linkifyBio(text: string, maxLinks = MAX_BIO_LINKS): BioPart[] {
+export function linkifyBio(input: string, maxLinks = MAX_BIO_LINKS): BioPart[] {
+  const text = cleanText(input)
   const parts: BioPart[] = []
   let last = 0
   let links = 0

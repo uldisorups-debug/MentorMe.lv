@@ -26,7 +26,7 @@ import { assembleProfileDetails, qualificationKey } from '@/lib/coaches'
 import { loadCoachPage } from '@/lib/coach-profile'
 import { loadGroupNames, loadRegionName, loadSphereNames } from '@/lib/taxonomy'
 import { firstFitting, ogLocale } from '@/lib/seo-title'
-import { bioLinks, linkifyBio } from '@/lib/linkify'
+import { bioLinks, cleanText, linkifyBio } from '@/lib/linkify'
 import { SITE_URL } from '@/lib/supabase/config'
 import { jsonLdHtml } from '@/lib/json-ld'
 import { Link } from '@/i18n/navigation'
@@ -239,7 +239,7 @@ export default async function CoachProfilePage({
       name: coach.full_name,
       url: profileUrl,
       ...(coach.tagline ? { jobTitle: coach.tagline } : {}),
-      ...(coach.bio ? { description: coach.bio } : {}),
+      ...(coach.bio ? { description: cleanText(coach.bio) } : {}),
       /*
        * Pārbaudītam profilam: cilvēka paša vietne un profili citur. Google
        * un AI rīki tā sasaista šo profilu ar to pašu cilvēku citur tīklā.
@@ -423,7 +423,7 @@ export default async function CoachProfilePage({
                             part.text
                           )
                         )
-                      : paragraph}
+                      : cleanText(paragraph)}
                   </p>
                 ))}
               </div>

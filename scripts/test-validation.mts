@@ -42,7 +42,7 @@ import { extractMetaTags, withoutMetaTags } from '../src/lib/site-code-meta.ts'
 import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
-import { linkifyBio, bioLinks } from '../src/lib/linkify.ts'
+import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
 import { firstFitting, titleWithBrand, ogLocale } from '../src/lib/seo-title.ts'
 import {
   buildTopicIndex,
@@ -1039,6 +1039,13 @@ check('saite: lielie burti un www', bioLinks('IEBER.LV un www.linkedin.com/in/x'
 ])
 check('saite: e-pasts nav saite', bioLinks('Raksti info@vizmo.lv'), [])
 check('saite: javascript nav saite', bioLinks('javascript:alert(1)'), [])
+check('saite: neredzamās rakstzīmes aiz domēna (Anna)', linkifyBio('klājas. annalieckalnina.com\u2060\uFFFC'), [
+  { text: 'klājas. ' },
+  { text: 'annalieckalnina.com', href: 'https://annalieckalnina.com/' },
+])
+check('saite: neredzamās rakstzīmes aiz https', bioLinks('https://x.lv/a\uFFFC teksts'), ['https://x.lv/a'])
+check('teksts: OBJ rakstzīme pazūd', cleanText('a\uFFFCb\u200Bc'), 'abc')
+check('teksts: emocijzīme paliek vesela', cleanText('👩\u200D💻'), '👩\u200D💻')
 check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
 check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
 
