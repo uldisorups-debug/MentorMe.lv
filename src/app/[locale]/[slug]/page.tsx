@@ -26,6 +26,7 @@ import { assembleProfileDetails, qualificationKey } from '@/lib/coaches'
 import { loadCoachPage } from '@/lib/coach-profile'
 import { loadGroupNames, loadRegionName, loadSphereNames } from '@/lib/taxonomy'
 import { firstFitting, ogLocale } from '@/lib/seo-title'
+import { bioLinks, cleanText, linkifyBio } from '@/lib/linkify'
 import { SITE_URL } from '@/lib/supabase/config'
 import { jsonLdHtml } from '@/lib/json-ld'
 import { Link } from '@/i18n/navigation'
@@ -238,7 +239,14 @@ export default async function CoachProfilePage({
       name: coach.full_name,
       url: profileUrl,
       ...(coach.tagline ? { jobTitle: coach.tagline } : {}),
-      ...(coach.bio ? { description: coach.bio } : {}),
+      ...(coach.bio ? { description: cleanText(coach.bio) } : {}),
+      /*
+       * Pārbaudītam profilam: cilvēka paša vietne un profili citur. Google
+       * un AI rīki tā sasaista šo profilu ar to pašu cilvēku citur tīklā.
+       */
+      ...(coach.is_verified && coach.bio && bioLinks(coach.bio).length > 0
+        ? { sameAs: bioLinks(coach.bio) }
+        : {}),
       ...(coach.avatar_url ? { image: coach.avatar_url } : {}),
       /*
        * Gan konkrētās tēmas ("Biznesa koučings"), gan nozares
@@ -391,8 +399,32 @@ export default async function CoachProfilePage({
             <section>
               <h2 className="font-display text-2xl">{t('about')}</h2>
               <div className="mt-4 flex flex-col gap-4 leading-relaxed text-mist">
+                {/*
+                  Saites aprakstā ir klikšķināmas tikai pārbaudītiem profiliem
+                  (ķeksītis, ko liek administrators). Tad tās ir pilnvērtīgas
+                  saites: cilvēku esam pārbaudījuši. Nepārbaudītiem paliek
+                  teksts, lai reģistrēties tikai saites dēļ nebūtu jēgas.
+                */}
                 {coach.bio.split('\n\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
+                  <p key={index}>
+                    {coach.is_verified
+                      ? linkifyBio(paragraph).map((part, i) =>
+                          'href' in part ? (
+                            <a
+                              key={i}
+                              href={part.href}
+                              target="_blank"
+                              rel="noopener"
+                              className="break-words text-gold underline-offset-2 hover:underline"
+                            >
+                              {part.text}
+                            </a>
+                          ) : (
+                            part.text
+                          )
+                        )
+                      : cleanText(paragraph)}
+                  </p>
                 ))}
               </div>
             </section>
