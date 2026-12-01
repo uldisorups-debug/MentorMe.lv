@@ -42,6 +42,7 @@ import { extractMetaTags, withoutMetaTags } from '../src/lib/site-code-meta.ts'
 import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
+import { linkifyBio, bioLinks } from '../src/lib/linkify.ts'
 import { firstFitting, titleWithBrand, ogLocale } from '../src/lib/seo-title.ts'
 import {
   buildTopicIndex,
@@ -1024,6 +1025,22 @@ check('loma: mentors aprakstā', matchesRole('mentori', { ...roleBase, bio: 'Esm
 check('loma: bizness ir mentors', matchesRole('mentori', { ...roleBase, niches: ['bizness'] }), true)
 check('loma: skropstas nav mentors', matchesRole('mentori', { ...roleBase, niches: ['skropstas'] }), false)
 check('loma: fona profils nekur', matchesRole('kouci', { ...roleBase, niches: ['kouc-dzive'], is_background: true }), false)
+
+check('saite: https ar ceļu', linkifyBio('https://houseofdevi.lv/par-mums'), [
+  { text: 'https://houseofdevi.lv/par-mums', href: 'https://houseofdevi.lv/par-mums' },
+])
+check('saite: domēns bez prefiksa, punkts teikuma beigās', linkifyBio('Mana lapa annalieckalnina.com.'), [
+  { text: 'Mana lapa ' },
+  { text: 'annalieckalnina.com', href: 'https://annalieckalnina.com/' },
+  { text: '.' },
+])
+check('saite: lielie burti un www', bioLinks('IEBER.LV un www.linkedin.com/in/x'), [
+  'https://ieber.lv/', 'https://www.linkedin.com/in/x',
+])
+check('saite: e-pasts nav saite', bioLinks('Raksti info@vizmo.lv'), [])
+check('saite: javascript nav saite', bioLinks('javascript:alert(1)'), [])
+check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
+check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
 process.exit(failed === 0 ? 0 : 1)
