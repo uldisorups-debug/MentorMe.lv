@@ -43,7 +43,8 @@ import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
 import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
-import { firstFitting, titleWithBrand, ogLocale } from '../src/lib/seo-title.ts'
+import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib/seo-title.ts'
+import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic-seo.ts'
 import {
   buildTopicIndex,
   decodeSlug,
@@ -1048,6 +1049,28 @@ check('teksts: OBJ rakstzīme pazūd', cleanText('a\uFFFCb\u200Bc'), 'abc')
 check('teksts: emocijzīme paliek vesela', cleanText('👩\u200D💻'), '👩\u200D💻')
 check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
 check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
+
+console.log('Tēmu lapu atslēgvārdi')
+{
+  const dzive = topicSeo('tema', 'kouc-dzive', 'lv')
+  check('dzīves koučs ir kartē', dzive?.h1, 'Dzīves koučs Rīgā un Latvijā')
+  check('angliski kartes nav', topicSeo('tema', 'kouc-dzive', 'en'), null)
+  check('nezināma tēma', topicSeo('tema', 'nav-tadas', 'lv'), null)
+  check('ar garumzīmi slug', topicSeo('tema', 'val-angļu', 'lv')?.h1, 'Angļu valodas privātskolotājs')
+  check('1 speciālists', specialists(1), '1 speciālists')
+  check('11 speciālisti', specialists(11), '11 speciālisti')
+  check('21 speciālists', specialists(21), '21 speciālists')
+  check('apraksts ar skaitu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 3), '3 speciālisti: teksts.')
+  check('apraksts bez skaita ar lielo burtu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 0), 'Teksts.')
+  check('zīmola atdalītājs bez garās defises', TITLE_SUFFIX, ' | MentorMe.lv')
+  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga']
+  for (const key of keys) {
+    const [kind, slug] = key.split('/')
+    const seo = topicSeo(kind, slug, 'lv')
+    check(`${key}: virsraksts līdz 60`, (seo?.title.length ?? 99) <= 60, true)
+    check(`${key}: bez garās defises`, /[—–]/.test(JSON.stringify(seo)), false)
+  }
+}
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
 process.exit(failed === 0 ? 0 : 1)

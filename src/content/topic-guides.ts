@@ -344,6 +344,84 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
     ],
     posts: [['kursi-un-meistarklases-latvija', 'Kursi un meistarklases Latvijā: kā izvēlēties']],
   },
+  'tema/attiecibas': {
+    title: 'Kad palīdz attiecību koučs un kad pāru terapeits',
+    body: [
+      'Attiecību koučs palīdz pāriem un atsevišķiem cilvēkiem, kuri viens otru ciena, bet ir iestrēguši: strīdi atkārtojas, sarunas beidzas ar klusumu, pazudis kopīgais laiks. Koučs strādā ar komunikāciju, vajadzībām un ikdienas vienošanos.',
+      'Ja ir nodevība, sena aizvainojuma kalns, trauma vai atkarības, vajag pāru terapeitu vai psihoterapeitu. Ja attiecībās ir vardarbība vai jūties nedroši, vispirms parūpējies par savu drošību un zvani 112 vai cietušo atbalsta tālrunim 116006.',
+    ],
+    faq: [
+      ['Vai pie attiecību kouča var iet vienam?', 'Jā. Individuālas sesijas palīdz saprast savu lomu situācijā un mainīt reakcijas, un tas maina arī pāra dinamiku.'],
+      ['Cik sesiju parasti vajag?', 'Komunikācijas grūtībām bieži pietiek ar 4 līdz 8 tikšanās reizēm. Pēc ilgstošas krīzes darbs var ilgt vairākus mēnešus.'],
+      ['Vai konsultācijas notiek attālināti?', 'Jā, daudzi speciālisti strādā arī tiešsaistē. Formāts ir redzams katrā profilā.'],
+    ],
+    posts: [['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits'], ['dzives-koucs-ka-notiek-pirma-sesija', 'Dzīves koučs: kā notiek pirmā sesija'], CENAS_KOUCS],
+  },
+  'tema/meditacija': {
+    title: 'Meditācija un apzinātība: kā izvēlēties skolotāju',
+    body: [
+      'Meditācija ir uzmanības treniņš: tu pamani, kad prāts aizklīst, un mierīgi atgriezies pie elpas, ķermeņa vai skaņām. Iesācējiem pietiek ar 5 līdz 10 minūtēm dienā, bet skolotājs palīdz izvairīties no tipiskām kļūdām un noturēt ieradumu.',
+      'Šeit ir meditācijas un apzinātības (mindfulness) skolotāji, kuri vada individuālas nodarbības, grupas un retrītus Rīgā, citur Latvijā un tiešsaistē. Ja tev ir spēcīga trauksme, panikas lēkmes vai trauma, vispirms runā ar ārstu vai psihologu.',
+    ],
+    faq: [
+      ['Vai meditēt var iemācīties iesācējs?', 'Jā. Meditācija nav prāta iztukšošana, tā ir prasme atgriezt uzmanību. To var apgūt jebkurā vecumā.'],
+      ['Kā izvēlēties meditācijas skolotāju?', 'Paskaties, cik ilgi viņš pats praktizē, kādu pieeju izmanto un vai pēc pirmās nodarbības jūties mierīgāk un drošāk.'],
+      ['Vai nodarbības notiek online?', 'Daudzi skolotāji vada nodarbības arī tiešsaistē. Formāts ir redzams katrā profilā.'],
+    ],
+    posts: [['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem: 5 prakses nemierīgam prātam'], ['kapec-nevaru-atslabt-pat-tad-kad-darba-diena-beigusies', 'Kāpēc nevaru atslābt pēc darba dienas'], ['retriti-un-mastermind-grupas', 'Retrīti un mastermind grupas']],
+  },
+  'nozare/garigums': {
+    title: 'Garīgā izaugsme un pašizziņa',
+    body: [
+      'Šajā nozarē ir meditācijas, elpošanas un pašizziņas prakšu vadītāji, kā arī cilvēki, kas strādā ar simboliskām sistēmām. Katram ceļš ir citāds, tāpēc profilā izlasi, kā cilvēks pats apraksta savu pieeju.',
+      'Šajā jomā svarīgāk par sertifikātu ir uzticēšanās un tas, vai cilvēka valoda un vērtības tev ir tuvas. Sāc ar īsu iepazīšanās sarunu. Garīgās prakses neaizstāj ārstēšanu: ar veselības problēmām vispirms ej pie ārsta.',
+    ],
+    faq: [
+      ['Ar ko sākt, ja gribu iepazīt meditāciju?', 'Ar īsām ikdienas praksēm un vienu iepazīšanās nodarbību pie skolotāja. Grupā noturēties ir vieglāk.'],
+      ['Vai ir nodarbības tiešsaistē?', 'Jā, daudzi vada nodarbības un sesijas arī online. Formāts ir redzams profilā.'],
+      ['Kas ir retrīts?', 'Vairākas dienas ar praksēm, mieru un nakšņošanu prom no ikdienas. Retrītus var atlasīt pēc formāta sākumlapā.'],
+    ],
+    posts: [['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem'], ['retriti-un-mastermind-grupas', 'Retrīti un mastermind grupas'], ['gada-nosleguma-pardomas-par-mentalo-lidzsvaru', 'Gada noslēguma pārdomas par mentālo līdzsvaru']],
+  },
+  'nozare/valodas': {
+    title: 'Kā izvēlēties valodu privātskolotāju',
+    body: [
+      'Ja gramatiku zini, bet sarunā sastingsti, vajag nevis vēl vienu kursu, bet runāšanas praksi. Privātskolotājs pielāgo tēmas tavam darbam un interesēm, labo kļūdas maigi un rada vidi, kur kļūdīties ir droši.',
+      'Šeit ir angļu, itāļu, korejiešu un citu valodu pasniedzēji, kā arī sarunvalodas prakses vadītāji. Nodarbības notiek klātienē vai tiešsaistē, un tiešsaistē tās ir viegli iekļaut darba dienā.',
+    ],
+    faq: [
+      ['Cik maksā valodas privātstunda?', 'Cena atkarīga no pasniedzēja pieredzes un formāta, un tā ir redzama katrā profilā. Aptuvenas cenas atradīsi rakstā par privātstundu cenām.'],
+      ['Cik bieži jāmācās, lai sāktu runāt brīvāk?', 'Ar 2 nodarbībām nedēļā un ikdienas runāšanas praksi progresu parasti jūt pēc 1 līdz 2 mēnešiem.'],
+      ['Vai valodu var mācīties tiešsaistē?', 'Jā. Sarunvalodas nodarbības tiešsaistē ir tikpat efektīvas kā klātienē.'],
+    ],
+    posts: [['ka-sakt-runat-angliski-sarunvaloda', 'Kā sākt runāt angliski, ja sarunā sastingsti'], CENAS_STUNDAS, ['kursi-un-meistarklases-latvija', 'Kursi un meistarklases Latvijā: kā izvēlēties']],
+  },
+  'tema/skaistumkopsana': {
+    title: 'Skaistumkopšanas kursi un meistarklases',
+    body: [
+      'Šeit ir skaistumkopšanas meistari, kuri māca: kursi iesācējiem, meistarklases pieredzējušiem un individuālas apmācības. Apmācība pie praktizējoša meistara dod to, ko grāmatā neatrast: roku kustības, darbu ar klientu un kļūdas, no kurām izvairīties.',
+      'Pirms piesakies, noskaidro, cik daudz laika būs praksei, vai materiāli ir iekļauti cenā un vai pēc kursa saņemsi apliecinājumu.',
+    ],
+    faq: [
+      ['Vai var mācīties individuāli?', 'Jā, daudzi meistari piedāvā individuālas apmācības. Tās ir dārgākas, bet ātrākas nekā grupā.'],
+      ['Vai pēc kursa izsniedz apliecību?', 'Tas atkarīgs no meistara un kursa. Pajautā pirms pieteikšanās.'],
+      ['Kā izvēlēties kursu?', 'Skaties, cik liela daļa kursa ir prakse, cik cilvēku ir grupā un kāda ir meistara pieredze.'],
+    ],
+    posts: [['kursi-un-meistarklases-latvija', 'Kursi un meistarklases Latvijā: kā izvēlēties'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+  },
+  'tema/automatizacijas-risinajumi': {
+    title: 'Kā sākt automatizēt darbu uzņēmumā',
+    body: [
+      'Daudzos uzņēmumos darbinieki stundām pārkopē datus starp tabulām, e-pastiem un sistēmām. Automatizācijas konsultants palīdz atrast procesus, kurus var nodot programmām un MI rīkiem, un ieviest tos tā, lai komanda tos tiešām lieto.',
+      'Labākais sākums ir viens process, kas aizņem visvairāk laika un atkārtojas katru nedēļu. Kad tas strādā, nākamos ir vieglāk ieviest.',
+    ],
+    faq: [
+      ['Ko var automatizēt mazā uzņēmumā?', 'Rēķinus, atskaites, pieteikumu apstrādi, e-pastu šķirošanu, datu pārnešanu starp sistēmām un atgādinājumus klientiem.'],
+      ['Vai automatizācijai vajag programmētāju?', 'Bieži nē. Daudzus procesus var automatizēt ar gataviem rīkiem un MI, bez programmēšanas.'],
+      ['Cik ilgi notiek ieviešana?', 'Vienu vienkāršu procesu bieži var automatizēt dažās dienās. Lielākiem projektiem par laiku vienojas ar konsultantu.'],
+    ],
+    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], ['microsoft-lists-vai-excel', 'Excel vai MS Lists kopīgam sarakstam']],
+  },
   'nozare/psihologija': {
     title: 'Psihologi un terapeiti',
     body: [

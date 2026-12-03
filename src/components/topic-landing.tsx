@@ -1,5 +1,6 @@
-import { ogLocale } from '@/lib/seo-title'
+import { ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { topicGuide } from '@/content/topic-guides'
+import { topicSeo, topicSeoDescription } from '@/content/topic-seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
@@ -52,12 +53,21 @@ export async function topicMetadata(
   if (!page) return { title: t('notFound'), robots: { index: false } }
 
   const vars = { topic: page.topic.label, count: page.topic.count }
-  const title = kind === 'vieta' ? t('metaTitlePlace', vars) : t('metaTitleTopic', vars)
-  const description =
-    kind === 'vieta' ? t('metaDescPlace', vars) : t('metaDescTopic', vars)
+  // Latviešu lapām virsraksts no atslēgvārdu kartes, ja tēma tajā ir
+  const seo = topicSeo(kind, slug, locale)
+  const title = seo
+    ? seo.title
+    : kind === 'vieta'
+      ? t('metaTitlePlace', vars)
+      : t('metaTitleTopic', vars)
+  const description = seo
+    ? topicSeoDescription(seo, page.topic.count)
+    : kind === 'vieta'
+      ? t('metaDescPlace', vars)
+      : t('metaDescTopic', vars)
 
   return {
-    title,
+    title: titleWithBrand(title),
     description,
     alternates: pageAlternates(locale, topicPath(kind, slug)),
     /*
@@ -109,6 +119,12 @@ export async function TopicLanding({
   const t = await getTranslations('Topics')
   const { topic, parent, coaches, related, children } = page
   const vars = { topic: topic.label, count: topic.count }
+  const seo = topicSeo(kind, slug, locale)
+  const heading = seo
+    ? seo.h1
+    : kind === 'vieta'
+      ? t('h1Place', vars)
+      : t('h1Topic', vars)
 
   const url = (path: string) => `${SITE_URL}${localePath(locale, path)}`
   const crumbs = [
@@ -127,7 +143,7 @@ export async function TopicLanding({
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: kind === 'vieta' ? t('h1Place', vars) : t('h1Topic', vars),
+      name: heading,
       url: url(topicPath(kind, slug)),
       inLanguage: locale,
       mainEntity: {
@@ -196,7 +212,7 @@ export async function TopicLanding({
       </nav>
 
       <h1 className="rule-gold mt-6 font-display text-4xl text-balance sm:text-5xl">
-        {kind === 'vieta' ? t('h1Place', vars) : t('h1Topic', vars)}
+        {heading}
       </h1>
       <p className="mt-5 max-w-3xl leading-relaxed text-mist">
         {kind === 'vieta' ? t('leadPlace', vars) : t('leadTopic', vars)}

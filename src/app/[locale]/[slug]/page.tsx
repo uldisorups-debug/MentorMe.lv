@@ -75,7 +75,7 @@ export async function generateMetadata({
   const qualKeyForMeta = qualificationKey(coach.qualification)
 
   // Google nogriež virsrakstu ap 60 rakstzīmēm, un layout pieliek
-  // vēl " — MentorMe.lv". Ja tagline ir gara, ņemam tēmu un pilsētu,
+  // vēl " | MentorMe.lv". Ja tagline ir gara, ņemam tēmu un pilsētu,
   // tad tikai tēmu, un tikai tad sertifikātu.
   const nicheLabel = coach.niches
     .map((niche) => categoryNames[niche])
