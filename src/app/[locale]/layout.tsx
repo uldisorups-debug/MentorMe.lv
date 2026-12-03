@@ -37,7 +37,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t('title'), template: '%s — MentorMe.lv' },
+    title: { default: t('title'), template: '%s | MentorMe.lv' },
     description: t('description'),
     keywords: t('keywords').split(',').map((k) => k.trim()),
     /*

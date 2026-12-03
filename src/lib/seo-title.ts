@@ -23,8 +23,8 @@ export function firstFitting(
   return format(options[options.length - 1] ?? '')
 }
 
-/** Gariem virsrakstiem " — MentorMe.lv" vairs neliek — Google tik un tā nogriež. */
-export const TITLE_SUFFIX = ' — MentorMe.lv'
+/** Gariem virsrakstiem " | MentorMe.lv" vairs neliek: Google tik un tā nogriež. */
+export const TITLE_SUFFIX = ' | MentorMe.lv'
 export const TITLE_MAX = 60
 
 export function titleWithBrand(title: string): string | { absolute: string } {

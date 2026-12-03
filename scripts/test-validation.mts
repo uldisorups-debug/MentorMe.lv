@@ -43,7 +43,9 @@ import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
 import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
-import { firstFitting, titleWithBrand, ogLocale } from '../src/lib/seo-title.ts'
+import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib/seo-title.ts'
+import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic-seo.ts'
+import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import {
   buildTopicIndex,
   decodeSlug,
@@ -914,7 +916,7 @@ check(
 check(
   'profila lapas: pats, sākumlapa, tēmas, vieta, nozares',
   profilePaths([{ slug: 'inesestade', niches: ['kouc-bizness', 'bizness'], region_slug: 'riga' }], ['koucings', 'nauda']),
-  ['/', '/mentori', '/kouci', '/inesestade', '/tema/kouc-bizness', '/tema/bizness', '/vieta/riga', '/nozare/koucings', '/nozare/nauda']
+  ['/', '/mentori', '/kouci', '/cenas', '/inesestade', '/tema/kouc-bizness', '/tema/bizness', '/vieta/riga', '/nozare/koucings', '/nozare/nauda']
 )
 check(
   'vecā un jaunā adrese bez dublikātiem',
@@ -925,14 +927,14 @@ check(
     ],
     []
   ),
-  ['/', '/mentori', '/kouci', '/jauna', '/tema/finanses', '/veca', '/tema/karjera']
+  ['/', '/mentori', '/kouci', '/cenas', '/jauna', '/tema/finanses', '/veca', '/tema/karjera']
 )
 check(
   'bīstams slug netiek atsvaidzināts',
   profilePaths([{ slug: '../admin', niches: ['a/b'], region_slug: '' }], []),
-  ['/', '/mentori', '/kouci']
+  ['/', '/mentori', '/kouci', '/cenas']
 )
-check('latviešu burti slugā der', profilePaths([{ slug: 'x', niches: ['val-angļu'], region_slug: null }], []), ['/', '/mentori', '/kouci', '/x', '/tema/val-angļu'])
+check('latviešu burti slugā der', profilePaths([{ slug: 'x', niches: ['val-angļu'], region_slug: null }], []), ['/', '/mentori', '/kouci', '/cenas', '/x', '/tema/val-angļu'])
 check('iepriekšējais — nederīgs', parsePrevious('x'), null)
 check(
   'iepriekšējais — tēmas tikai virknes, līdz 10',
@@ -1048,6 +1050,51 @@ check('teksts: OBJ rakstzīme pazūd', cleanText('a\uFFFCb\u200Bc'), 'abc')
 check('teksts: emocijzīme paliek vesela', cleanText('👩\u200D💻'), '👩\u200D💻')
 check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
 check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
+
+console.log('Cenu statistika')
+{
+  check('mediāna nepāra', percentile([10, 20, 30], 0.5), 20)
+  check('mediāna pāra', percentile([10, 20, 30, 40], 0.5), 25)
+  check('tukšs', percentile([], 0.5), null)
+  const stats = priceStats([
+    { price_from: 50, price_tier: 'mid' },
+    { price_from: 30, price_tier: 'affordable' },
+    { price_from: 70, price_tier: 'mid' },
+    { price_from: 900, price_tier: 'premium' },
+    { price_from: null, price_tier: 'free' },
+    { price_from: 40, price_tier: 'mid', is_background: true },
+  ])
+  check('fona profils neskaitās', stats.profiles, 5)
+  check('kursa cena virs 300 neskaitās', stats.priced, 3)
+  check('bezmaksas', stats.free, 1)
+  check('mediāna', stats.median, 50)
+  check('robežas', [stats.min, stats.max], [30, 70])
+  check('diapazons', euroRange(40, 60), '40-60 €')
+  check('diapazons vienāds', euroRange(50, 50), '50 €')
+  check('diapazons nav', euroRange(null, 60), '-')
+}
+
+console.log('Tēmu lapu atslēgvārdi')
+{
+  const dzive = topicSeo('tema', 'kouc-dzive', 'lv')
+  check('dzīves koučs ir kartē', dzive?.h1, 'Dzīves koučs Rīgā un Latvijā')
+  check('angliski kartes nav', topicSeo('tema', 'kouc-dzive', 'en'), null)
+  check('nezināma tēma', topicSeo('tema', 'nav-tadas', 'lv'), null)
+  check('ar garumzīmi slug', topicSeo('tema', 'val-angļu', 'lv')?.h1, 'Angļu valodas privātskolotājs')
+  check('1 speciālists', specialists(1), '1 speciālists')
+  check('11 speciālisti', specialists(11), '11 speciālisti')
+  check('21 speciālists', specialists(21), '21 speciālists')
+  check('apraksts ar skaitu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 3), '3 speciālisti: teksts.')
+  check('apraksts bez skaita ar lielo burtu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 0), 'Teksts.')
+  check('zīmola atdalītājs bez garās defises', TITLE_SUFFIX, ' | MentorMe.lv')
+  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga']
+  for (const key of keys) {
+    const [kind, slug] = key.split('/')
+    const seo = topicSeo(kind, slug, 'lv')
+    check(`${key}: virsraksts līdz 60`, (seo?.title.length ?? 99) <= 60, true)
+    check(`${key}: bez garās defises`, /[—–]/.test(JSON.stringify(seo)), false)
+  }
+}
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
 process.exit(failed === 0 ? 0 : 1)

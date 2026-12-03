@@ -68,6 +68,7 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['Vai mentoru var atrast bez maksas?', 'Jā. Daļa mentoru dalās pieredzē bez maksas, un sākumlapā tos var atlasīt ar budžeta filtru "Bezmaksas".'],
     ],
     posts: [
+      ['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'],
       ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'],
       ['biznesa-mentors-vai-biznesa-koucs', 'Biznesa mentors vai biznesa koučs'],
       ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi biznesa mentoram'],
