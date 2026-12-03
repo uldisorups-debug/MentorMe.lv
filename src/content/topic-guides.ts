@@ -69,7 +69,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai jaunam vadītājam vajag kouču?', 'Pirmais gads vadītāja amatā ir brīdis, kad koučs dod visvairāk: jāiemācās vadīt bijušos kolēģus un pārstāt darīt visu pašam.'],
       ['Kā izvēlēties vadītāju kouču?', 'Skaties, vai koučam ir pieredze ar vadītājiem tavā līmenī, un sarunā iepazīšanās sarunu. Pēc 20 minūtēm parasti ir skaidrs, vai ar šo cilvēku sanāk.'],
     ],
-    posts: [['jauns-vaditajs-vaditaju-koucings', 'Jauns vadītājs: 7 izaicinājumi pirmajā gadā'], KOUCS_RAKSTS, CENAS_KOUCS],
+    posts: [['jauns-vaditajs-vaditaju-koucings', 'Jauns vadītājs: 7 izaicinājumi pirmajā gadā'], KOUCS_RAKSTS, CENAS_KOUCS, ['ka-deleget-darbu-vaditajam', 'Kā deleģēt darbu'], ['emocionala-inteligence-darba', 'Emocionālā inteliģence darbā']],
   },
   'tema/kouc-dzive': {
     title: 'Ko dara dzīves koučs',
@@ -82,7 +82,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Cik maksā dzīves koučs?', 'MentorMe.lv profilos sesija maksā no 15 eiro, visbiežāk ap 50 eiro. Daļa kouču, kas vēl krāj prakses stundas, strādā bez maksas.'],
       ['Vai var strādāt ar kouču attālināti?', 'Jā. Dzīves koučings tiešsaistē darbojas tikpat labi kā klātienē, un tā var izvēlēties kouču no jebkuras Latvijas vietas.'],
     ],
-    posts: [['stress-darba-ka-mazinat', 'Stress darbā: 7 veidi, kā to mazināt'], ['ka-mainit-profesiju-karjeras-maina', 'Kā mainīt profesiju: četri soļi'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], CENAS_KOUCS, ['prokrastinacija-ka-beigt-atlikt-darbus', 'Prokrastinācija: kā beidzot sākt'], ['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits']],
+    posts: [['stress-darba-ka-mazinat', 'Stress darbā: 7 veidi, kā to mazināt'], ['ka-mainit-profesiju-karjeras-maina', 'Kā mainīt profesiju: četri soļi'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], CENAS_KOUCS, ['prokrastinacija-ka-beigt-atlikt-darbus', 'Prokrastinācija: kā beidzot sākt'], ['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits'], ['ka-celt-pasapzinu-un-pasvertejumu', 'Kā celt pašapziņu un pašvērtējumu']],
   },
   'nozare/nauda': {
     title: 'Biznesa mentori, konsultanti un kursi',
@@ -95,7 +95,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Kur atrast mentoru biznesa sākšanai?', 'Atlasi tēmu "Sava uzņēmuma sākšana" un uzraksti tieši cilvēkam, kura pieredze ir vistuvākā tavai idejai.'],
       ['Vai ir apmācības uzņēmuma komandai?', 'Jā. Vairāki pasniedzēji vada pārdošanas, vadības un mārketinga apmācības uzņēmumos. Par saturu un cenu vienojies tieši ar pasniedzēju.'],
     ],
-    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam ar nelielu budžetu'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam ar nelielu budžetu'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus'], ['gramatvediba-mazam-uznemumam-pasam-vai-gramatvedim', 'Grāmatvedība: pašam vai grāmatvedim']],
   },
   'tema/bizness': {
     title: 'Biznesa vadības mentori un apmācības',
@@ -108,7 +108,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Cik bieži jātiekas ar mentoru?', 'Parasti pietiek ar vienu sarunu mēnesī. Starp sarunām tu dari, un nākamajā reizē pārrunājat, kas sanāca.'],
       ['Vai mentors var palīdzēt ar biznesa plānu?', 'Jā. Mentors neuzrakstīs to tavā vietā, bet pateiks, kuri pieņēmumi tavā plānā nav reāli.'],
     ],
-    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['pardosanas-apmacibas-ka-izveleties-treneri', 'Pārdošanas apmācības: kā izvēlēties treneri'], ['ka-sakt-biznesu-latvija-biznesa-mentors', '7 jautājumi biznesa mentoram'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['pardosanas-apmacibas-ka-izveleties-treneri', 'Pārdošanas apmācības: kā izvēlēties treneri'], ['ka-sakt-biznesu-latvija-biznesa-mentors', '7 jautājumi biznesa mentoram'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus'], ['ka-deleget-darbu-vaditajam', 'Kā deleģēt darbu']],
   },
   'nozare/skola': {
     title: 'Privātskolotāji skolas priekšmetos un eksāmeniem',
@@ -121,7 +121,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai privātskolotājs var mācīt attālināti?', 'Jā. Matemātiku, valodas un citus teorētiskos priekšmetus daudzi māca tiešsaistē ar kopīgu ekrānu.'],
       ['Kā izvēlēties privātskolotāju?', 'Pajautā, kā skolotājs pārbauda, ko skolēns jau prot, un sarunā vienu izmēģinājuma nodarbību, pirms maksā par vairākām.'],
     ],
-    posts: [CENAS_STUNDAS, ['privatskolotajs-matematika-centralizetais-eksamens', 'Privātskolotājs matemātikā pirms eksāmena'], ['ka-klut-par-privatskolotaju-pirmie-skoleni', 'Kā kļūt par privātskolotāju']],
+    posts: [CENAS_STUNDAS, ['privatskolotajs-matematika-centralizetais-eksamens', 'Privātskolotājs matemātikā pirms eksāmena'], ['ka-klut-par-privatskolotaju-pirmie-skoleni', 'Kā kļūt par privātskolotāju'], ['ka-efektivi-macities-eksameniem', 'Kā efektīvi mācīties eksāmeniem']],
   },
   'nozare/tehnologijas': {
     title: 'Mentori un pasniedzēji tehnoloģijās',
@@ -134,7 +134,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai var iemācīties programmēt bez priekšzināšanām?', 'Jā. Ar vienu vai divām nodarbībām nedēļā un regulāru patstāvīgu darbu pirmo vienkāršo projektu var uzbūvēt dažu mēnešu laikā.'],
       ['Kur atrast kādu, kas iemāca lietot mākslīgo intelektu darbā?', 'Atlasi tēmu "Mākslīgais intelekts". Vairāki pasniedzēji vada gan individuālas nodarbības, gan apmācības komandām.'],
     ],
-    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], CENAS_STUNDAS],
+    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], CENAS_STUNDAS, ['ka-iemacities-programmet-no-nulles', 'Kā iemācīties programmēt no nulles'], ['automatizacija-mazam-uznemumam-ar-mi', 'Ko mazs uzņēmums var automatizēt ar MI']],
   },
   'tema/mi': {
     title: 'Mākslīgā intelekta apmācības un mentori',
@@ -147,7 +147,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Cik ilgā laikā var iemācīties lietot MI darbā?', 'Pamatus var apgūt divās līdz trijās nodarbībās. Tālāk prasme aug, lietojot rīkus katru dienu.'],
       ['Vai ir apmācības uzņēmumiem?', 'Jā. Par saturu, ilgumu un cenu vienojies tieši ar pasniedzēju.'],
     ],
-    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības: kā ieviest MI uzņēmumā']],
+    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības: kā ieviest MI uzņēmumā'], ['automatizacija-mazam-uznemumam-ar-mi', 'Ko mazs uzņēmums var automatizēt ar MI']],
   },
   'vieta/riga': {
     title: 'Mentori, kouči un privātskolotāji Rīgā',
@@ -173,7 +173,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai mārketingu var iemācīties pats?', 'Pamatus jā. Mentors saīsina ceļu, jo parāda, kuras kļūdas tavā nozarē maksā visdārgāk.'],
       ['Vai ir mārketinga apmācības komandai?', 'Jā. Vairāki pasniedzēji vada apmācības uzņēmumos. Par saturu un cenu vienojies tieši ar pasniedzēju.'],
     ],
-    posts: [['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam: plāns 90 dienām'], CENAS_KOUCS],
+    posts: [['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam: plāns 90 dienām'], CENAS_KOUCS, ['facebook-instagram-reklama-mazam-uznemumam', 'Facebook un Instagram reklāma mazam uzņēmumam'], ['majaslapa-mazam-uznemumam-cena', 'Mājaslapa mazam uzņēmumam: cena un sākums']],
   },
   'tema/pardosana': {
     title: 'Pārdošanas apmācības un kursi',
@@ -199,7 +199,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai finanšu konsultants ir tas pats, kas grāmatvedis?', 'Nē. Grāmatvedis uzskaita to, kas jau noticis. Finanšu konsultants palīdz plānot, kas notiks.'],
       ['Cik maksā finanšu konsultācija?', 'MentorMe.lv profilos biznesa un finanšu konsultācija maksā no 29 eiro, visbiežāk ap 90 līdz 100 eiro.'],
     ],
-    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma: kāpēc peļņa ir, bet naudas nav'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma: kāpēc peļņa ir, bet naudas nav'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus'], ['gramatvediba-mazam-uznemumam-pasam-vai-gramatvedim', 'Grāmatvedība: pašam vai grāmatvedim']],
   },
   'tema/gramatvediba': {
     title: 'Grāmatvedības konsultācijas un apmācības',
@@ -212,7 +212,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Ko pajautāt grāmatvedim pirms uzņēmuma dibināšanas?', 'Kāda uzņēmējdarbības forma un nodokļu režīms der tavam plānotajam apgrozījumam un vai būs jāreģistrējas PVN.'],
       ['Vai grāmatvedību var iemācīties individuāli?', 'Jā. Individuālās nodarbībās var apgūt gan pamatus, gan konkrētu uzskaites programmu.'],
     ],
-    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram']],
+    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], ['gramatvediba-mazam-uznemumam-pasam-vai-gramatvedim', 'Grāmatvedība: pašam vai grāmatvedim']],
   },
   'tema/karjera': {
     title: 'Karjeras konsultanti un mentori',
@@ -225,7 +225,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai karjeras konsultants palīdz ar CV un darba interviju?', 'Jā. Daudzi piedāvā CV pārskatīšanu un izmēģinājuma interviju ar atgriezenisko saiti.'],
       ['Cik sarunu vajag?', 'CV un intervijai pietiek ar vienu vai divām. Profesijas maiņai rēķinies ar vairākām sarunām dažu mēnešu laikā.'],
     ],
-    posts: [['darba-intervija-jautajumi-un-atbildes', 'Darba intervija: 10 biežākie jautājumi'], ['ka-mainit-profesiju-karjeras-maina', 'Kā mainīt profesiju 30, 40 vai 50 gados'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-sakt-runat-angliski-sarunvaloda', 'Kā sākt runāt angliski']],
+    posts: [['darba-intervija-jautajumi-un-atbildes', 'Darba intervija: 10 biežākie jautājumi'], ['ka-mainit-profesiju-karjeras-maina', 'Kā mainīt profesiju 30, 40 vai 50 gados'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-sakt-runat-angliski-sarunvaloda', 'Kā sākt runāt angliski'], ['ka-uzrakstit-cv-paraugs', 'Kā uzrakstīt CV: paraugs un 7 kļūdas']],
   },
   'tema/uznemuma-sakums': {
     title: 'Mentori sava uzņēmuma sākšanai',
@@ -238,7 +238,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai mentors palīdz ar biznesa plānu?', 'Viņš neuzrakstīs to tavā vietā, bet pateiks, kuri pieņēmumi nav reāli un ko pārbaudīt vispirms.'],
       ['Vai ir bezmaksas mentori iesācējiem?', 'Jā. Daļa mentoru pirmo sarunu vai visu sadarbību piedāvā bez maksas. Sarakstā tos var atlasīt ar budžeta filtru.'],
     ],
-    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus'], ['gramatvediba-mazam-uznemumam-pasam-vai-gramatvedim', 'Grāmatvedība: pašam vai grāmatvedim'], ['majaslapa-mazam-uznemumam-cena', 'Mājaslapa mazam uzņēmumam: cena un sākums']],
   },
   'tema/web': {
     title: 'Mājaslapu izstrādes mentori un pasniedzēji',
@@ -251,7 +251,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Cik ilgi jāmācās, lai izveidotu savu lapu?', 'Vienkāršu lapu ar pasniedzēja palīdzību var uzbūvēt dažās nodarbībās.'],
       ['Cik maksā nodarbība?', 'MentorMe.lv profilos nodarbība tehnoloģiju jomā maksā no 25 eiro, visbiežāk ap 40 eiro.'],
     ],
-    posts: [['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam ar nelielu budžetu'], CENAS_STUNDAS],
+    posts: [['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam ar nelielu budžetu'], CENAS_STUNDAS, ['majaslapa-mazam-uznemumam-cena', 'Mājaslapa mazam uzņēmumam: cena un sākums']],
   },
   'tema/programmesana': {
     title: 'Programmēšanas privātstundas un mentori',
@@ -264,7 +264,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai programmēt var iemācīties attālināti?', 'Jā. Ar kopīgu ekrānu tas darbojas tikpat labi kā klātienē.'],
       ['Cik maksā programmēšanas privātstunda?', 'MentorMe.lv profilos no 25 eiro, visbiežāk ap 40 eiro par nodarbību.'],
     ],
-    posts: [CENAS_STUNDAS],
+    posts: [CENAS_STUNDAS, ['ka-iemacities-programmet-no-nulles', 'Kā iemācīties programmēt no nulles']],
   },
   'tema/digitalie-riki': {
     title: 'Digitālo rīku apmācības darbam',
@@ -277,7 +277,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai ir apmācības uzņēmuma darbiniekiem?', 'Jā. Par saturu, ilgumu un cenu vienojies tieši ar pasniedzēju.'],
       ['Ar ko sākt, ja komanda strādā neefektīvi?', 'Ar vienu procesu, kas aizņem visvairāk laika. Pasniedzējs palīdz izvēlēties rīku un iemāca to lietot.'],
     ],
-    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], ['microsoft-lists-vai-excel', 'Excel vai MS Lists kopīgam sarakstam']],
+    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], ['microsoft-lists-vai-excel', 'Excel vai MS Lists kopīgam sarakstam'], ['automatizacija-mazam-uznemumam-ar-mi', 'Ko mazs uzņēmums var automatizēt ar MI']],
   },
   'tema/mental': {
     title: 'Atbalsts mentālajai veselībai',
@@ -290,7 +290,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai konsultācijas notiek attālināti?', 'Jā, lielākā daļa speciālistu strādā arī tiešsaistē. Formāts ir redzams profilā.'],
       ['Kā izvēlēties speciālistu?', 'Paskaties izglītību un sertifikāciju profilā un sarunā iepazīšanās sarunu. Svarīgi, lai ar šo cilvēku jūties droši.'],
     ],
-    posts: [['stress-darba-ka-mazinat', 'Stress darbā: 7 veidi, kā to mazināt'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], ['disciplina-mentala-gariga-fiziska-veseliba', 'Disciplīna un veselība'], ['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem: 5 prakses'], ['prokrastinacija-ka-beigt-atlikt-darbus', 'Prokrastinācija: kā beidzot sākt']],
+    posts: [['stress-darba-ka-mazinat', 'Stress darbā: 7 veidi, kā to mazināt'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], ['disciplina-mentala-gariga-fiziska-veseliba', 'Disciplīna un veselība'], ['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem: 5 prakses'], ['prokrastinacija-ka-beigt-atlikt-darbus', 'Prokrastinācija: kā beidzot sākt'], ['ka-celt-pasapzinu-un-pasvertejumu', 'Kā celt pašapziņu un pašvērtējumu']],
   },
   'tema/garigs': {
     title: 'Garīgās izaugsmes pavadītāji',
@@ -420,7 +420,46 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai automatizācijai vajag programmētāju?', 'Bieži nē. Daudzus procesus var automatizēt ar gataviem rīkiem un MI, bez programmēšanas.'],
       ['Cik ilgi notiek ieviešana?', 'Vienu vienkāršu procesu bieži var automatizēt dažās dienās. Lielākiem projektiem par laiku vienojas ar konsultantu.'],
     ],
-    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], ['microsoft-lists-vai-excel', 'Excel vai MS Lists kopīgam sarakstam']],
+    posts: [['maksliga-intelekta-apmacibas-uznemumam', 'Mākslīgā intelekta apmācības darbiniekiem'], ['microsoft-lists-vai-excel', 'Excel vai MS Lists kopīgam sarakstam'], ['automatizacija-mazam-uznemumam-ar-mi', 'Ko mazs uzņēmums var automatizēt ar MI']],
+  },
+  'tema/emocionala-inteligence': {
+    title: 'Emocionālā inteliģence darbā un ģimenē',
+    body: [
+      'Emocionālā inteliģence ir prasme pamanīt un vadīt savas emocijas un saprast citu cilvēku emocijas. Tā ietekmē, kā tiec galā ar stresu, konfliktiem un atgriezenisko saiti, un atšķirībā no IQ to var attīstīt jebkurā vecumā.',
+      'Šeit ir kouči un treneri, kuri strādā individuāli un ar komandām: emociju vadība, empātija, grūtas sarunas un saskarsme. Ja spēcīgas emocijas traucē ikdienai, vari meklēt atbalstu arī pie psihologa.',
+    ],
+    faq: [
+      ['Vai emocionālo inteliģenci var attīstīt?', 'Jā. Ar regulāru praksi un atgriezenisko saiti tā mainās jebkurā vecumā.'],
+      ['Vai ir apmācības komandām?', 'Jā, daļa treneru strādā ar uzņēmumu komandām. Par saturu un cenu vienojies tieši.'],
+      ['Ar ko sākt?', 'Ar savu emociju pamanīšanu un nosaukšanu. Koučs palīdz to darīt konkrētās darba situācijās.'],
+    ],
+    posts: [['emocionala-inteligence-darba', 'Emocionālā inteliģence darbā'], ['ka-celt-pasapzinu-un-pasvertejumu', 'Kā celt pašapziņu un pašvērtējumu'], ['stress-darba-ka-mazinat', 'Stress darbā: 7 veidi, kā to mazināt']],
+  },
+  'tema/macisanas-prasmes': {
+    title: 'Kā iemācīties mācīties',
+    body: [
+      'Daudzi skolēni un studenti mācās daudz, bet neefektīvi: pārlasa un pasvītro, bet eksāmenā neatceras. Pasniedzējs palīdz apgūt metodes, kas tiešām strādā: sevis pārbaudi, izkliedētu atkārtošanu un mācību plānošanu.',
+      'Šeit ir pasniedzēji, kuri māca ne tikai priekšmetu, bet arī to, kā mācīties, plānot laiku un noturēt koncentrēšanos. Nodarbības notiek klātienē vai tiešsaistē.',
+    ],
+    faq: [
+      ['Kad vērts meklēt palīdzību mācībās?', 'Ja mācies daudz, bet rezultāti neuzlabojas, vai ja ir grūti sākt un noturēt ritmu.'],
+      ['Vai nodarbības ir arī pieaugušajiem?', 'Jā. Mācīšanās prasmes noder arī studentiem un pieaugušajiem, kuri mācās jaunu profesiju.'],
+      ['Cik maksā privātstunda?', 'Cena ir redzama katrā profilā. Aptuvenas cenas atradīsi rakstā par privātstundu cenām.'],
+    ],
+    posts: [['ka-efektivi-macities-eksameniem', 'Kā efektīvi mācīties eksāmeniem'], CENAS_STUNDAS, ['privatskolotajs-matematika-centralizetais-eksamens', 'Privātskolotājs matemātikā pirms eksāmena']],
+  },
+  'tema/markeitngs-socialo-tiklu-marketings-maksas-reklamas': {
+    title: 'Sociālo tīklu mārketings mazam uzņēmumam',
+    body: [
+      'Facebook, Instagram un TikTok reklāmas var atvest klientus ar nelielu budžetu, bet tikai tad, ja ir skaidrs mērķis, precīza auditorija un piedāvājums, kas ir vērts klikšķa. Bez tā nauda aiziet laikos, nevis pieteikumos.',
+      'Šeit ir speciālisti, kuri veido reklāmas un saturu, kā arī pasniedzēji, kas iemāca to darīt pašam. Vari pasūtīt vienreizēju konsultāciju vai apmācību un tālāk vadīt reklāmas pats.',
+    ],
+    faq: [
+      ['Ar kādu budžetu var sākt?', 'Ar dažiem eiro dienā. Svarīgāk par budžetu ir pareizs reklāmas mērķis un auditorija.'],
+      ['Vai var iemācīties pats?', 'Jā. Daudzi speciālisti piedāvā individuālas apmācības, pēc kurām reklāmas vari vadīt pats.'],
+      ['Kā saprast, vai reklāma atmaksājas?', 'Salīdzini cenu par pieteikumu vai pirkumu ar to, cik tev nopelna viens klients.'],
+    ],
+    posts: [['facebook-instagram-reklama-mazam-uznemumam', 'Facebook un Instagram reklāma mazam uzņēmumam'], ['marketings-mazam-uznemumam-maza-budzeta', 'Mārketings mazam uzņēmumam: plāns 90 dienām'], ['majaslapa-mazam-uznemumam-cena', 'Mājaslapa mazam uzņēmumam: cena un sākums']],
   },
   'nozare/psihologija': {
     title: 'Psihologi un terapeiti',
@@ -433,7 +472,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai psihologa konsultācija var notikt attālināti?', 'Jā, daudzi speciālisti strādā arī tiešsaistē. Formāts ir redzams profilā.'],
       ['Ar ko psihologs atšķiras no kouča?', 'Psihologs strādā ar emocionālām grūtībām un to cēloņiem. Koučs strādā ar mērķiem un to sasniegšanu.'],
     ],
-    posts: [['stress-darba-ka-mazinat', 'Stress darbā: kad meklēt palīdzību'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], ['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits'], ['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem: 5 prakses']],
+    posts: [['stress-darba-ka-mazinat', 'Stress darbā: kad meklēt palīdzību'], ['izdegsana-darba-kouc-vai-psihologs', 'Kad palīdzēs koučs un kad vajag psihologu'], ['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits'], ['meditacija-iesacejiem-nemierigs-prats', 'Meditācija iesācējiem: 5 prakses'], ['emocionala-inteligence-darba', 'Emocionālā inteliģence darbā'], ['ka-celt-pasapzinu-un-pasvertejumu', 'Kā celt pašapziņu un pašvērtējumu']],
   },
   'nozare/pieredze': {
     title: 'Dzīves un pieredzes zināšanas',
