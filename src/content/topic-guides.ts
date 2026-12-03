@@ -108,7 +108,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Cik bieži jātiekas ar mentoru?', 'Parasti pietiek ar vienu sarunu mēnesī. Starp sarunām tu dari, un nākamajā reizē pārrunājat, kas sanāca.'],
       ['Vai mentors var palīdzēt ar biznesa plānu?', 'Jā. Mentors neuzrakstīs to tavā vietā, bet pateiks, kuri pieņēmumi tavā plānā nav reāli.'],
     ],
-    posts: [['pardosanas-apmacibas-ka-izveleties-treneri', 'Pārdošanas apmācības: kā izvēlēties treneri'], ['ka-sakt-biznesu-latvija-biznesa-mentors', '7 jautājumi biznesa mentoram'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['pardosanas-apmacibas-ka-izveleties-treneri', 'Pārdošanas apmācības: kā izvēlēties treneri'], ['ka-sakt-biznesu-latvija-biznesa-mentors', '7 jautājumi biznesa mentoram'], ['ka-atrast-mentoru', 'Kā atrast mentoru: 7 soļi'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
   },
   'nozare/skola': {
     title: 'Privātskolotāji skolas priekšmetos un eksāmeniem',
@@ -238,7 +238,7 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
       ['Vai mentors palīdz ar biznesa plānu?', 'Viņš neuzrakstīs to tavā vietā, bet pateiks, kuri pieņēmumi nav reāli un ko pārbaudīt vispirms.'],
       ['Vai ir bezmaksas mentori iesācējiem?', 'Jā. Daļa mentoru pirmo sarunu vai visu sadarbību piedāvā bez maksas. Sarakstā tos var atlasīt ar budžeta filtru.'],
     ],
-    posts: [['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+    posts: [['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'], ['naudas-plusma-mazam-uznemumam', 'Naudas plūsma mazam uzņēmumam'], ['ka-sakt-biznesu-latvija-biznesa-mentors', 'Kā sākt biznesu Latvijā: 7 jautājumi mentoram'], CENAS_KOUCS, ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
   },
   'tema/web': {
     title: 'Mājaslapu izstrādes mentori un pasniedzēji',

@@ -64,6 +64,10 @@ function eur(value: number | null): string {
 }
 
 function summary(total: PriceStats, kouci: PriceStats, mentori: PriceStats): string {
+  // Ja datubāze nav atbildējusi, labāk vispārīgs teikums nekā "maksā -"
+  if (total.median === null) {
+    return 'Cenu nosaka pats speciālists, un tā ir redzama katrā MentorMe.lv profilā.'
+  }
   const parts = [
     `MentorMe.lv profilos viena konsultācija vai nodarbība visbiežāk maksā ${euroRange(total.low, total.high)}, mediāna ir ${eur(total.median)}.`,
   ]
@@ -114,7 +118,10 @@ export async function generateMetadata({
   const { total } = await loadRows(locale)
   const year = new Date().getFullYear()
   const title = `Kouču, mentoru un privātskolotāju cenas ${year}`
-  const description = `Cik maksā koučs, mentors un privātskolotājs Latvijā: mediāna ${eur(total.median)}, visbiežāk ${euroRange(total.low, total.high)} par konsultāciju. Dati no ${total.priced} MentorMe.lv profiliem.`
+  const description =
+    total.median === null
+      ? 'Cik maksā koučs, mentors un privātskolotājs Latvijā: cenas no MentorMe.lv profiliem pa jomām un tēmām.'
+      : `Cik maksā koučs, mentors un privātskolotājs Latvijā: mediāna ${eur(total.median)}, visbiežāk ${euroRange(total.low, total.high)} par konsultāciju. Dati no ${total.priced} MentorMe.lv profiliem.`
   return {
     title: { absolute: `${title} | MentorMe.lv` },
     description,
