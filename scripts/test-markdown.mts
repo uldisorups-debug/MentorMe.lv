@@ -117,6 +117,42 @@ contains('alenor.lv atveras jaunā cilnē', alenor, 'target="_blank"')
 const viltus = renderMarkdown('[x](https://alenor.lv.spams.com)')
 contains('viltus alenor.lv domēns — nofollow', viltus, 'nofollow')
 
+console.log('Domēni tekstā kļūst par saitēm')
+{
+  // Annas raksta beigas: treknraksts + vārdu savienotājs U+2060
+  const anna = renderMarkdown('Vairāk: **annalieckalnina.com\u2060**')
+  contains('domēns treknrakstā ir saite', anna, '<strong><a href="https://annalieckalnina.com/"')
+  contains('saites teksts', anna, '>annalieckalnina.com</a></strong>')
+  omits('U+2060 izmests', anna, '\u2060')
+  contains('nepārbaudītam nofollow', anna, 'rel="ugc nofollow noopener"')
+
+  const verified = renderMarkdown('Mana lapa: annalieckalnina.com.', { trustedAuthor: true })
+  contains('pārbaudītam autoram bez nofollow', verified, 'rel="noopener"')
+  omits('pārbaudītam nav nofollow', verified, 'nofollow')
+  contains('punkts aiz saites paliek teksts', verified, '</a>.</p>')
+  const verifiedMd = renderMarkdown('[lapa](https://manalapa.lv)', { trustedAuthor: true })
+  contains('pārbaudītam arī [teksts](saite) bez nofollow', verifiedMd, 'rel="noopener"')
+
+  contains('ar ceļu', renderMarkdown('Skaties vizmo.lv/par-mums, lūdzu'), 'href="https://vizmo.lv/par-mums"')
+  contains('www', renderMarkdown('www.vizmo.lv'), 'href="https://www.vizmo.lv/"')
+  contains('https paliek', renderMarkdown('https://vizmo.lv/a'), 'href="https://vizmo.lv/a"')
+  contains('lielie burti', renderMarkdown('IEBER.LV'), 'href="https://IEBER.LV/"'.replace('IEBER.LV/', 'ieber.lv/'))
+  contains('iekavās', renderMarkdown('(vizmo.lv)'), '(<a href="https://vizmo.lv/"')
+  contains('**ceļš** treknrakstā', renderMarkdown('**vizmo.lv/par**'), '<strong><a href="https://vizmo.lv/par"')
+
+  omits('e-pasts nav domēna saite', renderMarkdown('Raksti uz info@vizmo.lv'), 'https://vizmo.lv')
+  omits('MentorMe.lv paliek teksts', renderMarkdown('Pieraksties MentorMe.lv'), '<a')
+  omits('mentorme.lv/blog paliek teksts', renderMarkdown('Lasi mentorme.lv/blog'), '<a')
+  omits('aizmirsta atstarpe', renderMarkdown('Strādāju.No rīta'), '<a')
+  omits('Node.js nav domēns', renderMarkdown('Node.js un index.html'), '<a')
+  omits('com.au vidū', renderMarkdown('example.com.au'), 'example.com/')
+  omits('kodā nav saites', renderMarkdown('`vizmo.lv`'), '<a')
+  omits('koda blokā nav saites', renderMarkdown('```\nvizmo.lv\n```'), '<a')
+  const inLink = renderMarkdown('[vizmo.lv](https://vizmo.lv/par)')
+  check('saites tekstā nav otras saites', (inLink.match(/<a /g) ?? []).length, 1)
+  contains('esošā saite paliek', inLink, 'href="https://vizmo.lv/par"')
+}
+
 
 /*
  * Sanitizētāja maiņa: DOMPurify -> sanitize-html (2026-10-03).

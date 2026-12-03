@@ -6,6 +6,8 @@ export type PostAuthor = {
   full_name: string
   slug: string
   avatar_url: string | null
+  /** Pārbaudīts profils: saites viņa rakstos ir pilnvērtīgas. */
+  is_verified: boolean
 }
 
 export type PostSummary = {
@@ -35,10 +37,11 @@ function firstAuthor(value: unknown): PostAuthor | null {
     full_name: author.full_name,
     slug: author.slug,
     avatar_url: author.avatar_url ?? null,
+    is_verified: author.is_verified === true,
   }
 }
 
-const AUTHOR_SELECT = 'coach_profiles(full_name, slug, avatar_url)'
+const AUTHOR_SELECT = 'coach_profiles(full_name, slug, avatar_url, is_verified)'
 
 export async function listPublishedPosts(): Promise<PostSummary[]> {
   const supabase = createPublicClient()

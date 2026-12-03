@@ -65,7 +65,9 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
   if (!post) notFound()
 
   const t = await getTranslations('Blog')
-  const html = renderMarkdown(post.content)
+  const html = renderMarkdown(post.content, {
+    trustedAuthor: post.author?.is_verified === true,
+  })
   const minutes = readingMinutes(post.content)
 
   /*

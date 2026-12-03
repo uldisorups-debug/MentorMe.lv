@@ -1,5 +1,6 @@
-import { marked } from 'marked'
+import { Marked, type TokenizerExtension } from 'marked'
 import sanitizeHtml from 'sanitize-html'
+import { cleanText, TLDS, toHref } from './linkify.ts'
 
 /**
  * Markdown -> drošs HTML.
@@ -100,13 +101,15 @@ function isInternalLink(href: string, siteHost: string): boolean {
  * reģistrējas, dabū dofollow saites, lapa kļūst par spameru mērķi, un
  * Google soda visu domēnu, arī godīgos autorus.
  *
- * Izņēmums — TRUSTED_HOSTS: paša īpašnieka vietnes.
+ * Izņēmumi: TRUSTED_HOSTS (paša īpašnieka vietnes) un pārbaudīti autori.
+ * Pārbaudītam profilam saites aprakstā jau ir pilnvērtīgas, tāpēc arī
+ * viņa rakstos tās ir tādas pašas — cilvēku pārbaudījām mēs paši.
  *
  * Agrāk to darīja regulāra izteiksme pār jau gatavu HTML. Tā kļūdījās,
  * ja title vērtība beidzās ar "href=" — saite salūza. Tagad atribūtus
  * mainām sanitizētājā, pirms HTML vispār ir uzrakstīts.
  */
-function linkAttribs(siteHost: string): sanitizeHtml.Transformer {
+function linkAttribs(siteHost: string, trustedAuthor: boolean): sanitizeHtml.Transformer {
   return (tagName, attribs) => {
     const { attribs: normalized } = normalizeAttribs(tagName, attribs)
     const href = normalized.href
@@ -120,7 +123,8 @@ function linkAttribs(siteHost: string): sanitizeHtml.Transformer {
       if (name !== 'rel' && name !== 'target' && name !== 'href') result[name] = value
     }
     result.href = href
-    result.rel = isTrustedHost(href) ? 'noopener' : 'ugc nofollow noopener'
+    const followed = isTrustedHost(href) || (trustedAuthor && /^https?:/i.test(href))
+    result.rel = followed ? 'noopener' : 'ugc nofollow noopener'
     result.target = '_blank'
     return { tagName, attribs: result }
   }
@@ -195,17 +199,98 @@ function plainTextHtml(source: string): string {
     .join('\n')
 }
 
-export function renderMarkdown(source: string, siteHost = 'mentorme.lv'): string {
+/*
+ * Domēns bez https:// tekstā ("annalieckalnina.com") kļūst par saiti.
+ *
+ * GFM pats saista tikai https://… un www.…, bet cilvēki raksta vienkārši
+ * "manalapa.lv". Raksts ir vieta, kur autors ved lasītāju pie sevis, un
+ * neklikšķināma adrese to sabojā. Tāpēc atpazīstam domēnu ar zināmu
+ * galotni (tās pašas, kas profila aprakstā), bet:
+ *  - ne saites tekstā (tur jau ir saite),
+ *  - ne e-pastā (info@vizmo.lv) un ne garākas adreses vidū,
+ *  - ne mūsu pašu vietni: "MentorMe.lv" tekstā ir zīmola nosaukums.
+ * Ceļā neņemam * un ~, lai **manalapa.lv/par** paliek treknraksts.
+ * Galotne mazajiem vai lielajiem burtiem, ne jaukti: "darbu.No rīta"
+ * (aizmirsta atstarpe) nav saite uz darbu.no.
+ */
+const BARE_DOMAIN = `(?:[a-zA-Z0-9][a-zA-Z0-9-]*\\.)+(?:${TLDS}|${TLDS.toUpperCase()})(?![\\w-]|\\.[a-zA-Z0-9])(?:/[^\\s<>"*~]*)?`
+const BARE_DOMAIN_AT_START = new RegExp(`^${BARE_DOMAIN}`)
+const BARE_DOMAIN_ANYWHERE = new RegExp(`(?<![\\w@./:-])${BARE_DOMAIN}`)
+const TRAILING_PUNCTUATION = /[.,;:!?)\]}'"»”_]+$/
+
+function bareDomainHref(text: string, siteHost: string): string | null {
+  const href = text ? toHref(text) : null
+  return href && !isInternalLink(href, siteHost) ? href : null
+}
+
+function bareDomainLinks(siteHost: string): TokenizerExtension {
+  const anywhere = new RegExp(BARE_DOMAIN_ANYWHERE.source, 'g')
+  return {
+    name: 'bareDomain',
+    level: 'inline',
+    // Pirmā vieta, kur tokenizer tiešām izveidos saiti, citādi marked
+    // nogriež tekstu pa vienam burtam un saite sākas vārda vidū
+    start(src) {
+      anywhere.lastIndex = 0
+      for (const match of src.matchAll(anywhere)) {
+        const text = match[0].replace(TRAILING_PUNCTUATION, '')
+        if (bareDomainHref(text, siteHost)) return match.index
+      }
+      return undefined
+    },
+    tokenizer(src, tokens) {
+      if (this.lexer.state.inLink) return undefined
+      // Ne vārda, e-pasta vai garākas adreses vidū
+      const previous = tokens.at(-1)?.raw.slice(-1)
+      if (previous && /[\w@./:-]/.test(previous)) return undefined
+      const match = BARE_DOMAIN_AT_START.exec(src)
+      if (!match) return undefined
+      const text = match[0].replace(TRAILING_PUNCTUATION, '')
+      const href = bareDomainHref(text, siteHost)
+      if (!href) return undefined
+      return {
+        type: 'link',
+        raw: text,
+        href,
+        title: null,
+        text,
+        tokens: [{ type: 'text', raw: text, text }],
+      }
+    },
+  }
+}
+
+const parsers = new Map<string, Marked>()
+
+function parserFor(siteHost: string): Marked {
+  let parser = parsers.get(siteHost)
+  if (!parser) {
+    parser = new Marked({ gfm: true, breaks: true, extensions: [bareDomainLinks(siteHost)] })
+    parsers.set(siteHost, parser)
+  }
+  return parser
+}
+
+export type RenderOptions = {
+  siteHost?: string
+  /** Pārbaudīts autors: ārējās saites bez nofollow, tāpat kā profilā. */
+  trustedAuthor?: boolean
+}
+
+export function renderMarkdown(input: string, options: RenderOptions = {}): string {
+  const { siteHost = 'mentorme.lv', trustedAuthor = false } = options
+  // Neredzamās rakstzīmes (U+2060, U+FFFC…) no telefona salauž adreses
+  const source = cleanText(input)
   let raw: string
   try {
-    raw = marked.parse(source, { async: false, gfm: true, breaks: true })
+    raw = parserFor(siteHost).parse(source, { async: false })
   } catch (error) {
     console.error('Markdown neizdevās apstrādāt, rādām kā tekstu:', error)
     return plainTextHtml(source)
   }
   return sanitizeHtml(raw, {
     ...SANITIZE_OPTIONS,
-    transformTags: { a: linkAttribs(siteHost), '*': normalizeAttribs },
+    transformTags: { a: linkAttribs(siteHost, trustedAuthor), '*': normalizeAttribs },
   })
 }
 

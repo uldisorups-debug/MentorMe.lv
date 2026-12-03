@@ -24,7 +24,7 @@ export function cleanText(text: string): string {
   return text.replace(INVISIBLE, '')
 }
 
-const TLDS = 'lv|com|eu|net|org|io|ee|lt|de|co|me|info|app|dev|uk|fi|se|no|pl'
+export const TLDS = 'lv|com|eu|net|org|io|ee|lt|de|co|me|info|app|dev|uk|fi|se|no|pl'
 
 const URL_PATTERN = new RegExp(
   `(?:https?://[^\\s<>"]+|www\\.[^\\s<>"]+|\\b[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)*\\.(?:${TLDS})\\b(?:/[^\\s<>"]*)?)`,
