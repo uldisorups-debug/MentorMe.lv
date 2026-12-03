@@ -116,6 +116,8 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['jauns-vaditajs-vaditaju-koucings', 'Jauns vadītājs un vadītāju koučings'],
       ['attiecibu-krize-attiecibu-koucs-vai-paru-terapeits', 'Attiecību krīze: attiecību koučs vai pāru terapeits'],
       ['prokrastinacija-ka-beigt-atlikt-darbus', 'Prokrastinācija: kā beidzot sākt'],
+      ['ka-celt-pasapzinu-un-pasvertejumu', 'Kā celt pašapziņu un pašvērtējumu'],
+      ['ka-deleget-darbu-vaditajam', 'Kā deleģēt darbu: vadītājiem'],
       ['cik-maksa-koucs-mentors-latvija', 'Cik maksā koučs un mentors Latvijā'],
     ],
     other: { path: '/mentori', label: 'Mentori Latvijā' },
