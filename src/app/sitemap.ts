@@ -77,6 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url(routing.defaultLocale, '/mentori'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: url(routing.defaultLocale, '/kouci'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: url(routing.defaultLocale, '/cenas'), lastModified: listsModified, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: url(routing.defaultLocale, '/specialistiem'), lastModified: new Date('2026-12-03'), changeFrequency: 'monthly' as const, priority: 0.6 },
     ...entry('/ka-tas-darbojas', 'monthly', 0.7, staticModified),
     ...entry('/kontakti', 'monthly', 0.3, staticModified),
     ...entry('/baneri', 'monthly', 0.2, staticModified),
