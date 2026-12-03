@@ -11,7 +11,7 @@ export function profilePaths(
   spheres: string[]
 ): string[] {
   // Sākumlapa un lapas "Mentori Latvijā" un "Kouči Latvijā" rāda visus
-  const paths = new Set<string>(['/', '/mentori', '/kouci'])
+  const paths = new Set<string>(['/', '/mentori', '/kouci', '/cenas'])
   for (const f of footprints) {
     if (SAFE.test(f.slug)) paths.add(`/${f.slug}`)
     for (const niche of f.niches) {

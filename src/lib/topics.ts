@@ -145,3 +145,37 @@ export async function loadRolePage(role: Role, locale: string): Promise<RolePage
     regionNames: Object.fromEntries(taxonomy.regions.map((r) => [r.value, r.label])),
   }
 }
+
+export type PricePageData = {
+  all: CoachCardData[]
+  kouci: CoachCardData[]
+  mentori: CoachCardData[]
+  taxonomy: Awaited<ReturnType<typeof loadTaxonomy>>
+}
+
+/** Cenu lapai: visi profili, kouči un mentori atsevišķi, taksonomija. */
+export async function loadPricePage(locale: string): Promise<PricePageData> {
+  const supabase = createPublicClient()
+  const [{ data, error }, all, taxonomy] = await Promise.all([
+    supabase
+      .from('coach_profiles')
+      .select('id, tagline, bio, niches, is_background')
+      .eq('is_published', true)
+      .limit(1000),
+    loadPublishedCards(),
+    loadTaxonomy(locale),
+  ])
+  if (error) console.error('Neizdevās ielādēt profilus cenu lapai:', error.message)
+
+  const rows = data ?? []
+  const ids = (role: Role) =>
+    new Set(rows.filter((row) => matchesRole(role, row)).map((row) => row.id))
+  const kouci = ids('kouci')
+  const mentori = ids('mentori')
+  return {
+    all,
+    kouci: all.filter((c) => kouci.has(c.id)),
+    mentori: all.filter((c) => mentori.has(c.id)),
+    taxonomy,
+  }
+}

@@ -11,6 +11,7 @@ export function SiteFooter() {
   const links = [
     { href: '/mentori', label: t('mentors') },
     { href: '/kouci', label: t('coaches') },
+    { href: '/cenas', label: t('prices') },
     { href: '/ka-tas-darbojas', label: tNav('howItWorks') },
     { href: '/auth/login?next=%2Fdashboard%2Fprofile', label: t('addProfile') },
     { href: '/kontakti', label: t('contact') },
