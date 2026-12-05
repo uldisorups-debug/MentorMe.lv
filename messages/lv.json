@@ -122,7 +122,9 @@
     "mid": "Vidēja",
     "premium": "Augstākā",
     "range": "{from}-{to} € / nodarbība",
-    "from": "no {from} € / nodarbība"
+    "from": "no {from} € / nodarbība",
+    "upTo": "līdz {to} € / nodarbība",
+    "exact": "{from} € / nodarbība"
   },
   "HowItWorks": {
     "title": "Kā tas darbojas",

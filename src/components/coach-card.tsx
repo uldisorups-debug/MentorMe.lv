@@ -10,6 +10,7 @@ import {
   PRICE_TIER_STEPS,
   type CoachCardData,
 } from '@/lib/coaches'
+import { priceAmount } from '@/lib/price-text'
 import { cn } from '@/lib/utils'
 
 function PriceTag({ coach }: { coach: CoachCardData }) {
@@ -22,12 +23,8 @@ function PriceTag({ coach }: { coach: CoachCardData }) {
     )
   }
 
-  const amount =
-    coach.price_from && coach.price_to
-      ? t('range', { from: coach.price_from, to: coach.price_to })
-      : coach.price_from
-        ? t('from', { from: coach.price_from })
-        : null
+  const price = priceAmount(coach.price_from, coach.price_to)
+  const amount = price ? t(price.key, price.values) : null
 
   return (
     <span className="flex items-baseline gap-2 text-sm">

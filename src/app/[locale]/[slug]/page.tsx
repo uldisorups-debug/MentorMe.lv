@@ -34,6 +34,7 @@ import { CoachCard } from '@/components/coach-card'
 import { loadTaxonomy } from '@/lib/taxonomy'
 import { loadPublishedCards } from '@/lib/topics'
 import { nicheToSphereMap, similarCoaches, topicPath } from '@/lib/topic-index'
+import { priceAmount } from '@/lib/price-text'
 
 /** Tēmas un nozares, kurām nav savas lapas — tās ir atkritne, ne joma */
 const NO_TOPIC_PAGE = new Set(['cits', 'cits-prasme'])
@@ -203,14 +204,13 @@ export default async function CoachProfilePage({
   const mainSphere = spheres.find((s) => !NO_TOPIC_PAGE.has(s.value))
 
   const qualKey = qualificationKey(coach.qualification)
+  const price = priceAmount(coach.price_from, coach.price_to)
   const priceText =
     coach.price_tier === 'free'
       ? tPrice('free')
-      : coach.price_from && coach.price_to
-        ? tPrice('range', { from: coach.price_from, to: coach.price_to })
-        : coach.price_from
-          ? tPrice('from', { from: coach.price_from })
-          : tPrice(coach.price_tier)
+      : price
+        ? tPrice(price.key, price.values)
+        : tPrice(coach.price_tier)
 
   /*
    * Strukturētie dati. Rakstiem tie bija, profiliem ne — un tieši profils

@@ -48,6 +48,7 @@ import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib
 import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic-seo.ts'
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
+import { priceAmount } from '../src/lib/price-text.ts'
 import {
   buildTopicIndex,
   decodeSlug,
@@ -1133,6 +1134,22 @@ console.log('Tēmu lapu atslēgvārdi')
     const seo = topicSeo(kind, slug, 'lv')
     check(`${key}: virsraksts līdz 60`, (seo?.title.length ?? 99) <= 60, true)
     check(`${key}: bez garās defises`, /[—–]/.test(JSON.stringify(seo)), false)
+  }
+}
+
+console.log('\nCenas teksts')
+{
+  check('abas summas', priceAmount(30, 60), { key: 'range', values: { from: 30, to: 60 } })
+  check('tikai līdz (Zanes gadījums)', priceAmount(null, 20), { key: 'upTo', values: { to: 20 } })
+  check('no 0 līdz 20 ir līdz 20', priceAmount(0, 20), { key: 'upTo', values: { to: 20 } })
+  check('tikai no', priceAmount(40, null), { key: 'from', values: { from: 40 } })
+  check('vienādas summas', priceAmount(25, 25), { key: 'exact', values: { from: 25 } })
+  check('līdz mazāks par no', priceAmount(50, 20), { key: 'from', values: { from: 50 } })
+  check('nekas', priceAmount(null, null), null)
+  check('nulles', priceAmount(0, 0), null)
+  const locales = ['lv', 'en', 'ru'].map((l) => JSON.parse(readFileSync(`messages/${l}.json`, 'utf8')).Price)
+  for (const key of ['range', 'exact', 'from', 'upTo']) {
+    check(`tulkojums ${key} visās valodās`, locales.every((p) => typeof p[key] === 'string'), true)
   }
 }
 
