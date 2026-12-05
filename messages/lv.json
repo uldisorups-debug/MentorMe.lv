@@ -279,7 +279,11 @@
     "tabSignUp": "Izveidot kontu",
     "switchToSignUp": "Izveidot kontu ar šo adresi",
     "confirmedTitle": "E-pasts apstiprināts!",
-    "confirmedBody": "Konts ir gatavs. Ienāc ar savu e-pastu un paroli, ko izvēlējies reģistrējoties."
+    "confirmedBody": "Konts ir gatavs. Ienāc ar savu e-pastu un paroli, ko izvēlējies reģistrējoties.",
+    "inAppTitle": "Tu atvēri lapu {app} lietotnē",
+    "inAppBody": "Google pieteikšanās lietotņu iekšējos pārlūkos nedarbojas. Pieskaries ⋯ vai ↗ augšējā stūrī un izvēlies \"Atvērt pārlūkā\" (Open in browser). Vari arī reģistrēties tepat ar e-pastu un paroli.",
+    "inAppOpenChrome": "Atvērt Chrome pārlūkā",
+    "errGeneric": "Neizdevās. Pamēģini vēlreiz vai atver lapu citā pārlūkā."
   },
   "Editor": {
     "title": "Mans profils",
