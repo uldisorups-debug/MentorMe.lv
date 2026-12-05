@@ -46,6 +46,7 @@ import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
 import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib/seo-title.ts'
 import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic-seo.ts'
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
+import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import {
   buildTopicIndex,
   decodeSlug,
@@ -1050,6 +1051,21 @@ check('teksts: OBJ rakstzīme pazūd', cleanText('a\uFFFCb\u200Bc'), 'abc')
 check('teksts: emocijzīme paliek vesela', cleanText('👩\u200D💻'), '👩\u200D💻')
 check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
 check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
+
+console.log('Lietotņu iekšējie pārlūki')
+{
+  const ig = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 345.0.0.0.0 (iPhone14,5; iOS 17_5; lv_LV)'
+  const fb = 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/470.0.0.0;]'
+  const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
+  check('Instagram', inAppBrowser(ig), 'Instagram')
+  check('Facebook Android', inAppBrowser(fb), 'Facebook')
+  check('Safari nav lietotne', inAppBrowser(safari), null)
+  check('tukšs', inAppBrowser(null), null)
+  check('Android', isAndroid(fb), true)
+  check('iPhone nav Android', isAndroid(ig), false)
+  check('Chrome saite', chromeIntentUrl('https://mentorme.lv/auth/login?next=%2Fdashboard'), 'intent://mentorme.lv/auth/login?next=%2Fdashboard#Intent;scheme=https;package=com.android.chrome;end')
+  check('ne https', chromeIntentUrl('javascript:alert(1)'), null)
+}
 
 console.log('Cenu statistika')
 {

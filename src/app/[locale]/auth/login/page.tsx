@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
-import { ShieldCheck } from 'lucide-react'
+import { ExternalLink, ShieldCheck } from 'lucide-react'
 import { LoginForm } from './login-form'
+import { formError as parseFormError, formMode as parseFormMode, type Mode } from '@/lib/auth-form'
+import { localePath } from '@/i18n/routing'
+import { chromeIntentUrl, inAppBrowser, isAndroid } from '@/lib/in-app-browser'
 import { safeNext } from '@/lib/safe-next'
+import { SITE_URL } from '@/lib/supabase/config'
 
 export const metadata: Metadata = {
   title: 'Ienākt',
@@ -10,10 +15,29 @@ export const metadata: Metadata = {
 }
 
 export default async function LoginPage({
+  params: routeParams,
   searchParams,
 }: PageProps<'/[locale]/auth/login'>) {
-  const params = await searchParams
+  const [{ locale }, params, requestHeaders] = await Promise.all([
+    routeParams,
+    searchParams,
+    headers(),
+  ])
   const t = await getTranslations('Auth')
+  const str = (key: string) => (typeof params[key] === 'string' ? (params[key] as string) : '')
+
+  // Instagram, Facebook u.c. iekšējais pārlūks: Google tur bloķē pieteikšanos
+  const userAgent = requestHeaders.get('user-agent')
+  const inApp = inAppBrowser(userAgent)
+  const here = `${SITE_URL}${localePath(locale, '/auth/login')}${
+    str('next') ? `?next=${encodeURIComponent(str('next'))}` : ''
+  }`
+  const androidIntent = inApp && isAndroid(userAgent) ? chromeIntentUrl(here) : null
+
+  // Servera formas (/auth/email) rezultāts, ja lapas skripti nestrādāja
+  const formMode = parseFormMode(str('mode'))
+  const formError = parseFormError(str('err'))
+  const formSent = str('sent') === 'signup' || str('sent') === 'forgot' ? (str('sent') as 'signup' | 'forgot') : null
 
   const next = safeNext(typeof params.next === 'string' ? params.next : null)
 
@@ -28,7 +52,8 @@ export default async function LoginPage({
    */
   const confirmed = params.confirmed === '1'
   // Apstiprinātam kontam jāienāk, ne jāreģistrējas vēlreiz
-  const startMode = !confirmed && next.startsWith('/dashboard') ? 'signup' : 'signin'
+  const startMode: Mode =
+    formMode ?? (!confirmed && next.startsWith('/dashboard') ? 'signup' : 'signin')
 
   /*
    * Paskaidrojums atkarīgs no tā, kāpēc cilvēks šeit nonāca.
@@ -53,8 +78,32 @@ export default async function LoginPage({
       </h1>
       <p className="mt-3 text-mist">{lead}</p>
 
+      {inApp && (
+        <div className="mt-6 rounded-xl border border-gold/30 bg-gold/5 px-4 py-4 text-sm">
+          <p className="font-medium">{t('inAppTitle', { app: inApp })}</p>
+          <p className="mt-1 leading-relaxed text-mist">{t('inAppBody')}</p>
+          {androidIntent && (
+            <a
+              href={androidIntent}
+              className="mt-3 inline-flex items-center gap-1.5 text-gold hover:underline"
+            >
+              <ExternalLink className="size-4" />
+              {t('inAppOpenChrome')}
+            </a>
+          )}
+        </div>
+      )}
+
       <div className="mt-8">
-        <LoginForm next={next} startMode={startMode} confirmed={confirmed} />
+        <LoginForm
+          next={next}
+          startMode={startMode}
+          confirmed={confirmed}
+          initialEmail={str('email')}
+          initialError={formError}
+          initialSent={formSent}
+          inApp={inApp}
+        />
       </div>
 
       <div className="mt-8 flex gap-3 rounded-xl border border-hairline bg-surface px-4 py-4">

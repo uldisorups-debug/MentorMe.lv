@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { KeyRound, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,11 +12,12 @@ import {
 } from '@/components/provider-icons'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
+import { localePath } from '@/i18n/routing'
+import type { FormError, Mode } from '@/lib/auth-form'
 import { validateContact } from '@/lib/contacts'
 import type { AuthErrorKey } from '@/lib/auth-errors'
 import { authErrorKey, MIN_PASSWORD_LENGTH, passwordTooShort } from '@/lib/auth-errors'
 
-type Mode = 'signin' | 'signup' | 'forgot'
 type Sent = { kind: 'signup' | 'forgot'; email: string }
 
 /** Supabase provider ID — LinkedIn jaunākais ir linkedin_oidc, ne linkedin. */
@@ -40,22 +41,55 @@ export function LoginForm({
   next,
   startMode = 'signin',
   confirmed = false,
+  initialEmail = '',
+  initialError = null,
+  initialSent = null,
+  inApp = null,
 }: {
   next: string
   /** E-pasts apstiprināts citā pārlūkā — atliek ienākt ar paroli */
   confirmed?: boolean
   /** Ar ko lapa atveras — to izlemj lapa pēc tā, no kurienes cilvēks nāk */
-  startMode?: 'signin' | 'signup'
+  startMode?: Mode
+  /** Servera formas (/auth/email) rezultāts, ja skripti nestrādāja */
+  initialEmail?: string
+  initialError?: FormError | null
+  initialSent?: Sent['kind'] | null
+  /** Lietotnes iekšējais pārlūks (Instagram u.c.): Google tur nestrādā */
+  inApp?: string | null
 }) {
   const t = useTranslations('Auth')
+  const locale = useLocale()
   const [mode, setMode] = useState<Mode>(startMode)
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState<Provider | 'email' | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(
+    initialError
+      ? initialError === 'passwordShort'
+        ? t('passwordShort', { min: MIN_PASSWORD_LENGTH })
+        : t(initialError)
+      : null
+  )
   /** Vajadzīgs, lai pie nepareizas paroles varam piedāvāt izveidot kontu */
-  const [errorKey, setErrorKey] = useState<AuthErrorKey>(null)
-  const [sent, setSent] = useState<Sent | null>(null)
+  const [errorKey, setErrorKey] = useState<AuthErrorKey>(
+    initialError === 'errInvalidCredentials' ? 'errInvalidCredentials' : null
+  )
+  const [sent, setSent] = useState<Sent | null>(
+    initialSent && initialEmail ? { kind: initialSent, email: initialEmail } : null
+  )
+
+  /*
+   * Google lietotņu iekšējos pārlūkos pieteikšanos bloķē, tāpēc tur pogu
+   * nerādām: lapā augšā ir norāde atvērt lapu īstā pārlūkā.
+   */
+  const providers = inApp ? PROVIDERS.filter((p) => p.id !== 'google') : PROVIDERS
+
+  /** Parasta saite: strādā arī tad, ja lapas skripti nav ielādējušies */
+  function oauthHref(provider: Provider): string {
+    const params = new URLSearchParams({ provider, next })
+    return `${localePath(locale, '/auth/oauth')}?${params.toString()}`
+  }
 
   /** flow — lai atgriešanās punkts zina, kāda saite tā bija (sk. callback) */
   function callbackUrl(target = next, flow?: 'signup'): string {
@@ -79,25 +113,6 @@ export function LoginForm({
     // Adrese paliek: cilvēks to jau ierakstīja, un otrreiz to prasīt
     // nozīmētu sodīt par to, ka viņš uzminēja nepareizo pogu
     setPassword('')
-  }
-
-  async function signInWithProvider(provider: Provider) {
-    setPending(provider)
-    setError(null)
-
-    const supabase = createClient()
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo: callbackUrl() },
-    })
-
-    if (oauthError) {
-      // Tipiskākais iemesls: provider nav ieslēgts vai tam ir svešas atslēgas
-      console.error('OAuth kļūda:', oauthError.message)
-      showError(oauthError.message)
-      setPending(null)
-    }
-    // Ja viss labi, pārlūks jau aiziet uz provider lapu
   }
 
   async function submit(event: React.FormEvent) {
@@ -234,32 +249,42 @@ export function LoginForm({
           className="flex gap-1 rounded-xl border border-hairline bg-surface p-1"
         >
           {(['signup', 'signin'] as const).map((option) => (
-            <button
+            // Saite, nevis poga: bez skriptiem tā atver lapu vajadzīgajā režīmā
+            <a
               key={option}
-              type="button"
-              aria-pressed={mode === option}
-              onClick={() => switchMode(option)}
+              href={`?${new URLSearchParams({ next, mode: option }).toString()}`}
+              aria-current={mode === option ? 'true' : undefined}
+              onClick={(event) => {
+                event.preventDefault()
+                switchMode(option)
+              }}
               className={cn(
-                'flex-1 rounded-lg px-3 py-2.5 text-sm transition-colors',
+                'flex-1 rounded-lg px-3 py-2.5 text-center text-sm transition-colors',
                 mode === option
                   ? 'bg-gold/15 text-cream'
                   : 'text-mist hover:text-cream'
               )}
             >
               {option === 'signup' ? t('tabSignUp') : t('tabSignIn')}
-            </button>
+            </a>
           ))}
         </div>
       )}
 
       <div className="flex flex-col gap-3">
-        {PROVIDERS.map((provider) => (
+        {providers.map((provider) => (
           <Button
             key={provider.id}
             variant="outline"
             className="h-12 w-full justify-center gap-3 text-base"
-            disabled={pending !== null}
-            onClick={() => signInWithProvider(provider.id)}
+            nativeButton={false}
+            render={
+              <a
+                href={oauthHref(provider.id)}
+                onClick={() => setPending(provider.id)}
+                aria-disabled={pending !== null}
+              />
+            }
           >
             <provider.icon className="size-5" />
             {pending === provider.id ? t('redirecting') : t(provider.labelKey)}
@@ -277,12 +302,25 @@ export function LoginForm({
         <p className="text-sm leading-relaxed text-mist">{t('resetLead')}</p>
       )}
 
-      <form onSubmit={submit} className="flex flex-col gap-3" noValidate>
+      {/*
+        method/action ir rezerve: ja skripti nav ielādējušies, pārlūks
+        formu nosūta serverim (/auth/email), nevis pārlādē tukšu lapu.
+      */}
+      <form
+        onSubmit={submit}
+        method="post"
+        action={localePath(locale, '/auth/email')}
+        className="flex flex-col gap-3"
+        noValidate
+      >
+        <input type="hidden" name="mode" value={mode} />
+        <input type="hidden" name="next" value={next} />
         <label htmlFor="login-email" className="text-sm text-mist">
           {t('emailLabel')}
         </label>
         <Input
           id="login-email"
+          name="email"
           type="email"
           autoComplete="email"
           placeholder={t('emailPlaceholder')}
@@ -301,6 +339,7 @@ export function LoginForm({
             </label>
             <Input
               id="login-password"
+              name="password"
               type="password"
               autoComplete={
                 mode === 'signup' ? 'new-password' : 'current-password'

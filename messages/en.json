@@ -279,7 +279,11 @@
     "tabSignUp": "Create an account",
     "switchToSignUp": "Create an account with this address",
     "confirmedTitle": "Email confirmed!",
-    "confirmedBody": "Your account is ready. Sign in with the email and password you chose when registering."
+    "confirmedBody": "Your account is ready. Sign in with the email and password you chose when registering.",
+    "inAppTitle": "You opened this page in the {app} app",
+    "inAppBody": "Google sign-in does not work inside in-app browsers. Tap ⋯ or ↗ in the top corner and choose \"Open in browser\". You can also sign up here with email and password.",
+    "inAppOpenChrome": "Open in Chrome",
+    "errGeneric": "Something went wrong. Try again or open the page in another browser."
   },
   "Contact": {
     "sendMessage": "Send a message",
