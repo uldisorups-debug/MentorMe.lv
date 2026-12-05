@@ -72,6 +72,55 @@ function toBlob(
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality))
 }
 
+type Decoded = {
+  image: CanvasImageSource
+  width: number
+  height: number
+  release: () => void
+}
+
+/*
+ * Bildes atkodēšana ar rezerves ceļu.
+ *
+ * createImageBitmap ar imageOrientation vecākā Safari (iOS 16.0 u.c.)
+ * met kļūdu, un speciāliste ar tādu iPhone redzēja "Šo attēlu neizdevās
+ * nolasīt" pie katras bildes. Tad atkodējam caur parastu <img>: Safari to
+ * pagriež pēc EXIF pats, un canvas zīmē jau pagrieztu bildi.
+ */
+async function decode(file: File): Promise<Decoded | null> {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      // imageOrientation: telefona bildes bieži ir pagrieztas, un pagrieziens
+      // dzīvo EXIF datos, kurus mēs tūlīt izmetīsim. Jāpielieto tagad.
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
+      return { image: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close() }
+    } catch {
+      // Ejam uz rezerves ceļu
+    }
+  }
+
+  const url = URL.createObjectURL(file)
+  try {
+    const image = new Image()
+    image.decoding = 'async'
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve()
+      image.onerror = () => reject(new Error('decode'))
+      image.src = url
+    })
+    const width = image.naturalWidth
+    const height = image.naturalHeight
+    if (!width || !height) {
+      URL.revokeObjectURL(url)
+      return null
+    }
+    return { image, width, height, release: () => URL.revokeObjectURL(url) }
+  } catch {
+    URL.revokeObjectURL(url)
+    return null
+  }
+}
+
 export async function shrinkImage(file: File): Promise<ResizeResult> {
   if (!file.type.startsWith('image/')) {
     return { ok: false, error: 'not-an-image' }
@@ -81,16 +130,10 @@ export async function shrinkImage(file: File): Promise<ResizeResult> {
     return { ok: false, error: 'input-too-large' }
   }
 
-  let bitmap: ImageBitmap
-  try {
-    // imageOrientation: telefona bildes bieži ir pagrieztas, un pagrieziens
-    // dzīvo EXIF datos, kurus mēs tūlīt izmetīsim. Jāpielieto tagad.
-    bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
-  } catch {
-    return { ok: false, error: 'decode-failed' }
-  }
+  const source = await decode(file)
+  if (!source) return { ok: false, error: 'decode-failed' }
 
-  const { width, height } = fitWithin(bitmap.width, bitmap.height)
+  const { width, height } = fitWithin(source.width, source.height)
 
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -98,12 +141,12 @@ export async function shrinkImage(file: File): Promise<ResizeResult> {
 
   const context = canvas.getContext('2d')
   if (!context) {
-    bitmap.close()
+    source.release()
     return { ok: false, error: 'decode-failed' }
   }
 
-  context.drawImage(bitmap, 0, 0, width, height)
-  bitmap.close()
+  context.drawImage(source.image, 0, 0, width, height)
+  source.release()
 
   // WebP ir mazāks pie tās pašas kvalitātes. Ja pārlūks to neprot,
   // toBlob klusi atdod PNG — tad labāk paši lūdzam JPEG.
