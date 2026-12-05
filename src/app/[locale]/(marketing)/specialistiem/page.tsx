@@ -242,6 +242,11 @@ export default async function Page({ params }: PageProps<'/[locale]/specialistie
         <h2 className="font-display text-2xl">Lasi vairāk</h2>
         <ul className="mt-4 flex flex-col gap-2 text-sm">
           {[
+            ['/blog/ka-pardot-savas-zinasanas', 'Kā pārdot savas zināšanas: konsultācijas, privātstundas un kursi'],
+            ['/blog/ka-noteikt-cenu-konsultacijam-privatstundam', 'Kā noteikt cenu konsultācijām un privātstundām'],
+            ['/blog/ka-klut-par-koucu-latvija', 'Kā kļūt par kouču Latvijā'],
+            ['/blog/ka-klut-par-mentoru', 'Kā kļūt par mentoru un dalīties ar pieredzi'],
+            ['/blog/ka-noorganizet-retritu', 'Kā noorganizēt retrītu'],
             ['/blog/ka-klut-par-privatskolotaju-pirmie-skoleni', 'Kā kļūt par privātskolotāju un atrast pirmos skolēnus'],
             ['/blog/ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus'],
             ['/blog/icf-sertifikacija-acc-pcc-mcc', 'ICF sertifikācija: ACC, PCC un MCC'],
