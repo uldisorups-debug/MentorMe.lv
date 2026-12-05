@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 // Validācijas testi. Palaišana: npm run test:validation
 // Node 24 nolasa .ts tieši, tāpēc testu ietvars nav vajadzīgs.
 
@@ -1051,6 +1052,29 @@ check('teksts: OBJ rakstzīme pazūd', cleanText('a\uFFFCb\u200Bc'), 'abc')
 check('teksts: emocijzīme paliek vesela', cleanText('👩\u200D💻'), '👩\u200D💻')
 check('saite: bez saitēm viens gabals', linkifyBio('Esmu koučs.'), [{ text: 'Esmu koučs.' }])
 check('saite: ne vairāk par limitu', bioLinks('a.lv b.lv c.lv d.lv e.lv f.lv g.lv').length, 5)
+
+console.log('Vecāki iPhone (Safari 15-16.3)')
+{
+  // Regulāro izteiksmju "(?<=" un "(?<!" Safari saprot tikai no 16.4.
+  // Pārlūka kodā tā ir sintakses kļūda moduļa ielādē, un nestrādā vesela lapa.
+  const files: string[] = []
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const path = `${dir}/${name}`
+      if (statSync(path).isDirectory()) walk(path)
+      else if (/\.(ts|tsx)$/.test(name)) files.push(path)
+    }
+  }
+  walk('src')
+  const offenders = files.filter((file) =>
+    readFileSync(file, 'utf8')
+      .split('\n')
+      .some((line) => !/^\s*(\*|\/\/|\/\*)/.test(line) && /\(\?<[=!]/.test(line))
+  )
+  check('nav lookbehind pārlūka kodā', offenders, [])
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+  check('browserslist ietver Safari 15', (pkg.browserslist as string[]).includes('ios_saf 15'), true)
+}
 
 console.log('Lietotņu iekšējie pārlūki')
 {
