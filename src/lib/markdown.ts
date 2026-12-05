@@ -215,7 +215,13 @@ function plainTextHtml(source: string): string {
  */
 const BARE_DOMAIN = `(?:[a-zA-Z0-9][a-zA-Z0-9-]*\\.)+(?:${TLDS}|${TLDS.toUpperCase()})(?![\\w-]|\\.[a-zA-Z0-9])(?:/[^\\s<>"*~]*)?`
 const BARE_DOMAIN_AT_START = new RegExp(`^${BARE_DOMAIN}`)
-const BARE_DOMAIN_ANYWHERE = new RegExp(`(?<![\\w@./:-])${BARE_DOMAIN}`)
+/*
+ * Domēns, kam priekšā nav burta, @, punkta, slīpsvītras vai kola.
+ * Bez "(?<!...)": to Safari saprot tikai no 16.4, un vecākā iPhone
+ * kļūda moduļa ielādē salauztu visu raksta redaktoru. Tāpēc priekšā
+ * stāvošo zīmi notveram 1. grupā un saites sākumu pārbīdām par tās garumu.
+ */
+const BARE_DOMAIN_ANYWHERE = new RegExp(`(^|[^\\w@./:-])(${BARE_DOMAIN})`)
 const TRAILING_PUNCTUATION = /[.,;:!?)\]}'"»”_]+$/
 
 function bareDomainHref(text: string, siteHost: string): string | null {
@@ -233,8 +239,8 @@ function bareDomainLinks(siteHost: string): TokenizerExtension {
     start(src) {
       anywhere.lastIndex = 0
       for (const match of src.matchAll(anywhere)) {
-        const text = match[0].replace(TRAILING_PUNCTUATION, '')
-        if (bareDomainHref(text, siteHost)) return match.index
+        const text = match[2].replace(TRAILING_PUNCTUATION, '')
+        if (bareDomainHref(text, siteHost)) return (match.index ?? 0) + match[1].length
       }
       return undefined
     },
