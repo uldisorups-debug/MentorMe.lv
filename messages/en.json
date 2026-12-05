@@ -122,7 +122,9 @@
     "mid": "Mid",
     "premium": "Premium",
     "range": "€{from}–{to} / session",
-    "from": "from €{from} / session"
+    "from": "from €{from} / session",
+    "upTo": "up to €{to} / session",
+    "exact": "€{from} / session"
   },
   "HowItWorks": {
     "title": "How it works",
