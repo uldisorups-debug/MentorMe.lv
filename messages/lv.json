@@ -5,6 +5,10 @@
     "keywords": "mentors, mentorings, koučs, koučings, biznesa koučs, biznesa mentors, dzīves koučs, vadītāju koučings, privātskolotājs, privātstundas, skolotājs, pasniedzējs, kursi, meistarklases, retrīti, konsultācijas, apmācības, psihologs, mentors Rīgā, koučs Rīgā, mentori Latvijā"
   },
   "Nav": {
+    "myProfile": "Mans profils",
+    "ownerTitle": "Šis ir tavs profils.",
+    "ownerBody": "Cenu, aprakstu, tēmas un kontaktus vari mainīt jebkurā laikā.",
+    "ownerEdit": "Rediģēt profilu",
     "howItWorks": "Kā tas darbojas",
     "forCoaches": "Man pieder zināšanas",
     "skipToContent": "Pāriet uz saturu",
@@ -288,6 +292,9 @@
     "errGeneric": "Neizdevās. Pamēģini vēlreiz vai atver lapu citā pārlūkā."
   },
   "Editor": {
+    "leadLive": "Profils ir publicēts. Maini cenu, aprakstu, tēmas vai kontaktus un nospied \"Saglabāt\". Izmaiņas profilā redzamas uzreiz.",
+    "nichesCount": "Izvēlētas {count} no {max}.",
+    "nichesFull": "Izvēlētas visas {max}. Lai pievienotu citu tēmu, vispirms noņem kādu, uzspiežot uz tās.",
     "title": "Mans profils",
     "lead": "Aizpildi, saglabā, publicē. Melnrakstu neviens neredz.",
     "save": "Saglabāt",

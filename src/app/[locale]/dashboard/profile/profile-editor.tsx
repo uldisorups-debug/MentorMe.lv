@@ -685,6 +685,15 @@ export function ProfileEditor({
             onChange={(next) => set('niches', next)}
             max={MAX_NICHES}
           />
+          {/*
+            Pie četrām tēmām pārējās kļūst pelēkas, un bez paskaidrojuma
+            izskatās, ka jaunu tēmu pievienot nevar vispār.
+          */}
+          <p className="mt-2 text-xs text-mist">
+            {draft.niches.length >= MAX_NICHES
+              ? t('nichesFull', { max: MAX_NICHES })
+              : t('nichesCount', { count: draft.niches.length, max: MAX_NICHES })}
+          </p>
         </Field>
         <TopicSuggest userId={coach.user_id} />
       </Section>
@@ -916,11 +925,15 @@ export function ProfileEditor({
         )}
 
         {coach.is_published && (
+          /*
+            Tajā pašā cilnē. Jaunā cilnē telefonā cilvēks palika profilā
+            un nezināja, ka redaktors ir otrā cilnē. Tagad profilā ir
+            poga "Rediģēt profilu", un nesaglabātas izmaiņas sargā
+            useUnsavedGuard.
+          */
           <LinkButton
             href={`/${coach.slug}`}
             variant="ghost"
-            target="_blank"
-            rel="noopener noreferrer"
             className="h-11 text-mist hover:text-cream"
           >
             {t('viewPublic')}

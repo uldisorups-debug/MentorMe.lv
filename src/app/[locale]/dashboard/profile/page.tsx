@@ -119,7 +119,7 @@ export default async function DashboardProfilePage() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-12">
       <h1 className="font-display text-3xl">{t('title')}</h1>
-      <p className="mt-2 text-mist">{t('lead')}</p>
+      <p className="mt-2 text-mist">{coach.is_published ? t('leadLive') : t('lead')}</p>
 
       <div className="mt-8">
         <ProfileEditor

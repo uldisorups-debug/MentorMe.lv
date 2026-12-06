@@ -18,6 +18,7 @@ import { ContactDialog } from '@/components/contact-dialog'
 import { CultureMatch } from '@/components/culture-match'
 import { LinkButton } from '@/components/link-button'
 import { ProfileViewTracker } from '@/components/profile-view-tracker'
+import { OwnerEditBar } from '@/components/owner-edit-bar'
 import { ReviewForm } from '@/components/review-form'
 import { ReviewList } from '@/components/review-list'
 import { StarRating } from '@/components/star-rating'
@@ -309,6 +310,7 @@ export default async function CoachProfilePage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml([jsonLd, breadcrumbLd]) }}
       />
       <ProfileViewTracker slug={coach.slug} />
+      <OwnerEditBar coachUserId={coach.user_id} />
 
       {/* ---------- Hero ---------- */}
       <section className="border-b border-hairline px-6 py-12">
