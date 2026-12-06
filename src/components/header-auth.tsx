@@ -99,6 +99,8 @@ export function HeaderAuth() {
       <DropdownMenuTrigger
         render={
           <Button variant="ghost" className="ml-2 h-9 gap-1.5 text-mist hover:text-cream">
+            {/* Ikona, lai vārds izskatās pēc konta izvēlnes, nevis pēc uzraksta */}
+            <User className="size-4 shrink-0" />
             <span className="max-w-32 truncate">{state.label}</span>
             <ChevronDown className="size-3.5" />
           </Button>
