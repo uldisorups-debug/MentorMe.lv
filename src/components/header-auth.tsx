@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { ChevronDown, LogOut, ShieldCheck, PenLine, User } from 'lucide-react'
+import { ChevronDown, LogOut, ShieldCheck, PenLine, Pencil, User } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import {
@@ -14,11 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { LinkButton } from '@/components/link-button'
 import { createClient } from '@/lib/supabase/client'
-
-type State =
-  | { kind: 'loading' }
-  | { kind: 'anonymous' }
-  | { kind: 'signed-in'; label: string; isCoach: boolean; isAdmin: boolean }
+import { useAccount } from '@/components/use-account'
 
 /**
  * Galvenes labā puse.
@@ -33,38 +28,7 @@ export function HeaderAuth() {
   const t = useTranslations('Auth')
   const tNav = useTranslations('Nav')
   const router = useRouter()
-  const [state, setState] = useState<State>({ kind: 'loading' })
-
-  useEffect(() => {
-    const supabase = createClient()
-
-    async function load(userId: string | null) {
-      if (!userId) {
-        setState({ kind: 'anonymous' })
-        return
-      }
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('display_name, role, is_admin')
-        .eq('id', userId)
-        .maybeSingle()
-
-      setState({
-        kind: 'signed-in',
-        label: profile?.display_name ?? t('account'),
-        isCoach: profile?.role === 'coach',
-        isAdmin: profile?.is_admin === true,
-      })
-    }
-
-    supabase.auth.getUser().then(({ data }) => load(data.user?.id ?? null))
-
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      load(session?.user.id ?? null)
-    })
-
-    return () => sub.subscription.unsubscribe()
-  }, [t])
+  const state = useAccount()
 
   async function signOut() {
     await createClient().auth.signOut()
@@ -101,7 +65,7 @@ export function HeaderAuth() {
           <Button variant="ghost" className="ml-2 h-9 gap-1.5 text-mist hover:text-cream">
             {/* Ikona, lai vārds izskatās pēc konta izvēlnes, nevis pēc uzraksta */}
             <User className="size-4 shrink-0" />
-            <span className="max-w-32 truncate">{state.label}</span>
+            <span className="max-w-32 truncate">{state.label ?? t('account')}</span>
             <ChevronDown className="size-3.5" />
           </Button>
         }
@@ -114,10 +78,25 @@ export function HeaderAuth() {
           bija atkarīga no profiles.role, un tas nozīmēja, ka tikko
           reģistrējies cilvēks izvēlnē redzēja tikai "Iziet".
         */}
-        <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+        {/*
+          "Mans profils" ved uz parasto profilu, kā to redz citi.
+          Rediģēšana ir atsevišķa rinda, lai savu profilu varētu apskatīt,
+          nebaidoties kaut ko nejauši izmainīt. Melnrakstam publiskas
+          lapas vēl nav, tāpēc tad abas ved uz redaktoru un rāda vienu.
+        */}
+        <DropdownMenuItem
+          render={<Link href={state.publicPath ?? '/dashboard/profile'} />}
+        >
           <User className="size-4" />
           {t('myProfile')}
         </DropdownMenuItem>
+
+        {state.publicPath && (
+          <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+            <Pencil className="size-4" />
+            {tNav('editProfile')}
+          </DropdownMenuItem>
+        )}
 
         {/* Rakstīt var tikai tas, kam profils jau ir — raksts iet kāda vārdā */}
         {state.isCoach && (

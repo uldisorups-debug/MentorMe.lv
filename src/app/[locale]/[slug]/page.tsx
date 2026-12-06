@@ -18,7 +18,7 @@ import { ContactDialog } from '@/components/contact-dialog'
 import { CultureMatch } from '@/components/culture-match'
 import { LinkButton } from '@/components/link-button'
 import { ProfileViewTracker } from '@/components/profile-view-tracker'
-import { OwnerEditBar } from '@/components/owner-edit-bar'
+import { OwnerEditButton } from '@/components/owner-edit-button'
 import { ReviewForm } from '@/components/review-form'
 import { ReviewList } from '@/components/review-list'
 import { StarRating } from '@/components/star-rating'
@@ -310,19 +310,21 @@ export default async function CoachProfilePage({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml([jsonLd, breadcrumbLd]) }}
       />
       <ProfileViewTracker slug={coach.slug} />
-      <OwnerEditBar coachUserId={coach.user_id} />
 
       {/* ---------- Hero ---------- */}
       <section className="border-b border-hairline px-6 py-12">
         <div className="mx-auto max-w-5xl">
-          <LinkButton
-            href="/#kouci"
-            variant="ghost"
-            size="sm"
-            className="-ml-2 mb-6 text-mist hover:text-cream"
-          >
-            ← {t('backToList')}
-          </LinkButton>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <LinkButton
+              href="/#kouci"
+              variant="ghost"
+              size="sm"
+              className="-ml-2 text-mist hover:text-cream"
+            >
+              ← {t('backToList')}
+            </LinkButton>
+            <OwnerEditButton coachUserId={coach.user_id} />
+          </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
             <CoachAvatar

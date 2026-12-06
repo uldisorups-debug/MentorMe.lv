@@ -6,9 +6,7 @@
   },
   "Nav": {
     "myProfile": "Mans profils",
-    "ownerTitle": "Šis ir tavs profils.",
-    "ownerBody": "Cenu, aprakstu, tēmas un kontaktus vari mainīt jebkurā laikā.",
-    "ownerEdit": "Rediģēt profilu",
+    "editProfile": "Rediģēt profilu",
     "howItWorks": "Kā tas darbojas",
     "forCoaches": "Man pieder zināšanas",
     "skipToContent": "Pāriet uz saturu",
@@ -292,6 +290,8 @@
     "errGeneric": "Neizdevās. Pamēģini vēlreiz vai atver lapu citā pārlūkā."
   },
   "Editor": {
+    "titleLive": "Rediģēt profilu",
+    "backToProfile": "Atpakaļ uz profilu",
     "leadLive": "Profils ir publicēts. Maini cenu, aprakstu, tēmas vai kontaktus un nospied \"Saglabāt\". Izmaiņas profilā redzamas uzreiz.",
     "nichesCount": "Izvēlētas {count} no {max}.",
     "nichesFull": "Izvēlētas visas {max}. Lai pievienotu citu tēmu, vispirms noņem kādu, uzspiežot uz tās.",
