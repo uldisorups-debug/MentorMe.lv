@@ -316,6 +316,7 @@
     "writeOwn": "Write your own article"
   },
   "Editor": {
+    "profileTips": "Tips: how to write a profile that attracts clients",
     "titleLive": "Edit profile",
     "backToProfile": "Back to profile",
     "leadLive": "Your profile is live. Change your price, description, topics or contacts and press \"Save\". Changes appear on your profile right away.",

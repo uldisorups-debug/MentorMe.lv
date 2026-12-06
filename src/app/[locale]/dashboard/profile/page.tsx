@@ -4,6 +4,7 @@ import { localePath, nameColumn } from '@/i18n/routing'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { DeleteAccount } from '@/components/dashboard/delete-account'
 import { LinkButton } from '@/components/link-button'
+import { Link } from '@/i18n/navigation'
 import { ProfileEditor } from './profile-editor'
 import { createClient } from '@/lib/supabase/server'
 import { importProviderAvatar } from '@/lib/import-avatar'
@@ -137,6 +138,14 @@ export default async function DashboardProfilePage() {
         {coach.is_published ? t('titleLive') : t('title')}
       </h1>
       <p className="mt-2 text-mist">{coach.is_published ? t('leadLive') : t('lead')}</p>
+      {/* 2026-12-07: 21 no 56 publicētajiem profiliem apraksts bija īsāks par 300 zīmēm */}
+      <Link
+        prefetch={false}
+        href="/blog/ka-uzrakstit-specialista-profilu"
+        className="mt-2 inline-block text-sm text-gold hover:underline"
+      >
+        {t('profileTips')} →
+      </Link>
 
       <div className="mt-8">
         <ProfileEditor
