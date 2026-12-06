@@ -49,11 +49,14 @@ import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
+import { topicGuide } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
   decodeSlug,
+  MIN_INDEXED_PROFILES,
   relatedTopics,
   similarCoaches,
+  topicIndexable,
   topicPath,
 } from '../src/lib/topic-index.ts'
 
@@ -1151,6 +1154,17 @@ console.log('\nCenas teksts')
   for (const key of ['range', 'exact', 'from', 'upTo']) {
     check(`tulkojums ${key} visās valodās`, locales.every((p) => typeof p[key] === 'string'), true)
   }
+}
+
+console.log('\nPlānās tēmu lapas')
+{
+  check('slieksnis ir 3', MIN_INDEXED_PROFILES, 3)
+  check('1 profils bez ievada: noindex', topicIndexable(1, false), false)
+  check('2 profili bez ievada: noindex', topicIndexable(2, false), false)
+  check('3 profili: indeksā', topicIndexable(3, false), true)
+  check('1 profils ar ievadu: indeksā', topicIndexable(1, true), true)
+  check('pirts rituāliem ir ievads', topicGuide('tema', 'pirts-ritu-li', 'lv') !== null, true)
+  check('angliski ievada nav, lemj skaits', topicGuide('tema', 'pirts-ritu-li', 'en'), null)
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
