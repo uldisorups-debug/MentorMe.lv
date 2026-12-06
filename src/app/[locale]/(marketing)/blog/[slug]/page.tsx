@@ -9,6 +9,7 @@ import { PostViewTracker } from '@/components/post-view-tracker'
 import { jsonLdHtml } from '@/lib/json-ld'
 import { renderMarkdown, readingMinutes } from '@/lib/markdown'
 import { loadPost } from '@/lib/posts'
+import { postByline } from '@/lib/post-groups'
 import { extractFaq } from '@/lib/post-faq'
 import { ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { SITE_URL } from '@/lib/supabase/config'
@@ -47,7 +48,7 @@ export async function generateMetadata({
       description: post.excerpt,
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
-      authors: post.author ? [post.author.full_name] : undefined,
+      authors: post.author ? [postByline(post.author)!.name] : undefined,
     },
   }
 }
@@ -69,6 +70,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
     trustedAuthor: post.author?.is_verified === true,
   })
   const minutes = readingMinutes(post.content)
+  const byline = postByline(post.author)
 
   /*
    * Strukturētie dati — bez tiem Google neredz, ka šis ir raksts ar autoru.
@@ -90,18 +92,24 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
      * te nevar zināt, — tāpēc autora foto un vietnes vispārējā bilde.
      */
     image: [
-      ...(post.author?.avatar_url ? [post.author.avatar_url] : []),
+      ...(byline && !byline.isBrand && byline.avatarUrl ? [byline.avatarUrl] : []),
       `${SITE_URL}/${locale}/opengraph-image`,
     ],
     datePublished: post.published_at ?? undefined,
     dateModified: post.updated_at,
     wordCount: post.content.split(/\s+/).filter(Boolean).length,
-    author: post.author
-      ? {
-          '@type': 'Person',
-          name: post.author.full_name,
-          url: `${SITE_URL}${localePath(locale, `/${post.author.slug}`)}`,
-        }
+    /*
+     * MentorMe padomiem autors ir pati organizācija (tā pati, kas
+     * izdevējs), speciālistu rakstiem cilvēks ar saiti uz profilu.
+     */
+    author: byline
+      ? byline.isBrand || !byline.profilePath
+        ? { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: byline.name, url: SITE_URL }
+        : {
+            '@type': 'Person',
+            name: byline.name,
+            url: `${SITE_URL}${localePath(locale, byline.profilePath)}`,
+          }
       : undefined,
     publisher: { '@id': `${SITE_URL}/#org` },
   }
@@ -148,18 +156,18 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
         </h1>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-hairline pb-6 text-sm text-mist">
-          {post.author && (
+          {byline && (
             <a
-              href={`/${post.author.slug}`}
+              href={byline.profilePath ?? '/ka-tas-darbojas'}
               className="flex items-center gap-2 transition-colors hover:text-cream"
             >
               <CoachAvatar
-                name={post.author.full_name}
-                url={post.author.avatar_url}
+                name={byline.name}
+                url={byline.avatarUrl}
                 px={32}
                 className="rounded-full"
               />
-              <span className="text-cream">{post.author.full_name}</span>
+              <span className="text-cream">{byline.name}</span>
             </a>
           )}
           {post.published_at && (
@@ -185,24 +193,25 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
-        {post.author && (
+        {byline && (
           <div className="mt-14 flex flex-wrap items-center gap-4 rounded-2xl border border-hairline bg-surface p-6">
             <CoachAvatar
-              name={post.author.full_name}
-              url={post.author.avatar_url}
+              name={byline.name}
+              url={byline.avatarUrl}
               px={56}
               className="rounded-full"
             />
             <div className="min-w-0 flex-1">
               <p className="text-xs text-mist">{t('by')}</p>
-              <p className="font-display text-lg">{post.author.full_name}</p>
+              <p className="font-display text-lg">{byline.name}</p>
             </div>
+            {/* MentorMe rakstam profila nav: poga ved uz speciālistu sarakstu */}
             <LinkButton
-              href={`/${post.author.slug}`}
+              href={byline.profilePath ?? '/#kouci'}
               variant="outline"
               className="h-10"
             >
-              {t('authorProfile')}
+              {byline.isBrand ? t('findSpecialist') : t('authorProfile')}
             </LinkButton>
           </div>
         )}

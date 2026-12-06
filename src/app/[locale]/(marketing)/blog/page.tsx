@@ -5,7 +5,7 @@ import { CoachAvatar } from '@/components/coach-avatar'
 import { LinkButton } from '@/components/link-button'
 import { WritePostCta } from '@/components/write-post-cta'
 import { listPublishedPosts, type PostSummary } from '@/lib/posts'
-import { splitCommunityPosts } from '@/lib/post-groups'
+import { postByline, splitCommunityPosts } from '@/lib/post-groups'
 import { pageAlternates } from '@/i18n/routing'
 
 // Stunda, ne minūte: izmaiņas atsvaidzina revalidatePublicPages() uzreiz
@@ -92,7 +92,9 @@ export default async function BlogPage({
 function PostList({ posts }: { posts: PostSummary[] }) {
   return (
     <ul className="mt-6 flex flex-col gap-4">
-      {posts.map((post) => (
+      {posts.map((post) => {
+        const byline = postByline(post.author)
+        return (
         <li key={post.id}>
           <article className="group relative flex gap-5 rounded-2xl border border-hairline bg-surface p-5 transition-colors hover:border-gold/40">
             <div className="min-w-0 flex-1">
@@ -111,15 +113,15 @@ function PostList({ posts }: { posts: PostSummary[] }) {
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-mist">
-                {post.author && (
+                {byline && (
                   <span className="flex items-center gap-2">
                     <CoachAvatar
-                      name={post.author.full_name}
-                      url={post.author.avatar_url}
+                      name={byline.name}
+                      url={byline.avatarUrl}
                       px={24}
                       className="rounded-full"
                     />
-                    <span className="text-cream">{post.author.full_name}</span>
+                    <span className="text-cream">{byline.name}</span>
                   </span>
                 )}
                 {post.published_at && (
@@ -131,7 +133,8 @@ function PostList({ posts }: { posts: PostSummary[] }) {
             </div>
           </article>
         </li>
-      ))}
+        )
+      })}
     </ul>
   )
 }

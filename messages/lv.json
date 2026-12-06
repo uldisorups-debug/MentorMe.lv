@@ -464,6 +464,7 @@
     "views": "{count, plural, one {# skatījums} other {# skatījumi}}",
     "backToBlog": "Visi raksti",
     "authorProfile": "Skatīt profilu",
+    "findSpecialist": "Atrast speciālistu",
     "notFound": "Tāda raksta nav",
     "notFoundBody": "Iespējams, autors to noņēmis vai saite ir nepareiza.",
     "writeOwn": "Uzraksti savu rakstu"

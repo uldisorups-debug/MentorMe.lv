@@ -49,7 +49,7 @@ import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
-import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts } from '../src/lib/post-groups.ts'
+import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts, postByline, BRAND_NAME } from '../src/lib/post-groups.ts'
 import { topicGuide } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
@@ -1191,6 +1191,13 @@ console.log('\nSpeciālistu raksti un MentorMe padomi')
   check('padomi: līdz 5 visi', pickGuidePosts([1, 2, 3, 4, 5]), [1, 2, 3, 4, 5])
   check('padomi: 2 galvenie un 3 jaunākie', pickGuidePosts([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [1, 2, 8, 9, 10])
   check('padomi: tukšs', pickGuidePosts([]), [])
+  const houseAuthor = { full_name: 'Uldis Orups', slug: 'uldis-orups', avatar_url: 'u.jpg', is_background: true }
+  const anna = { full_name: 'Anna Lieckalnina', slug: 'anna-lieckalnina', avatar_url: 'a.jpg', is_background: false }
+  check('MentorMe padoms parakstās ar MentorMe.lv', postByline(houseAuthor)?.name, BRAND_NAME)
+  check('MentorMe padomam nav profila saites', postByline(houseAuthor)?.profilePath, null)
+  check('speciālists ar savu vārdu', postByline(anna)?.name, 'Anna Lieckalnina')
+  check('speciālistam saite uz profilu', postByline(anna)?.profilePath, '/anna-lieckalnina')
+  check('bez autora nav paraksta', postByline(null), null)
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
