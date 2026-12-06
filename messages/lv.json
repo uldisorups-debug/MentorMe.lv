@@ -290,6 +290,7 @@
     "errGeneric": "Neizdevās. Pamēģini vēlreiz vai atver lapu citā pārlūkā."
   },
   "Editor": {
+    "profileTips": "Padomi: kā uzrakstīt profilu, kas piesaista klientus",
     "titleLive": "Rediģēt profilu",
     "backToProfile": "Atpakaļ uz profilu",
     "leadLive": "Profils ir publicēts. Maini cenu, aprakstu, tēmas vai kontaktus un nospied \"Saglabāt\". Izmaiņas profilā redzamas uzreiz.",
