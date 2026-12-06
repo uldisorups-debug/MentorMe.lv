@@ -6,9 +6,7 @@
   },
   "Nav": {
     "myProfile": "My profile",
-    "ownerTitle": "This is your profile.",
-    "ownerBody": "You can change your price, description, topics and contacts at any time.",
-    "ownerEdit": "Edit profile",
+    "editProfile": "Edit profile",
     "howItWorks": "How it works",
     "forCoaches": "I have knowledge",
     "blog": "Articles",
@@ -318,6 +316,8 @@
     "writeOwn": "Write your own article"
   },
   "Editor": {
+    "titleLive": "Edit profile",
+    "backToProfile": "Back to profile",
     "leadLive": "Your profile is live. Change your price, description, topics or contacts and press \"Save\". Changes appear on your profile right away.",
     "nichesCount": "{count} of {max} selected.",
     "nichesFull": "All {max} selected. To add another topic, first remove one by tapping it.",

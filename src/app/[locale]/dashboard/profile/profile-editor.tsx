@@ -8,6 +8,7 @@ import { AvatarUpload } from '@/components/dashboard/avatar-upload'
 import { cleanText } from '@/lib/linkify'
 import { ChipPicker } from '@/components/dashboard/chip-picker'
 import { useUnsavedGuard } from '@/components/dashboard/unsaved-guard'
+import { ACCOUNT_CHANGED } from '@/components/use-account'
 import {
   ContactsSection,
   type ContactDraft,
@@ -414,6 +415,8 @@ export function ProfileEditor({
      * palika melnrakstā, bet ekrānā rakstīja "Publicēts".
      */
     setDraft((current) => ({ ...current, is_published: willPublish }))
+    // "Mans profils" izvēlnēs: publicēts vai ne, un varbūt cita adrese
+    window.dispatchEvent(new Event(ACCOUNT_CHANGED))
 
     /*
      * Publiskā lapa ir statiska ar ISR. Bez šī izmaiņas tur parādītos

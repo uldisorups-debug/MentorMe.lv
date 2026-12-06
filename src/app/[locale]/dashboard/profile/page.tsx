@@ -118,7 +118,24 @@ export default async function DashboardProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="font-display text-3xl">{t('title')}</h1>
+      {/*
+        Publicētam profilam šī ir rediģēšana, nevis "mans profils": to
+        cilvēks redz publiskajā lapā. Ceļš atpakaļ stāv augšā, lai
+        rediģēšana nešķistu kā vieta, no kuras nevar iziet.
+      */}
+      {coach.is_published && (
+        <LinkButton
+          href={`/${coach.slug}`}
+          variant="ghost"
+          size="sm"
+          className="-ml-2 mb-4 text-mist hover:text-cream"
+        >
+          ← {t('backToProfile')}
+        </LinkButton>
+      )}
+      <h1 className="font-display text-3xl">
+        {coach.is_published ? t('titleLive') : t('title')}
+      </h1>
       <p className="mt-2 text-mist">{coach.is_published ? t('leadLive') : t('lead')}</p>
 
       <div className="mt-8">
