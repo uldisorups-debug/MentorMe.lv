@@ -591,6 +591,45 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
     ],
     posts: [['numerologija-kas-ta-ir-konsultacija', 'Numeroloģija: kas tā ir un ko sagaidīt no konsultācijas'], ['gariga-izaugsme-ka-sakt', 'Garīgā izaugsme: kā sākt']],
   },
+  'nozare/skaistums': {
+    title: 'Kā izvēlēties skaistumkopšanas, friziera vai grima kursus',
+    body: [
+      'Skaistumkopšanā prasmi iemācās rokās, nevis no grāmatas: kā turēt instrumentu, kā strādāt ar klientu un kā izlabot kļūdu. Tāpēc labākais skolotājs ir praktizējošs meistars, kurš pats strādā ar klientiem un var parādīt savus darbus.',
+      'Šeit ir kosmetoloģijas, grima, friziera un bārddziņa meistari, kuri māca individuāli, mazās grupās un meistarklasēs. Pirms pieteikšanās noskaidro, cik daudz kursā ir prakses uz modeļiem, vai materiāli ir iekļauti cenā un vai kursā ir higiēnas un drošības daļa, jo darbā ar klientiem tā ir neatņemama.',
+    ],
+    faq: [
+      ['Ar ko sākt, ja gribu strādāt skaistumkopšanā?', 'Ar vienu virzienu, piemēram, grimu, friziera darbu vai kosmetoloģiju, un kursu, kurā ir daudz prakses. Pēc tam palīdz darbs pie pieredzējuša meistara vai individuālas nodarbības.'],
+      ['Kursi vai individuālas nodarbības?', 'Kursā ir struktūra un zemāka cena, individuāli meistars strādā tikai ar tevi un tavām kļūdām. Daudzi sāk ar kursu un pēc tam ņem dažas individuālas nodarbības.'],
+      ['Ko pajautāt meistaram pirms kursa?', 'Cik stundu būs prakse, cik cilvēku ir grupā, vai materiāli ir iekļauti cenā un ko saņemsi pēc kursa beigām.'],
+    ],
+    posts: [['kursi-un-meistarklases-latvija', 'Kursi un meistarklases Latvijā: kā izvēlēties'], ['ka-novadit-meistarklasi', 'Kā novadīt meistarklasi'], ['ka-pacelt-cenas-nezaudejot-klientus', 'Kā pacelt cenas, nezaudējot klientus']],
+  },
+  'tema/sports': {
+    title: 'Fitnesa un sporta treneri: ko sagaidīt no treniņiem',
+    body: [
+      'Sporta treneris palīdz sasniegt konkrētu mērķi: kļūt stiprākam, samazināt svaru, sagatavoties skrējienam vai atgriezties formā pēc pārtraukuma. Labs treneris sāk ar sarunu par veselību, ikdienu un mērķi un tikai tad sastāda plānu.',
+      'Šeit ir fitnesa un sporta treneri, kuri vada individuālus treniņus, mazas grupas un sastāda treniņu plānus tiešsaistē. Pirms sākt, pajautā par pieredzi tieši ar tavu mērķi un par sporta speciālista sertifikātu.',
+    ],
+    faq: [
+      ['Kāds treneris vajadzīgs iesācējam?', 'Tāds, kurš strādā ar iesācējiem, sāk ar tehniku un pielāgo slodzi. Pirmajā treniņā viņam jāpajautā par veselību un traumām.'],
+      ['Individuāli vai grupā?', 'Individuāli treniņi dod vairāk uzmanības tehnikai, mazas grupas ir lētākas un motivē. Iesācējam bieži der sākt individuāli un vēlāk pievienoties grupai.'],
+      ['Vai treneris palīdz arī ar uzturu?', 'Treneris var dot vispārīgus ieteikumus. Detalizētam uztura plānam vajag uztura speciālistu.'],
+    ],
+    posts: [['personigais-treneris-ka-izveleties', 'Personīgais treneris: kā izvēlēties'], ['disciplina-mentala-gariga-fiziska-veseliba', 'Disciplīna un veselība']],
+  },
+  'vieta/pieriga': {
+    title: 'Kouči, mentori un pasniedzēji Pierīgā',
+    body: [
+      'Pierīgā, piemēram, Mārupē, Ķekavā, Salaspilī, Ādažos un Olainē, ir speciālisti, ar kuriem var tikties klātienē tuvāk mājām, nebraucot uz Rīgas centru. Tas ir ērti bērnu privātstundām, regulāriem treniņiem un nodarbībām, kur svarīga klātbūtne.',
+      'Ja tuvumā vajadzīgā speciālista nav, apskati Rīgas lapu vai izvēlies tiešsaistes nodarbības. Lielākā daļa kouču, mentoru un valodu pasniedzēju strādā arī attālināti, un tad izvēle ir visā Latvijā.',
+    ],
+    faq: [
+      ['Vai Pierīgā var atrast speciālistu klātienē?', 'Jā. Šajā lapā ir speciālisti, kuri norādījuši Pierīgu. Katrā profilā redzams, vai cilvēks strādā klātienē, attālināti vai abējādi.'],
+      ['Ko darīt, ja vajadzīgā speciālista Pierīgā nav?', 'Apskati speciālistus Rīgā vai tos, kuri strādā tiešsaistē visā Latvijā. Daudzām nodarbībām tiešsaiste der tikpat labi.'],
+      ['Cik maksā konsultācija vai privātstunda?', 'Cena ir redzama katrā profilā. Kopējā statistika pēc jomām ir MentorMe.lv cenu lapā.'],
+    ],
+    posts: [CENAS_STUNDAS, CENAS_KOUCS, ['ka-atrast-korepetitoru-privatskolotaju-bernam', 'Kā atrast korepetitoru bērnam']],
+  },
   'vieta/visa-latvija': {
     title: 'Mentori un skolotāji visā Latvijā',
     body: [

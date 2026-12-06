@@ -1132,7 +1132,7 @@ console.log('Tēmu lapu atslēgvārdi')
   check('apraksts ar skaitu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 3), '3 speciālisti: teksts.')
   check('apraksts bez skaita ar lielo burtu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 0), 'Teksts.')
   check('zīmola atdalītājs bez garās defises', TITLE_SUFFIX, ' | MentorMe.lv')
-  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga']
+  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga', 'nozare/sports', 'tema/sports', 'vieta/pieriga', 'nozare/skaistums']
   for (const key of keys) {
     const [kind, slug] = key.split('/')
     const seo = topicSeo(kind, slug, 'lv')
@@ -1166,6 +1166,9 @@ console.log('\nPlānās tēmu lapas')
   check('1 profils ar ievadu: indeksā', topicIndexable(1, true), true)
   check('pirts rituāliem ir ievads', topicGuide('tema', 'pirts-ritu-li', 'lv') !== null, true)
   check('angliski ievada nav, lemj skaits', topicGuide('tema', 'pirts-ritu-li', 'en'), null)
+  for (const [kind, slug] of [['nozare', 'skaistums'], ['tema', 'sports'], ['vieta', 'pieriga']]) {
+    check(`${kind}/${slug}: ir ievads`, topicGuide(kind, slug, 'lv') !== null, true)
+  }
 }
 
 console.log('\nSpeciālistu raksti un MentorMe padomi')

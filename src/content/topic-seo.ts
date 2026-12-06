@@ -270,6 +270,17 @@ const TOPIC_SEO: Record<string, TopicSeo> = {
     description: 'kosmetoloģijas kursi un apmācības: procedūras, higiēna un darbs ar klientiem. Klātienē Latvijā.',
   },
 
+  'nozare/sports': {
+    title: 'Personīgie treneri un sporta treneri Latvijā',
+    h1: 'Personīgie treneri un sporta treneri',
+    description: 'personīgie treneri, skriešanas un cīņas mākslu treneri: individuāli un grupu treniņi klātienē un online.',
+  },
+  'tema/sports': {
+    title: 'Fitnesa treneri: individuāli treniņi un grupas',
+    h1: 'Fitnesa un sporta treneri',
+    description: 'fitnesa un sporta treneri: individuāli treniņi, mazas grupas un treniņu plāni klātienē un online.',
+  },
+
   // Vietas
   'vieta/riga': {
     title: 'Kouči, mentori un privātskolotāji Rīgā',
