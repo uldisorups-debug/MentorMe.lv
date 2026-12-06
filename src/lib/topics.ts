@@ -2,6 +2,8 @@ import type { CoachCardData } from '@/lib/coaches'
 import { createPublicClient } from '@/lib/supabase/public'
 import { loadTaxonomy } from '@/lib/taxonomy'
 import { matchesRole, type Role } from '@/lib/role-match'
+import { listPublishedPosts, type PostSummary } from '@/lib/posts'
+import { communityPostsForTopic } from '@/lib/post-groups'
 import {
   buildTopicIndex,
   coachMatches,
@@ -53,6 +55,8 @@ export type TopicPageData = {
   children: TopicEntry[]
   nicheNames: Record<string, string>
   regionNames: Record<string, string>
+  /** Līdz trim šīs tēmas speciālistu rakstiem (ne MentorMe padomiem) */
+  specialistPosts: PostSummary[]
 }
 
 export async function loadTopicPage(
@@ -60,9 +64,10 @@ export async function loadTopicPage(
   slug: string,
   locale: string
 ): Promise<TopicPageData | null> {
-  const [all, taxonomy] = await Promise.all([
+  const [all, taxonomy, posts] = await Promise.all([
     loadPublishedCards(),
     loadTaxonomy(locale),
+    listPublishedPosts(),
   ])
   const index = buildTopicIndex(all, taxonomy)
   const topic = findTopic(index, kind, slug)
@@ -98,6 +103,7 @@ export async function loadTopicPage(
     children,
     nicheNames: Object.fromEntries(taxonomy.groups.map((g) => [g.value, g.label])),
     regionNames: Object.fromEntries(taxonomy.regions.map((r) => [r.value, r.label])),
+    specialistPosts: communityPostsForTopic(posts, kind, slug, nicheToSphere),
   }
 }
 

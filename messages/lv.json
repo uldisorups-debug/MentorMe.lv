@@ -451,6 +451,9 @@
     "cancel": "Atcelt"
   },
   "Blog": {
+    "communityTitle": "Speciālistu raksti",
+    "communityLead": "Raksta paši mentori, kouči, skolotāji un meistari par to, ko prot un ko piedzīvojuši.",
+    "guidesTitle": "MentorMe padomi",
     "title": "Raksti",
     "metaTitle": "Raksti par koučingu, mentoringu un izaugsmi | MentorMe.lv",
     "metaDescription": "Skolotāji, meistari, mentori un kouči raksta par to, ko paši prot. Praktiski raksti no cilvēkiem, kas ar to nodarbojas ikdienā.",
@@ -500,6 +503,8 @@
     "unsavedWarning": "Ierakstītais vēl nav saglabāts. Ja tagad aizej, tas pazudīs."
   },
   "Topics": {
+    "specialistPostsTitle": "Speciālistu raksti",
+    "guidePostsTitle": "Noderīgi raksti",
     "browseTitle": "Tēmas, nozares un vietas",
     "spheresLabel": "Nozares",
     "groupsLabel": "Tēmas",
