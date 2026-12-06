@@ -301,6 +301,9 @@
     "close": "Close"
   },
   "Blog": {
+    "communityTitle": "Articles by specialists",
+    "communityLead": "Written by mentors, coaches, teachers and makers about what they know and have lived through.",
+    "guidesTitle": "MentorMe guides",
     "title": "Articles",
     "metaTitle": "Articles | MentorMe.lv",
     "metaDescription": "Teachers, masters and coaches write about what they know themselves. Practical articles from people who do it every day.",
@@ -500,6 +503,8 @@
     "unsavedWarning": "What you have written is not saved yet. If you leave now, it will be lost."
   },
   "Topics": {
+    "specialistPostsTitle": "Articles by specialists",
+    "guidePostsTitle": "Useful articles",
     "browseTitle": "Topics, fields and places",
     "spheresLabel": "Fields",
     "groupsLabel": "Topics",

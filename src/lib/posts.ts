@@ -8,6 +8,10 @@ export type PostAuthor = {
   avatar_url: string | null
   /** Pārbaudīts profils: saites viņa rakstos ir pilnvērtīgas. */
   is_verified: boolean
+  /** Platformas pašu profils: tā raksti ir MentorMe padomi, ne speciālista */
+  is_background: boolean
+  /** Autora tēmas: pēc tām raksts parādās tēmu lapās */
+  niches: string[]
 }
 
 export type PostSummary = {
@@ -38,10 +42,13 @@ function firstAuthor(value: unknown): PostAuthor | null {
     slug: author.slug,
     avatar_url: author.avatar_url ?? null,
     is_verified: author.is_verified === true,
+    is_background: author.is_background === true,
+    niches: Array.isArray(author.niches) ? author.niches : [],
   }
 }
 
-const AUTHOR_SELECT = 'coach_profiles(full_name, slug, avatar_url, is_verified)'
+const AUTHOR_SELECT =
+  'coach_profiles(full_name, slug, avatar_url, is_verified, is_background, niches)'
 
 export async function listPublishedPosts(): Promise<PostSummary[]> {
   const supabase = createPublicClient()

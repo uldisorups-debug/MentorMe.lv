@@ -4,7 +4,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { CoachAvatar } from '@/components/coach-avatar'
 import { LinkButton } from '@/components/link-button'
 import { WritePostCta } from '@/components/write-post-cta'
-import { listPublishedPosts } from '@/lib/posts'
+import { listPublishedPosts, type PostSummary } from '@/lib/posts'
+import { splitCommunityPosts } from '@/lib/post-groups'
 import { pageAlternates } from '@/i18n/routing'
 
 // Stunda, ne minūte: izmaiņas atsvaidzina revalidatePublicPages() uzreiz
@@ -37,6 +38,7 @@ export default async function BlogPage({
 
   const t = await getTranslations('Blog')
   const posts = await listPublishedPosts()
+  const { community, house } = splitCommunityPosts(posts)
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
@@ -62,51 +64,74 @@ export default async function BlogPage({
           </LinkButton>
         </div>
       ) : (
-        <ul className="mt-12 flex flex-col gap-4">
-          {posts.map((post) => (
-            <li key={post.id}>
-              <article className="group relative flex gap-5 rounded-2xl border border-hairline bg-surface p-5 transition-colors hover:border-gold/40">
-
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-xl leading-snug">
-                    <Link prefetch={false}
-                      href={`/blog/${post.slug}`}
-                      className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
-                    >
-                      {post.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-mist">
-                    {post.excerpt}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-mist">
-                    {post.author && (
-                      <span className="flex items-center gap-2">
-                        <CoachAvatar
-                          name={post.author.full_name}
-                          url={post.author.avatar_url}
-                          px={24}
-                          className="rounded-full"
-                        />
-                        <span className="text-cream">
-                          {post.author.full_name}
-                        </span>
-                      </span>
-                    )}
-                    {post.published_at && (
-                      <time dateTime={post.published_at}>
-                        {dateFormatter.format(new Date(post.published_at))}
-                      </time>
-                    )}
-                  </div>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <>
+          {/*
+            Speciālistu raksti pirmie, tad MentorMe padomi. Pēc datuma
+            pieci īstu cilvēku raksti pazuda starp 73 padomiem, lai gan
+            tieši tie parāda, ka šeit raksta cilvēki ar savu pieredzi.
+          */}
+          {community.length > 0 && (
+            <section className="mt-12">
+              <h2 className="font-display text-2xl">{t('communityTitle')}</h2>
+              <p className="mt-2 text-sm text-mist">{t('communityLead')}</p>
+              <PostList posts={community} />
+            </section>
+          )}
+          <section className="mt-12">
+            {community.length > 0 && (
+              <h2 className="font-display text-2xl">{t('guidesTitle')}</h2>
+            )}
+            <PostList posts={house} />
+          </section>
+        </>
       )}
     </div>
+  )
+}
+
+function PostList({ posts }: { posts: PostSummary[] }) {
+  return (
+    <ul className="mt-6 flex flex-col gap-4">
+      {posts.map((post) => (
+        <li key={post.id}>
+          <article className="group relative flex gap-5 rounded-2xl border border-hairline bg-surface p-5 transition-colors hover:border-gold/40">
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-xl leading-snug">
+                <Link
+                  prefetch={false}
+                  href={`/blog/${post.slug}`}
+                  className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+                >
+                  {post.title}
+                </Link>
+              </h3>
+
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-mist">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-mist">
+                {post.author && (
+                  <span className="flex items-center gap-2">
+                    <CoachAvatar
+                      name={post.author.full_name}
+                      url={post.author.avatar_url}
+                      px={24}
+                      className="rounded-full"
+                    />
+                    <span className="text-cream">{post.author.full_name}</span>
+                  </span>
+                )}
+                {post.published_at && (
+                  <time dateTime={post.published_at}>
+                    {dateFormatter.format(new Date(post.published_at))}
+                  </time>
+                )}
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
   )
 }

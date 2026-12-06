@@ -41,6 +41,9 @@ export async function topicStaticParams(): Promise<{ locale: string; slug: strin
   return []
 }
 
+/** Cik MentorMe padomu rādīt tēmas lapā zem jautājumiem */
+const GUIDE_POSTS_SHOWN = 3
+
 export async function topicMetadata(
   kind: TopicKind,
   rawSlug: string,
@@ -178,6 +181,13 @@ export async function TopicLanding({
   ]
 
   const guide = topicGuide(kind, slug, locale)
+  const specialistPosts = page.specialistPosts
+  /*
+   * Trīs padomi, ne viss saraksts. Jaunākie ir saraksta beigās un
+   * rakstīti tieši šai tēmai, tāpēc ņemam no beigām. Vecākie jau ir
+   * saistīti no lomu lapām, cenu lapas un citiem rakstiem.
+   */
+  const guidePosts = (guide?.posts ?? []).slice(-GUIDE_POSTS_SHOWN)
   const faqLd = guide && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -246,36 +256,72 @@ export async function TopicLanding({
         lai cilvēks vispirms redz cilvēkus, bet Google un AI rīki lapā
         atrod arī atbildi, ne tikai sarakstu.
       */}
-      {guide && (
+      {(guide || specialistPosts.length > 0) && (
         <section className="mt-14 max-w-3xl">
-          <h2 className="rule-gold font-display text-2xl">{guide.title}</h2>
-          {guide.body.map((paragraph, i) => (
-            <p key={i} className="mt-4 leading-relaxed text-mist">
-              {paragraph}
-            </p>
-          ))}
-          <dl className="mt-8 flex flex-col gap-5">
-            {guide.faq.map(([q, a]) => (
-              <div key={q}>
-                <dt className="font-medium">{q}</dt>
-                <dd className="mt-1.5 leading-relaxed text-mist">{a}</dd>
-              </div>
-            ))}
-          </dl>
-          {guide.posts && (
-            <ul className="mt-8 flex flex-col gap-2 text-sm">
-              {guide.posts.map(([postSlug, title]) => (
-                <li key={postSlug}>
-                  <Link
-                    prefetch={false}
-                    href={`/blog/${postSlug}`}
-                    className="text-gold hover:underline"
-                  >
-                    {title} →
-                  </Link>
-                </li>
+          {guide && (
+            <>
+              <h2 className="rule-gold font-display text-2xl">{guide.title}</h2>
+              {guide.body.map((paragraph, i) => (
+                <p key={i} className="mt-4 leading-relaxed text-mist">
+                  {paragraph}
+                </p>
               ))}
-            </ul>
+              <dl className="mt-8 flex flex-col gap-5">
+                {guide.faq.map(([q, a]) => (
+                  <div key={q}>
+                    <dt className="font-medium">{q}</dt>
+                    <dd className="mt-1.5 leading-relaxed text-mist">{a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
+          {/*
+            Zem jautājumiem divi saraksti pa trim. Pirmie ir pašu
+            speciālistu raksti šajā tēmā (pēc autora tēmām), lai īstu
+            cilvēku pieredze nepazustu starp platformas padomiem. Tad
+            MentorMe padomi, kas izvēlēti šai tēmai.
+          */}
+          {specialistPosts.length > 0 && (
+            <div className="mt-10">
+              <h3 className="font-display text-lg">{t('specialistPostsTitle')}</h3>
+              <ul className="mt-3 flex flex-col gap-2 text-sm">
+                {specialistPosts.map((post) => (
+                  <li key={post.id}>
+                    <Link
+                      prefetch={false}
+                      href={`/blog/${post.slug}`}
+                      className="text-gold hover:underline"
+                    >
+                      {post.title} →
+                    </Link>
+                    {post.author && (
+                      <span className="ml-2 text-mist">{post.author.full_name}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {guidePosts.length > 0 && (
+            <div className="mt-8">
+              <h3 className="font-display text-lg">{t('guidePostsTitle')}</h3>
+              <ul className="mt-3 flex flex-col gap-2 text-sm">
+                {guidePosts.map(([postSlug, title]) => (
+                  <li key={postSlug}>
+                    <Link
+                      prefetch={false}
+                      href={`/blog/${postSlug}`}
+                      className="text-gold hover:underline"
+                    >
+                      {title} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </section>
       )}

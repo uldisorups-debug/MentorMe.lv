@@ -49,6 +49,7 @@ import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
+import { splitCommunityPosts, communityPostsForTopic } from '../src/lib/post-groups.ts'
 import { topicGuide } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
@@ -1165,6 +1166,28 @@ console.log('\nPlānās tēmu lapas')
   check('1 profils ar ievadu: indeksā', topicIndexable(1, true), true)
   check('pirts rituāliem ir ievads', topicGuide('tema', 'pirts-ritu-li', 'lv') !== null, true)
   check('angliski ievada nav, lemj skaits', topicGuide('tema', 'pirts-ritu-li', 'en'), null)
+}
+
+console.log('\nSpeciālistu raksti un MentorMe padomi')
+{
+  const a = (is_background: boolean, niches: string[]) => ({ is_background, niches })
+  const posts = [
+    { id: 'p1', author: a(true, ['bizness']) },
+    { id: 'anna', author: a(false, ['psihoterapija', 'kouc-dzive', 'parmainas']) },
+    { id: 'p2', author: a(true, ['mental']) },
+    { id: 'laila', author: a(false, ['m365', 'digitalie-riki']) },
+    { id: 'bez', author: null },
+  ]
+  const { community, house } = splitCommunityPosts(posts)
+  check('speciālistu raksti secībā', community.map((p) => p.id), ['anna', 'laila'])
+  check('padomi un bez autora pie padomiem', house.map((p) => p.id), ['p1', 'p2', 'bez'])
+  const spheres = { 'kouc-dzive': 'koucings', psihoterapija: 'psihologija', m365: 'tehnologijas', 'digitalie-riki': 'tehnologijas' }
+  check('tēma pēc autora tēmām', communityPostsForTopic(posts, 'tema', 'kouc-dzive', spheres).map((p) => p.id), ['anna'])
+  check('nozare pēc tēmas nozares', communityPostsForTopic(posts, 'nozare', 'tehnologijas', spheres).map((p) => p.id), ['laila'])
+  check('padomi tēmā neparādās', communityPostsForTopic(posts, 'tema', 'bizness', spheres).length, 0)
+  check('vietām nav', communityPostsForTopic(posts, 'vieta', 'riga', spheres).length, 0)
+  const many = Array.from({ length: 5 }, (_, i) => ({ id: `s${i}`, author: a(false, ['mi']) }))
+  check('ne vairāk par 3', communityPostsForTopic(many, 'tema', 'mi', {}).length, 3)
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
