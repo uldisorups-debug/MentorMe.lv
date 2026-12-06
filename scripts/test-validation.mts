@@ -49,7 +49,7 @@ import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
-import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts } from '../src/lib/post-groups.ts'
+import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts, postByline, BRAND_NAME } from '../src/lib/post-groups.ts'
 import { topicGuide } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
@@ -1132,7 +1132,7 @@ console.log('Tēmu lapu atslēgvārdi')
   check('apraksts ar skaitu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 3), '3 speciālisti: teksts.')
   check('apraksts bez skaita ar lielo burtu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 0), 'Teksts.')
   check('zīmola atdalītājs bez garās defises', TITLE_SUFFIX, ' | MentorMe.lv')
-  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga']
+  const keys = ['nozare/koucings', 'tema/kouc-bizness', 'tema/attiecibas', 'tema/pardosana', 'tema/meditacija', 'nozare/valodas', 'vieta/riga', 'nozare/sports', 'tema/sports', 'vieta/pieriga', 'nozare/skaistums']
   for (const key of keys) {
     const [kind, slug] = key.split('/')
     const seo = topicSeo(kind, slug, 'lv')
@@ -1166,6 +1166,9 @@ console.log('\nPlānās tēmu lapas')
   check('1 profils ar ievadu: indeksā', topicIndexable(1, true), true)
   check('pirts rituāliem ir ievads', topicGuide('tema', 'pirts-ritu-li', 'lv') !== null, true)
   check('angliski ievada nav, lemj skaits', topicGuide('tema', 'pirts-ritu-li', 'en'), null)
+  for (const [kind, slug] of [['nozare', 'skaistums'], ['tema', 'sports'], ['vieta', 'pieriga']]) {
+    check(`${kind}/${slug}: ir ievads`, topicGuide(kind, slug, 'lv') !== null, true)
+  }
 }
 
 console.log('\nSpeciālistu raksti un MentorMe padomi')
@@ -1191,6 +1194,13 @@ console.log('\nSpeciālistu raksti un MentorMe padomi')
   check('padomi: līdz 5 visi', pickGuidePosts([1, 2, 3, 4, 5]), [1, 2, 3, 4, 5])
   check('padomi: 2 galvenie un 3 jaunākie', pickGuidePosts([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [1, 2, 8, 9, 10])
   check('padomi: tukšs', pickGuidePosts([]), [])
+  const houseAuthor = { full_name: 'Uldis Orups', slug: 'uldis-orups', avatar_url: 'u.jpg', is_background: true }
+  const anna = { full_name: 'Anna Lieckalnina', slug: 'anna-lieckalnina', avatar_url: 'a.jpg', is_background: false }
+  check('MentorMe padoms parakstās ar MentorMe.lv', postByline(houseAuthor)?.name, BRAND_NAME)
+  check('MentorMe padomam nav profila saites', postByline(houseAuthor)?.profilePath, null)
+  check('speciālists ar savu vārdu', postByline(anna)?.name, 'Anna Lieckalnina')
+  check('speciālistam saite uz profilu', postByline(anna)?.profilePath, '/anna-lieckalnina')
+  check('bez autora nav paraksta', postByline(null), null)
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)

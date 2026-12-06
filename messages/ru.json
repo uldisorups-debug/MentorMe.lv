@@ -314,6 +314,7 @@
     "views": "{count, plural, one {# просмотр} few {# просмотра} many {# просмотров} other {# просмотра}}",
     "backToBlog": "Все статьи",
     "authorProfile": "Открыть профиль",
+    "findSpecialist": "Найти специалиста",
     "notFound": "Такой статьи нет",
     "notFoundBody": "Возможно, автор её убрал или ссылка неверна.",
     "writeOwn": "Написать свою статью"

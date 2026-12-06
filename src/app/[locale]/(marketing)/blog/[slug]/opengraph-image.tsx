@@ -35,7 +35,8 @@ export default async function BlogOpengraphImage({
   const post = await loadPost(slug)
 
   const title = post?.title ?? 'MentorMe.lv'
-  const author = post?.author?.full_name ?? null
+  // MentorMe padomiem paraksts jau ir augšā ("MentorMe.lv"), otrreiz nevajag
+  const author = post?.author && !post.author.is_background ? post.author.full_name : null
 
   // Gari virsraksti jāsamazina, citādi tie izlien no kadra
   const fontSize = title.length > 70 ? 48 : title.length > 45 ? 58 : 68

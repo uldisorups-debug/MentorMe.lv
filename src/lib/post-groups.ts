@@ -66,3 +66,37 @@ export function pickGuidePosts<T>(posts: T[], max = 5, head = 2): T[] {
   if (posts.length <= max) return posts
   return [...posts.slice(0, head), ...posts.slice(-(max - head))]
 }
+
+/** Platformas paraksts rakstiem, kurus raksta MentorMe pats. */
+export const BRAND_NAME = 'MentorMe.lv'
+export const BRAND_AVATAR = '/brand/mentorme-logo-kvadrats.jpg'
+
+export type PostByline = {
+  name: string
+  avatarUrl: string | null
+  /** Autora profila adrese; MentorMe rakstiem profila nav */
+  profilePath: string | null
+  isBrand: boolean
+}
+
+/**
+ * Kā raksta autoru rādīt lapā.
+ *
+ * Platformas padomi (autora profils ir fona profils) parakstās ar
+ * MentorMe.lv, nevis ar cilvēka vārdu: tie ir platformas raksti, un
+ * speciālistu raksti tā atšķiras no tiem jau pēc paraksta.
+ */
+export function postByline(
+  author: { full_name: string; slug: string; avatar_url: string | null; is_background: boolean } | null
+): PostByline | null {
+  if (!author) return null
+  if (author.is_background) {
+    return { name: BRAND_NAME, avatarUrl: BRAND_AVATAR, profilePath: null, isBrand: true }
+  }
+  return {
+    name: author.full_name,
+    avatarUrl: author.avatar_url,
+    profilePath: `/${author.slug}`,
+    isBrand: false,
+  }
+}
