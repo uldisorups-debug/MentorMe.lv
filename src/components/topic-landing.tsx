@@ -12,6 +12,7 @@ import { jsonLdHtml } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/supabase/config'
 import {
   decodeSlug,
+  topicIndexable,
   topicPath,
   type TopicEntry,
   type TopicKind,
@@ -66,10 +67,17 @@ export async function topicMetadata(
       ? t('metaDescPlace', vars)
       : t('metaDescTopic', vars)
 
+  const indexable = topicIndexable(
+    page.topic.count,
+    topicGuide(kind, slug, locale) !== null
+  )
+
   return {
     title: titleWithBrand(title),
     description,
     alternates: pageAlternates(locale, topicPath(kind, slug)),
+    // Plāna lapa: Google to neindeksē, bet seko saitēm uz profiliem
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     /*
      * openGraph objekts lapā aizstāj izkārtojuma objektu pilnībā, un
      * līdz ar to pazuda arī bilde — kopīgojot tēmu lapu, priekšskatījums

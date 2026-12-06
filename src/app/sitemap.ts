@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next'
 import { listCoachSlugs } from '@/lib/coach-profile'
 import { listPostSlugs } from '@/lib/posts'
 import { loadTopicIndex } from '@/lib/topics'
-import { topicPath } from '@/lib/topic-index'
+import { topicIndexable, topicPath } from '@/lib/topic-index'
+import { topicGuide } from '@/content/topic-guides'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/supabase/config'
 
@@ -98,7 +99,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      * kurās profilu teksti tāpat ir latviski, tos apēda. Lapas paliek
      * pieejamas un sasaistītas, tikai netiek stumtas priekšā.
      */
-    ...[...topics.spheres, ...topics.groups, ...topics.regions].flatMap((topic) =>
+    /*
+     * Un tikai tās, kuras Google vispār jārāda: vismaz 3 profili vai
+     * savs ievada teksts (topicIndexable). Pārējām lapā ir noindex.
+     */
+    ...[...topics.spheres, ...topics.groups, ...topics.regions]
+      .filter((topic) =>
+        topicIndexable(
+          topic.count,
+          topicGuide(topic.kind, topic.slug, routing.defaultLocale) !== null
+        )
+      )
+      .flatMap((topic) =>
       entry(
         encodeURI(topicPath(topic.kind, topic.slug)),
         'weekly',

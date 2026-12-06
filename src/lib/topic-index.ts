@@ -181,3 +181,23 @@ export function decodeSlug(slug: string): string {
     return slug
   }
 }
+
+/**
+ * No cik profiliem tēmas lapa ir pietiekami bagāta Google indeksam.
+ *
+ * Search Console (2026-11-10): 102 lapas "Discovered, currently not
+ * indexed". 2026-12-06 sitemapā bija 83 tēmu, nozaru un vietu lapas, un
+ * 47 no tām bija tikai 1 vai 2 profili. Google tādu lapu redz kā tukšu
+ * sarakstu, un daudz tādu lapu velk lejā visas vietnes vērtējumu.
+ */
+export const MIN_INDEXED_PROFILES = 3
+
+/**
+ * Vai tēmas lapu rādīt Google. Lapa ar savu ievada tekstu un jautājumiem
+ * ir atbilde pati par sevi arī ar vienu profilu, tāpēc tā paliek.
+ * Pārējās saņem noindex un neiet sitemapā, līdz tajās sakrājas profili.
+ * Saites uz tām paliek, un cilvēkiem tās strādā kā līdz šim.
+ */
+export function topicIndexable(count: number, hasGuide: boolean): boolean {
+  return hasGuide || count >= MIN_INDEXED_PROFILES
+}

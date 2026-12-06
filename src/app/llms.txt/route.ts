@@ -1,7 +1,8 @@
 import { SITE_URL } from '@/lib/supabase/config'
 import { listPublishedPosts } from '@/lib/posts'
 import { loadTopicIndex } from '@/lib/topics'
-import { topicPath } from '@/lib/topic-index'
+import { topicIndexable, topicPath } from '@/lib/topic-index'
+import { topicGuide } from '@/content/topic-guides'
 
 export const revalidate = 3600
 
@@ -29,9 +30,12 @@ export async function GET() {
         `- [${t.label}](${SITE_URL}${encodeURI(topicPath(t.kind, t.slug))}): ${t.count} profili`
     )
 
-  const regionLines = topics.regions.map(
-    (r) => `- [${r.label}](${SITE_URL}${encodeURI(topicPath(r.kind, r.slug))}): ${r.count} profili`
-  )
+  // Tās pašas vietas, kas sitemapā: bez plānām lapām ar noindex
+  const regionLines = topics.regions
+    .filter((r) => topicIndexable(r.count, topicGuide(r.kind, r.slug, 'lv') !== null))
+    .map(
+      (r) => `- [${r.label}](${SITE_URL}${encodeURI(topicPath(r.kind, r.slug))}): ${r.count} profili`
+    )
 
   const postLines = posts
     .filter((p) => p.excerpt.length > 40)
