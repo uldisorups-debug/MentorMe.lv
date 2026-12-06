@@ -49,7 +49,7 @@ import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
-import { splitCommunityPosts, communityPostsForTopic } from '../src/lib/post-groups.ts'
+import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts } from '../src/lib/post-groups.ts'
 import { topicGuide } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
@@ -1188,6 +1188,9 @@ console.log('\nSpeciālistu raksti un MentorMe padomi')
   check('vietām nav', communityPostsForTopic(posts, 'vieta', 'riga', spheres).length, 0)
   const many = Array.from({ length: 5 }, (_, i) => ({ id: `s${i}`, author: a(false, ['mi']) }))
   check('ne vairāk par 3', communityPostsForTopic(many, 'tema', 'mi', {}).length, 3)
+  check('padomi: līdz 5 visi', pickGuidePosts([1, 2, 3, 4, 5]), [1, 2, 3, 4, 5])
+  check('padomi: 2 galvenie un 3 jaunākie', pickGuidePosts([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [1, 2, 8, 9, 10])
+  check('padomi: tukšs', pickGuidePosts([]), [])
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)

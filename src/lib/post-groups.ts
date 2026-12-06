@@ -52,3 +52,17 @@ export function communityPostsForTopic<T extends GroupablePost>(
     })
     .slice(0, limit)
 }
+
+/**
+ * Kurus MentorMe padomus rādīt tēmas lapā: līdz pieciem.
+ *
+ * Saraksta sākumā ir galvenie raksti, kas tēmai izvēlēti pirmie
+ * ("Cik maksā koučs", "Kas ir koučs"), beigās jaunākie. Ja rakstu ir
+ * vairāk, paliek abi gali: divi galvenie un trīs jaunākie. Tikai
+ * jaunākie nozīmētu, ka tēmu lapas zaudē saites uz svarīgākajiem
+ * rakstiem; tikai pirmie, ka jaunie raksti paliek bez saitēm.
+ */
+export function pickGuidePosts<T>(posts: T[], max = 5, head = 2): T[] {
+  if (posts.length <= max) return posts
+  return [...posts.slice(0, head), ...posts.slice(-(max - head))]
+}

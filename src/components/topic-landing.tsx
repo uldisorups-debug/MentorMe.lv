@@ -17,6 +17,7 @@ import {
   type TopicEntry,
   type TopicKind,
 } from '@/lib/topic-index'
+import { pickGuidePosts } from '@/lib/post-groups'
 import { loadTopicPage } from '@/lib/topics'
 
 /**
@@ -40,9 +41,6 @@ import { loadTopicPage } from '@/lib/topics'
 export async function topicStaticParams(): Promise<{ locale: string; slug: string }[]> {
   return []
 }
-
-/** Cik MentorMe padomu rādīt tēmas lapā zem jautājumiem */
-const GUIDE_POSTS_SHOWN = 3
 
 export async function topicMetadata(
   kind: TopicKind,
@@ -182,12 +180,7 @@ export async function TopicLanding({
 
   const guide = topicGuide(kind, slug, locale)
   const specialistPosts = page.specialistPosts
-  /*
-   * Trīs padomi, ne viss saraksts. Jaunākie ir saraksta beigās un
-   * rakstīti tieši šai tēmai, tāpēc ņemam no beigām. Vecākie jau ir
-   * saistīti no lomu lapām, cenu lapas un citiem rakstiem.
-   */
-  const guidePosts = (guide?.posts ?? []).slice(-GUIDE_POSTS_SHOWN)
+  const guidePosts = pickGuidePosts(guide?.posts ?? [])
   const faqLd = guide && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -278,10 +271,10 @@ export async function TopicLanding({
           )}
 
           {/*
-            Zem jautājumiem divi saraksti pa trim. Pirmie ir pašu
-            speciālistu raksti šajā tēmā (pēc autora tēmām), lai īstu
+            Zem jautājumiem divi saraksti. Pirmie ir līdz trim pašu
+            speciālistu rakstiem šajā tēmā (pēc autora tēmām), lai īstu
             cilvēku pieredze nepazustu starp platformas padomiem. Tad
-            MentorMe padomi, kas izvēlēti šai tēmai.
+            līdz pieciem MentorMe padomiem šai tēmai (pickGuidePosts).
           */}
           {specialistPosts.length > 0 && (
             <div className="mt-10">
