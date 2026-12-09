@@ -63,7 +63,7 @@ export async function topicMetadata(
       ? t('metaTitlePlace', vars)
       : t('metaTitleTopic', vars)
   const description = seo
-    ? topicSeoDescription(seo, page.topic.count)
+    ? topicSeoDescription(seo, page.topic.count, locale)
     : kind === 'vieta'
       ? t('metaDescPlace', vars)
       : t('metaDescTopic', vars)

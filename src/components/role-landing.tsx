@@ -3,7 +3,8 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { CoachCard } from '@/components/coach-card'
 import { LinkButton } from '@/components/link-button'
-import { ROLE_PAGES } from '@/content/role-pages'
+import { roleLocales, rolePage } from '@/content/role-pages'
+import { localePath } from '@/i18n/routing'
 import { jsonLdHtml } from '@/lib/json-ld'
 import type { Role } from '@/lib/role-match'
 import { ogLocale } from '@/lib/seo-title'
@@ -14,17 +15,27 @@ import { loadRolePage } from '@/lib/topics'
 /**
  * "Mentori Latvijā" un "Kouči Latvijā": viena veidne abām lapām.
  *
- * Teksts ir latviski visās valodās, tāpēc canonical vienmēr norāda uz
- * latviešu adresi un hreflang nav: tā ir viena lapa, ne trīs tulkojumi.
+ * Valodā, kurā lapa ir tulkota, canonical uz sevi un hreflang uz pārējām
+ * tulkotajām. Ja tulkojuma nav, teksts ir latviski un canonical norāda uz
+ * latviešu adresi: tā ir viena lapa, ne vairākas vienādas.
  */
 export async function roleMetadata(role: Role, locale: string): Promise<Metadata> {
-  const page = ROLE_PAGES[role]
+  const page = rolePage(role, locale)
   const { coaches } = await loadRolePage(role, locale)
   const description = page.description(coaches.length)
   return {
     title: { absolute: `${page.title} | MentorMe.lv` },
     description,
-    alternates: { canonical: page.path },
+    alternates:
+      page.lang === locale
+        ? {
+            canonical: localePath(locale, page.path),
+            languages: {
+              ...Object.fromEntries(roleLocales(role).map((l) => [l, localePath(l, page.path)])),
+              'x-default': page.path,
+            },
+          }
+        : { canonical: page.path },
     openGraph: {
       title: page.title,
       description,
@@ -36,13 +47,13 @@ export async function roleMetadata(role: Role, locale: string): Promise<Metadata
 }
 
 export async function RoleLanding({ role, locale }: { role: Role; locale: string }) {
-  const page = ROLE_PAGES[role]
+  const page = rolePage(role, locale)
   const [{ coaches, index, nicheNames, regionNames }, t] = await Promise.all([
     loadRolePage(role, locale),
     getTranslations({ locale, namespace: 'Topics' }),
   ])
 
-  const pageUrl = `${SITE_URL}${page.path}`
+  const pageUrl = `${SITE_URL}${localePath(page.lang, page.path)}`
   const topicCounts = new Map(index.groups.map((g) => [g.slug, g.count]))
   const topics = page.topics.filter(([slug]) => (topicCounts.get(slug) ?? 0) > 0)
 
@@ -53,7 +64,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
       name: page.h1,
       description: page.description(coaches.length),
       url: pageUrl,
-      inLanguage: 'lv',
+      inLanguage: page.lang,
       isPartOf: { '@id': `${SITE_URL}/#site` },
       mainEntity: {
         '@type': 'ItemList',
@@ -142,7 +153,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
           </p>
         ))}
 
-        <h2 className="mt-12 font-display text-2xl">Biežāk uzdotie jautājumi</h2>
+        <h2 className="mt-12 font-display text-2xl">{page.labels.faq}</h2>
         <dl className="mt-6 flex flex-col gap-5">
           {page.faq.map(([q, a]) => (
             <div key={q}>
@@ -152,7 +163,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
           ))}
         </dl>
 
-        <h2 className="mt-12 font-display text-2xl">Raksti</h2>
+        <h2 className="mt-12 font-display text-2xl">{page.labels.posts}</h2>
         <ul className="mt-4 flex flex-col gap-2 text-sm">
           {page.posts.map(([slug, title]) => (
             <li key={slug}>
@@ -167,7 +178,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
       <div className="mt-14 flex flex-col gap-6 border-t border-hairline pt-10">
         {index.regions.length > 0 && (
           <section>
-            <h2 className="font-display text-xl">Pēc vietas</h2>
+            <h2 className="font-display text-xl">{page.labels.byPlace}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {index.regions.map((r) => (
                 <li key={r.slug}>
@@ -184,19 +195,19 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
           </section>
         )}
         <p className="text-sm text-mist">
-          Skaties arī:{' '}
+          {page.labels.seeAlso}{' '}
           <Link prefetch={false} href={page.other.path} className="text-gold hover:underline">
             {page.other.label}
           </Link>
           {' · '}
           <Link prefetch={false} href="/" className="text-gold hover:underline">
-            visi profili
+            {page.labels.allProfiles}
           </Link>
         </p>
       </div>
 
       <section className="mt-14 rounded-2xl border border-hairline bg-surface p-8 text-center">
-        <h2 className="font-display text-2xl">Tev pieder zināšanas?</h2>
+        <h2 className="font-display text-2xl">{page.labels.ctaTitle}</h2>
         <p className="mx-auto mt-3 max-w-xl text-mist">{t('ctaBody')}</p>
         <LinkButton href="/auth/login?next=%2Fdashboard%2Fprofile" className="mt-6 h-11 px-6">
           {t('ctaButton')}

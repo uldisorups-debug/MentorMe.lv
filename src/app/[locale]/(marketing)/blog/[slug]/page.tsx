@@ -27,20 +27,33 @@ export async function generateMetadata({
   params,
 }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
   const { slug, locale } = await params
-  const post = await loadPost(slug)
+  const post = await loadPost(slug, locale)
   const t = await getTranslations('Blog')
 
   if (!post) return { title: t('notFound') }
 
+  /*
+   * Tulkotam rakstam canonical uz sevi un hreflang uz pārējām valodām,
+   * kurās raksts ir. Netulkotam (speciālista raksts angļu vai krievu
+   * lapā) canonical uz latviešu oriģinālu, kā līdz šim: tas ir viens
+   * raksts, ne trīs vienādas lapas.
+   */
+  const path = `/blog/${post.slug}`
+  const alternates =
+    post.lang === locale
+      ? {
+          canonical: localePath(locale, path),
+          languages: {
+            ...Object.fromEntries(post.languages.map((l) => [l, localePath(l, path)])),
+            'x-default': path,
+          },
+        }
+      : { canonical: path }
+
   return {
     title: titleWithBrand(post.title),
     description: post.excerpt,
-    /*
-     * Raksta teksts ir tikai latviski, tāpēc visas trīs adreses norāda
-     * uz latviešu versiju un hreflang te nav: tas ir viens raksts, ne
-     * trīs tulkojumi. Citādi Google indeksē trīs vienādas lapas.
-     */
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates,
     openGraph: {
       type: 'article',
       locale: ogLocale(locale),
@@ -53,21 +66,28 @@ export async function generateMetadata({
   }
 }
 
-const dateFormatter = new Intl.DateTimeFormat('lv-LV', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-})
+const DATE_LOCALES: Record<string, string> = { lv: 'lv-LV', en: 'en-GB', ru: 'ru-RU' }
+
+function formatDate(value: string, locale: string): string {
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale] ?? 'lv-LV', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date(value))
+}
 
 export default async function PostPage({ params }: PageProps<'/[locale]/blog/[slug]'>) {
   const { slug, locale } = await params
   setRequestLocale(locale)
-  const post = await loadPost(slug)
+  const post = await loadPost(slug, locale)
   if (!post) notFound()
 
   const t = await getTranslations('Blog')
+  const translated = post.lang !== 'lv'
   const html = renderMarkdown(post.content, {
     trustedAuthor: post.author?.is_verified === true,
+    // Tulkojumā saites ved uz to pašu valodu
+    localePrefix: translated ? `/${post.lang}` : undefined,
   })
   const minutes = readingMinutes(post.content)
   const byline = postByline(post.author)
@@ -78,7 +98,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
    * ieteikumos prasa; autors ar saiti uz profilu sasaista rakstu ar
    * cilvēku (E-E-A-T: kurš to raksta un kāpēc viņam var ticēt).
    */
-  const postUrl = `${SITE_URL}/blog/${post.slug}`
+  const postUrl = `${SITE_URL}${localePath(post.lang, `/blog/${post.slug}`)}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -86,7 +106,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
     description: post.excerpt,
     url: postUrl,
     mainEntityOfPage: postUrl,
-    inLanguage: 'lv',
+    inLanguage: post.lang,
     /*
      * Raksta paša OG bildes adrese satur Next.js ģenerētu piedēkli, ko
      * te nevar zināt, — tāpēc autora foto un vietnes vispārējā bilde.
@@ -140,7 +160,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqLd ? [jsonLd, faqLd] : jsonLd) }}
       />
 
-      <article className="mx-auto max-w-2xl px-6 py-16">
+      <article lang={post.lang} className="mx-auto max-w-2xl px-6 py-16">
         <LinkButton
           href="/blog"
           variant="ghost"
@@ -158,7 +178,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-hairline pb-6 text-sm text-mist">
           {byline && (
             <a
-              href={byline.profilePath ?? '/ka-tas-darbojas'}
+              href={localePath(locale, byline.profilePath ?? '/ka-tas-darbojas')}
               className="flex items-center gap-2 transition-colors hover:text-cream"
             >
               <CoachAvatar
@@ -172,7 +192,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
           )}
           {post.published_at && (
             <time dateTime={post.published_at}>
-              {dateFormatter.format(new Date(post.published_at))}
+              {formatDate(post.published_at, locale)}
             </time>
           )}
           <span>{t('readingTime', { minutes })}</span>
@@ -188,6 +208,13 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
           Saturs nāk no lietotāja, tāpēc tas ir izgājis cauri sanitize-html
           renderMarkdown() iekšienē. Neapstrādātu HTML te likt nedrīkst.
         */}
+        {/* Speciālista raksts angļu vai krievu lapā: teksts ir oriģinālvalodā */}
+        {post.lang !== locale && (
+          <p className="mt-6 rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-mist">
+            {t('onlyLatvian')}
+          </p>
+        )}
+
         <div
           className="post-body mt-10"
           dangerouslySetInnerHTML={{ __html: html }}

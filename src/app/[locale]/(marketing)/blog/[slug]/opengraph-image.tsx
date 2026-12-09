@@ -29,10 +29,11 @@ export const alt = 'MentorMe.lv raksts'
 export default async function BlogOpengraphImage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: string }>
 }) {
-  const { slug } = await params
-  const post = await loadPost(slug)
+  const { slug, locale } = await params
+  // Tulkotam rakstam virsraksts tulkojuma valodā
+  const post = await loadPost(slug, locale)
 
   const title = post?.title ?? 'MentorMe.lv'
   // MentorMe padomiem paraksts jau ir augšā ("MentorMe.lv"), otrreiz nevajag

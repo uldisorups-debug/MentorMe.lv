@@ -109,11 +109,28 @@ function isInternalLink(href: string, siteHost: string): boolean {
  * ja title vērtība beidzās ar "href=" — saite salūza. Tagad atribūtus
  * mainām sanitizētājā, pirms HTML vispār ir uzrakstīts.
  */
-function linkAttribs(siteHost: string, trustedAuthor: boolean): sanitizeHtml.Transformer {
+/**
+ * Iekšējā saite tulkotā rakstā: "/tema/x" krievu rakstā kļūst "/ru/tema/x",
+ * lai lasītājs paliek savā valodā. Jau ar valodu, API un faili paliek.
+ */
+export function localizeInternalHref(href: string, localePrefix: string | undefined): string {
+  if (!localePrefix || !href.startsWith('/') || href.startsWith('//')) return href
+  if (/^\/(?:lv|en|ru)(?:[/?#]|$)/.test(href) || /^\/(?:api|_next)\//.test(href)) return href
+  const path = href.split(/[?#]/)[0]
+  if (/\.[a-z0-9]{2,5}$/i.test(path)) return href
+  return href === '/' ? localePrefix : `${localePrefix}${href}`
+}
+
+function linkAttribs(
+  siteHost: string,
+  trustedAuthor: boolean,
+  localePrefix?: string
+): sanitizeHtml.Transformer {
   return (tagName, attribs) => {
     const { attribs: normalized } = normalizeAttribs(tagName, attribs)
     const href = normalized.href
     if (href === undefined || isInternalLink(href, siteHost)) {
+      if (href !== undefined) normalized.href = localizeInternalHref(href, localePrefix)
       return { tagName, attribs: normalized }
     }
 
@@ -281,10 +298,12 @@ export type RenderOptions = {
   siteHost?: string
   /** Pārbaudīts autors: ārējās saites bez nofollow, tāpat kā profilā. */
   trustedAuthor?: boolean
+  /** Tulkotam rakstam "/en" vai "/ru": iekšējās saites ved uz to pašu valodu */
+  localePrefix?: string
 }
 
 export function renderMarkdown(input: string, options: RenderOptions = {}): string {
-  const { siteHost = 'mentorme.lv', trustedAuthor = false } = options
+  const { siteHost = 'mentorme.lv', trustedAuthor = false, localePrefix } = options
   // Neredzamās rakstzīmes (U+2060, U+FFFC…) no telefona salauž adreses
   const source = cleanText(input)
   let raw: string
@@ -296,7 +315,7 @@ export function renderMarkdown(input: string, options: RenderOptions = {}): stri
   }
   return sanitizeHtml(raw, {
     ...SANITIZE_OPTIONS,
-    transformTags: { a: linkAttribs(siteHost, trustedAuthor), '*': normalizeAttribs },
+    transformTags: { a: linkAttribs(siteHost, trustedAuthor, localePrefix), '*': normalizeAttribs },
   })
 }
 

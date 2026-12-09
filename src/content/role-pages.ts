@@ -33,6 +33,26 @@ export type RolePage = {
   posts: [string, string][]
   /** Otra lapa saitei "skaties arī" */
   other: { path: string; label: string }
+  /** Valoda, kurā ir šie teksti */
+  lang: string
+  /** Virsraksti un saites, kas lapā nav tēmas teksts */
+  labels: {
+    faq: string
+    posts: string
+    byPlace: string
+    seeAlso: string
+    allProfiles: string
+    ctaTitle: string
+  }
+}
+
+const LABELS_LV: RolePage['labels'] = {
+  faq: 'Biežāk uzdotie jautājumi',
+  posts: 'Raksti',
+  byPlace: 'Pēc vietas',
+  seeAlso: 'Skaties arī:',
+  allProfiles: 'visi profili',
+  ctaTitle: 'Tev pieder zināšanas?',
 }
 
 export const ROLE_PAGES: Record<Role, RolePage> = {
@@ -81,6 +101,8 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['ka-prasit-algas-paaugstinajumu', 'Kā prasīt algas paaugstinājumu'],
     ],
     other: { path: '/kouci', label: 'Kouči Latvijā' },
+    lang: 'lv',
+    labels: LABELS_LV,
   },
   kouci: {
     path: '/kouci',
@@ -129,5 +151,26 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['cik-maksa-koucs-mentors-latvija', 'Cik maksā koučs un mentors Latvijā'],
     ],
     other: { path: '/mentori', label: 'Mentori Latvijā' },
+    lang: 'lv',
+    labels: LABELS_LV,
   },
+}
+
+/** Tulkojumi angliski un krieviski. Kas šeit nav, tam rādās latviešu teksts. */
+const ROLE_PAGES_EN: Partial<Record<Role, RolePage>> = {}
+const ROLE_PAGES_RU: Partial<Record<Role, RolePage>> = {}
+
+const ROLE_PAGES_BY_LOCALE: Record<string, Partial<Record<Role, RolePage>>> = {
+  en: ROLE_PAGES_EN,
+  ru: ROLE_PAGES_RU,
+}
+
+/** Lomas lapa izvēlētajā valodā vai latviski, ja tulkojuma nav. */
+export function rolePage(role: Role, locale: string): RolePage {
+  return ROLE_PAGES_BY_LOCALE[locale]?.[role] ?? ROLE_PAGES[role]
+}
+
+/** Valodas, kurās lomas lapa ir pieejama: sitemapam un hreflang. */
+export function roleLocales(role: Role): string[] {
+  return ['lv', ...Object.keys(ROLE_PAGES_BY_LOCALE).filter((l) => ROLE_PAGES_BY_LOCALE[l][role])]
 }

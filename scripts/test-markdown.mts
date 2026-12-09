@@ -1,5 +1,5 @@
 // Markdown drošības testi. Palaišana: npm run test:markdown
-import { renderMarkdown, readingMinutes, autoExcerpt } from '../src/lib/markdown.ts'
+import { renderMarkdown, readingMinutes, autoExcerpt, localizeInternalHref } from '../src/lib/markdown.ts'
 import { validatePost, hasPostErrors } from '../src/lib/post-validation.ts'
 import { slugify } from '../src/lib/slugify.ts'
 import { jsonLdHtml } from '../src/lib/json-ld.ts'
@@ -433,6 +433,21 @@ console.log('Strukturētie dati (JSON-LD)')
   omits('virsraksts neaizver <script>', html, '</script')
   omits('nav neviena "<"', html, '<')
   check('JSON nozīme nemainās', JSON.parse(html), { headline: title })
+}
+
+console.log('Tulkoto rakstu saites')
+{
+  check('tēma uz krievu valodu', localizeInternalHref('/tema/karjera', '/ru'), '/ru/tema/karjera')
+  check('raksts uz angļu valodu', localizeInternalHref('/blog/ka-atrast-mentoru', '/en'), '/en/blog/ka-atrast-mentoru')
+  check('sākumlapa', localizeInternalHref('/', '/ru'), '/ru')
+  check('jau ar valodu paliek', localizeInternalHref('/en/kouci', '/ru'), '/en/kouci')
+  check('fails paliek', localizeInternalHref('/brand/logo.jpg', '/ru'), '/brand/logo.jpg')
+  check('API paliek', localizeInternalHref('/api/x', '/ru'), '/api/x')
+  check('enkurs paliek', localizeInternalHref('#jautajumi', '/ru'), '#jautajumi')
+  check('ārēja saite paliek', localizeInternalHref('https://vid.gov.lv', '/ru'), 'https://vid.gov.lv')
+  check('bez prefiksa nemainās', localizeInternalHref('/tema/karjera', undefined), '/tema/karjera')
+  contains('renderMarkdown ar prefiksu', renderMarkdown('[kouči](/kouci)', { localePrefix: '/ru' }), 'href="/ru/kouci"')
+  contains('latviski bez prefiksa', renderMarkdown('[kouči](/kouci)'), 'href="/kouci"')
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)

@@ -1000,6 +1000,8 @@ check('BUJ: pāri no sadaļas', extractFaq(faqMd), [
   ['Vai var attālināti?', 'Jā. Arī klātienē.'],
 ])
 check('BUJ: bez sadaļas tukšs', extractFaq('## Cits\n\n**A?**\nB'), [])
+check('FAQ angliski', extractFaq('## Frequently asked questions\n\n**How much?**\nFrom 30 euros.'), [['How much?', 'From 30 euros.']])
+check('FAQ krieviski', extractFaq('## Часто задаваемые вопросы\n\n**Сколько стоит?**\nОт 30 евро.'), [['Сколько стоит?', 'От 30 евро.']])
 
 // Meklēšana pēc visa profila
 {
@@ -1129,6 +1131,13 @@ console.log('Tēmu lapu atslēgvārdi')
   check('1 speciālists', specialists(1), '1 speciālists')
   check('11 speciālisti', specialists(11), '11 speciālisti')
   check('21 speciālists', specialists(21), '21 speciālists')
+  check('ru 1', specialists(1, 'ru'), '1 специалист')
+  check('ru 3', specialists(3, 'ru'), '3 специалиста')
+  check('ru 5', specialists(5, 'ru'), '5 специалистов')
+  check('ru 12', specialists(12, 'ru'), '12 специалистов')
+  check('ru 22', specialists(22, 'ru'), '22 специалиста')
+  check('en 1', specialists(1, 'en'), '1 specialist')
+  check('en 4', specialists(4, 'en'), '4 specialists')
   check('apraksts ar skaitu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 3), '3 speciālisti: teksts.')
   check('apraksts bez skaita ar lielo burtu', topicSeoDescription({ title: '', h1: '', description: 'teksts.' }, 0), 'Teksts.')
   check('zīmola atdalītājs bez garās defises', TITLE_SUFFIX, ' | MentorMe.lv')

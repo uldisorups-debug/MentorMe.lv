@@ -10,6 +10,9 @@
  * šablons angļu un krievu lapām neko nedotu. Atslēga ir "veids/slug".
  */
 
+import { TOPIC_GUIDES_EN } from './topic-guides-en.ts'
+import { TOPIC_GUIDES_RU } from './topic-guides-ru.ts'
+
 export type TopicGuide = {
   title: string
   body: string[]
@@ -645,11 +648,20 @@ export const TOPIC_GUIDES: Record<string, TopicGuide> = {
   },
 }
 
+const GUIDES_BY_LOCALE: Record<string, Record<string, TopicGuide>> = {
+  lv: TOPIC_GUIDES,
+  en: TOPIC_GUIDES_EN,
+  ru: TOPIC_GUIDES_RU,
+}
+
+/**
+ * Tēmas ievads izvēlētajā valodā. Angliski un krieviski tikai tad, ja
+ * ir tulkojums: tulkots šablons bez satura lapai neko nedotu.
+ */
 export function topicGuide(
   kind: string,
   slug: string,
   locale: string
 ): TopicGuide | null {
-  if (locale !== 'lv') return null
-  return TOPIC_GUIDES[`${kind}/${slug}`] ?? null
+  return GUIDES_BY_LOCALE[locale]?.[`${kind}/${slug}`] ?? null
 }
