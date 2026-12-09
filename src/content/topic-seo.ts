@@ -26,7 +26,7 @@ export type TopicSeo = {
   description: string
 }
 
-const TOPIC_SEO: Record<string, TopicSeo> = {
+export const TOPIC_SEO: Record<string, TopicSeo> = {
   // Koučings
   'nozare/koucings': {
     title: 'Koučings un mentorings Latvijā',

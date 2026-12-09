@@ -45,12 +45,17 @@ import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
 import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
 import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib/seo-title.ts'
-import { topicSeo, topicSeoDescription, specialists } from '../src/content/topic-seo.ts'
+import { topicSeo, topicSeoDescription, specialists, TOPIC_SEO } from '../src/content/topic-seo.ts'
+import { TOPIC_SEO_EN } from '../src/content/topic-seo-en.ts'
+import { TOPIC_SEO_RU } from '../src/content/topic-seo-ru.ts'
+import { TOPIC_GUIDES_EN } from '../src/content/topic-guides-en.ts'
+import { TOPIC_GUIDES_RU } from '../src/content/topic-guides-ru.ts'
+import { ROLE_PAGES, rolePage, roleLocales } from '../src/content/role-pages.ts'
 import { priceStats, percentile, euroRange } from '../src/lib/price-stats.ts'
 import { inAppBrowser, isAndroid, chromeIntentUrl } from '../src/lib/in-app-browser.ts'
 import { priceAmount } from '../src/lib/price-text.ts'
 import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts, postByline, BRAND_NAME } from '../src/lib/post-groups.ts'
-import { topicGuide } from '../src/content/topic-guides.ts'
+import { topicGuide, TOPIC_GUIDES } from '../src/content/topic-guides.ts'
 import {
   buildTopicIndex,
   decodeSlug,
@@ -1125,7 +1130,9 @@ console.log('Tēmu lapu atslēgvārdi')
 {
   const dzive = topicSeo('tema', 'kouc-dzive', 'lv')
   check('dzīves koučs ir kartē', dzive?.h1, 'Dzīves koučs Rīgā un Latvijā')
-  check('angliski kartes nav', topicSeo('tema', 'kouc-dzive', 'en'), null)
+  check('angliski kartē ir', topicSeo('tema', 'kouc-dzive', 'en')?.h1, 'Life coach in Riga and Latvia')
+  check('krieviski kartē ir', topicSeo('tema', 'kouc-dzive', 'ru')?.h1, 'Лайф-коуч в Риге и Латвии')
+  check('nezināma valoda', topicSeo('tema', 'kouc-dzive', 'de'), null)
   check('nezināma tēma', topicSeo('tema', 'nav-tadas', 'lv'), null)
   check('ar garumzīmi slug', topicSeo('tema', 'val-angļu', 'lv')?.h1, 'Angļu valodas privātskolotājs')
   check('1 speciālists', specialists(1), '1 speciālists')
@@ -1174,10 +1181,53 @@ console.log('\nPlānās tēmu lapas')
   check('3 profili: indeksā', topicIndexable(3, false), true)
   check('1 profils ar ievadu: indeksā', topicIndexable(1, true), true)
   check('pirts rituāliem ir ievads', topicGuide('tema', 'pirts-ritu-li', 'lv') !== null, true)
-  check('angliski ievada nav, lemj skaits', topicGuide('tema', 'pirts-ritu-li', 'en'), null)
+  check('angliski ievads ir', topicGuide('tema', 'pirts-ritu-li', 'en')?.title, 'Sauna ritual: how to choose a sauna master')
+  check('nezināmā valodā ievada nav', topicGuide('tema', 'pirts-ritu-li', 'de'), null)
   for (const [kind, slug] of [['nozare', 'skaistums'], ['tema', 'sports'], ['vieta', 'pieriga']]) {
     check(`${kind}/${slug}: ir ievads`, topicGuide(kind, slug, 'lv') !== null, true)
   }
+}
+
+console.log('\nTulkojumi: tēmas un lomu lapas')
+{
+  const dash = /[—–]/
+  const lvSeo = Object.keys(TOPIC_SEO).sort()
+  const lvGuides = Object.keys(TOPIC_GUIDES).sort()
+  for (const [lang, seoMap, guideMap] of [['en', TOPIC_SEO_EN, TOPIC_GUIDES_EN], ['ru', TOPIC_SEO_RU, TOPIC_GUIDES_RU]] as const) {
+    check(`${lang}: SEO kartē visas tēmas`, Object.keys(seoMap).sort(), lvSeo)
+    check(`${lang}: visi ievadi`, Object.keys(guideMap).sort(), lvGuides)
+    check(`${lang}: SEO bez garās defises`, dash.test(JSON.stringify(seoMap)), false)
+    check(`${lang}: ievadi bez garās defises`, dash.test(JSON.stringify(guideMap)), false)
+    const longTitles = Object.entries(seoMap).filter(([, v]) => v.title.length > 60).map(([k]) => k)
+    check(`${lang}: virsraksti līdz 60`, longTitles, [])
+    for (const key of lvGuides) {
+      const lv = TOPIC_GUIDES[key]
+      const tr = guideMap[key]
+      check(`${lang} ${key}: tie paši raksti`, tr.posts?.map(([slug]) => slug), lv.posts?.map(([slug]) => slug))
+      check(`${lang} ${key}: tikpat jautājumu`, tr.faq.length, lv.faq.length)
+      check(`${lang} ${key}: tikpat rindkopu`, tr.body.length, lv.body.length)
+    }
+  }
+  for (const role of ['mentori', 'kouci'] as const) {
+    check(`${role}: valodas`, roleLocales(role), ['lv', 'en', 'ru'])
+    check(`${role}: latviski`, rolePage(role, 'lv').lang, 'lv')
+    for (const lang of ['en', 'ru']) {
+      const page = rolePage(role, lang)
+      const lv = ROLE_PAGES[role]
+      check(`${role} ${lang}: valoda`, page.lang, lang)
+      check(`${role} ${lang}: tā pati adrese`, page.path, lv.path)
+      check(`${role} ${lang}: tās pašas tēmas`, page.topics.map(([s]) => s), lv.topics.map(([s]) => s))
+      check(`${role} ${lang}: tie paši raksti`, page.posts.map(([s]) => s), lv.posts.map(([s]) => s))
+      check(`${role} ${lang}: bez garās defises`, dash.test(JSON.stringify(page) + page.description(5) + page.lead(5)), false)
+    }
+  }
+  check('en 1 mentors', rolePage('mentori', 'en').h1, 'Mentors in Latvia')
+  check('en skaitlis 1', rolePage('mentori', 'en').lead(1).startsWith('1 mentor who') || rolePage('mentori', 'en').lead(1).startsWith('1 mentor '), true)
+  check('ru 1 ментор', rolePage('mentori', 'ru').lead(1).startsWith('1 ментор,'), true)
+  check('ru 3 ментора', rolePage('mentori', 'ru').lead(3).startsWith('3 ментора,'), true)
+  check('ru 11 менторов', rolePage('mentori', 'ru').lead(11).startsWith('11 менторов,'), true)
+  check('ru 22 коуча', rolePage('kouci', 'ru').lead(22).startsWith('22 коуча:'), true)
+  check('nezināmā valodā latviski', rolePage('kouci', 'de').lang, 'lv')
 }
 
 console.log('\nSpeciālistu raksti un MentorMe padomi')

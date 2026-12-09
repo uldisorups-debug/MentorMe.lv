@@ -6,8 +6,8 @@
  * koučings" 76. vietā, "pārdošanas kursi" 90. vietā. Google tādu lapu
  * redz kā saraksta šablonu, nevis atbildi uz jautājumu.
  *
- * Teksts ir tikai latviski: pēc šiem vārdiem meklē latviski, un tulkots
- * šablons angļu un krievu lapām neko nedotu. Atslēga ir "veids/slug".
+ * Angļu un krievu teksts ir topic-guides-en.ts un topic-guides-ru.ts ar
+ * tām pašām atslēgām. Atslēga ir "veids/slug".
  */
 
 import { TOPIC_GUIDES_EN } from './topic-guides-en.ts'
