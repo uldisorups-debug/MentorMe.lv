@@ -1,5 +1,6 @@
 /**
- * Atslēgvārdu karte tēmu, nozaru un vietu lapām (tikai latviski).
+ * Atslēgvārdu karte tēmu, nozaru un vietu lapām. Šeit latviski, angļu un
+ * krievu karte ir topic-seo-en.ts un topic-seo-ru.ts.
  *
  * Šablons "Attiecības: mentori, kouči un kursi Latvijā" neatbilst tam, ko
  * cilvēki raksta Google. Meklē "attiecību koučs", "pārdošanas kursi",
@@ -15,6 +16,9 @@
  * Kas šeit nav, tam paliek vispārīgais šablons no messages/lv.json.
  */
 
+import { TOPIC_SEO_EN } from './topic-seo-en.ts'
+import { TOPIC_SEO_RU } from './topic-seo-ru.ts'
+
 export type TopicSeo = {
   title: string
   h1: string
@@ -22,7 +26,7 @@ export type TopicSeo = {
   description: string
 }
 
-const TOPIC_SEO: Record<string, TopicSeo> = {
+export const TOPIC_SEO: Record<string, TopicSeo> = {
   // Koučings
   'nozare/koucings': {
     title: 'Koučings un mentorings Latvijā',
@@ -299,9 +303,31 @@ const TOPIC_SEO: Record<string, TopicSeo> = {
   },
 }
 
-/** Latviešu skaitlis: 1, 21 speciālists; 2, 11 speciālisti. */
-export function specialists(n: number): string {
-  return `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'speciālists' : 'speciālisti'}`
+/**
+ * Speciālistu skaits ar pareizo formu valodā.
+ * Latviski: 1, 21 speciālists; 2, 11 speciālisti.
+ * Krieviski: 1, 21 специалист; 2-4 специалиста; 5-20, 11-14 специалистов.
+ */
+export function specialists(n: number, locale = 'lv'): string {
+  const last = n % 10
+  const lastTwo = n % 100
+  if (locale === 'en') return `${n} ${n === 1 ? 'specialist' : 'specialists'}`
+  if (locale === 'ru') {
+    const form =
+      last === 1 && lastTwo !== 11
+        ? 'специалист'
+        : last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)
+          ? 'специалиста'
+          : 'специалистов'
+    return `${n} ${form}`
+  }
+  return `${n} ${last === 1 && lastTwo !== 11 ? 'speciālists' : 'speciālisti'}`
+}
+
+const SEO_BY_LOCALE: Record<string, Record<string, TopicSeo>> = {
+  lv: TOPIC_SEO,
+  en: TOPIC_SEO_EN,
+  ru: TOPIC_SEO_RU,
 }
 
 export function topicSeo(
@@ -309,13 +335,12 @@ export function topicSeo(
   slug: string,
   locale: string
 ): TopicSeo | null {
-  if (locale !== 'lv') return null
-  return TOPIC_SEO[`${kind}/${slug}`] ?? null
+  return SEO_BY_LOCALE[locale]?.[`${kind}/${slug}`] ?? null
 }
 
 /** Apraksts ar skaitu priekšā: "10 speciālisti: dzīves koučings..." */
-export function topicSeoDescription(seo: TopicSeo, count: number): string {
+export function topicSeoDescription(seo: TopicSeo, count: number, locale = 'lv'): string {
   return count > 0
-    ? `${specialists(count)}: ${seo.description}`
+    ? `${specialists(count, locale)}: ${seo.description}`
     : `${seo.description.charAt(0).toUpperCase()}${seo.description.slice(1)}`
 }

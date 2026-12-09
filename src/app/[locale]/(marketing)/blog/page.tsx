@@ -24,11 +24,7 @@ export async function generateMetadata({
   }
 }
 
-const dateFormatter = new Intl.DateTimeFormat('lv-LV', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-})
+const DATE_LOCALES: Record<string, string> = { lv: 'lv-LV', en: 'en-GB', ru: 'ru-RU' }
 
 export default async function BlogPage({
   params,
@@ -37,7 +33,8 @@ export default async function BlogPage({
   setRequestLocale(locale)
 
   const t = await getTranslations('Blog')
-  const posts = await listPublishedPosts()
+  // Angliski un krieviski: tulkotie MentorMe raksti un speciālistu raksti oriģinālā
+  const posts = await listPublishedPosts(locale)
   const { community, house } = splitCommunityPosts(posts)
 
   return (
@@ -74,14 +71,14 @@ export default async function BlogPage({
             <section className="mt-12">
               <h2 className="font-display text-2xl">{t('communityTitle')}</h2>
               <p className="mt-2 text-sm text-mist">{t('communityLead')}</p>
-              <PostList posts={community} />
+              <PostList posts={community} locale={locale} />
             </section>
           )}
           <section className="mt-12">
             {community.length > 0 && (
               <h2 className="font-display text-2xl">{t('guidesTitle')}</h2>
             )}
-            <PostList posts={house} />
+            <PostList posts={house} locale={locale} />
           </section>
         </>
       )}
@@ -89,14 +86,19 @@ export default async function BlogPage({
   )
 }
 
-function PostList({ posts }: { posts: PostSummary[] }) {
+function PostList({ posts, locale }: { posts: PostSummary[]; locale: string }) {
+  const dateFormatter = new Intl.DateTimeFormat(DATE_LOCALES[locale] ?? 'lv-LV', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
   return (
     <ul className="mt-6 flex flex-col gap-4">
       {posts.map((post) => {
         const byline = postByline(post.author)
         return (
         <li key={post.id}>
-          <article className="group relative flex gap-5 rounded-2xl border border-hairline bg-surface p-5 transition-colors hover:border-gold/40">
+          <article lang={post.lang} className="group relative flex gap-5 rounded-2xl border border-hairline bg-surface p-5 transition-colors hover:border-gold/40">
             <div className="min-w-0 flex-1">
               <h3 className="font-display text-xl leading-snug">
                 <Link
@@ -122,6 +124,12 @@ function PostList({ posts }: { posts: PostSummary[] }) {
                       className="rounded-full"
                     />
                     <span className="text-cream">{byline.name}</span>
+                  </span>
+                )}
+                {/* Speciālista raksts citas valodas blogā: teksts ir latviski */}
+                {post.lang !== locale && (
+                  <span className="rounded-full border border-hairline px-2 py-0.5 uppercase">
+                    {post.lang}
                   </span>
                 )}
                 {post.published_at && (

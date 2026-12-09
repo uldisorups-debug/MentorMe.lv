@@ -13,7 +13,9 @@
  * nav vai tā ir citā formā, atgriežam tukšu sarakstu, un shēmas nav.
  */
 
-const HEADING = /^##\s+(biežāk uzdotie jautājumi|biežākie jautājumi|bieži uzdotie jautājumi|buj)\s*$/i
+// Latviski oriģinālos, angliski un krieviski tulkojumos
+const HEADING =
+  /^##\s+(biežāk uzdotie jautājumi|biežākie jautājumi|bieži uzdotie jautājumi|buj|frequently asked questions|faq|часто задаваемые вопросы)\s*$/i
 
 /** Noņem markdown saites un treknrakstu, atstājot tekstu. */
 function plain(text: string): string {

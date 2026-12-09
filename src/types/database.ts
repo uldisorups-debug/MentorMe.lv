@@ -323,6 +323,35 @@ export type Database = {
         ]
       }
 
+      post_translations: {
+        Row: {
+          post_id: string
+          locale: 'en' | 'ru'
+          title: string
+          excerpt: string
+          content: string
+          updated_at: string
+        }
+        Insert: {
+          post_id: string
+          locale: 'en' | 'ru'
+          title: string
+          excerpt?: string
+          content: string
+          updated_at?: string
+        }
+        Update: Partial<Database['public']['Tables']['post_translations']['Insert']>
+        Relationships: [
+          {
+            foreignKeyName: "post_translations_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+
       spheres: {
         Row: {
           slug: string

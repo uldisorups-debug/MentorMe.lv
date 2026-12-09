@@ -4,6 +4,7 @@ import { listPostSlugs } from '@/lib/posts'
 import { loadTopicIndex } from '@/lib/topics'
 import { topicIndexable, topicPath } from '@/lib/topic-index'
 import { topicGuide } from '@/content/topic-guides'
+import { roleLocales } from '@/content/role-pages'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/supabase/config'
 
@@ -52,6 +53,31 @@ function entry(
   }))
 }
 
+/**
+ * Ieraksti tikai tām valodām, kurās lapa tiešām ir: tulkotam rakstam,
+ * tēmai ar tulkotu ievadu vai lomas lapai ar tulkojumu. Katrs ieraksts
+ * ar hreflang uz pārējām pieejamajām valodām un x-default uz latviešu.
+ */
+function localized(
+  path: string,
+  locales: string[],
+  changeFrequency: 'daily' | 'weekly' | 'monthly',
+  priority: number,
+  lastModified: (locale: string) => Date
+): MetadataRoute.Sitemap {
+  const languages = {
+    ...Object.fromEntries(locales.map((locale) => [locale, url(locale, path)])),
+    'x-default': url(routing.defaultLocale, path),
+  }
+  return locales.map((locale) => ({
+    url: url(locale, path),
+    lastModified: lastModified(locale),
+    changeFrequency,
+    priority,
+    ...(locales.length > 1 ? { alternates: { languages } } : {}),
+  }))
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [coaches, posts, topics] = await Promise.all([
     listCoachSlugs(),
@@ -74,9 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...entry('/', 'daily', 1, listsModified),
     ...entry('/blog', 'daily', 0.9, listsModified),
-    // Tikai latviski (teksts ir latviešu valodā), tāpēc viena adrese
-    { url: url(routing.defaultLocale, '/mentori'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
-    { url: url(routing.defaultLocale, '/kouci'), lastModified: listsModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    // Valodās, kurās lapa ir tulkota
+    ...localized('/mentori', roleLocales('mentori'), 'daily', 0.9, () => listsModified),
+    ...localized('/kouci', roleLocales('kouci'), 'daily', 0.9, () => listsModified),
     { url: url(routing.defaultLocale, '/cenas'), lastModified: listsModified, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: url(routing.defaultLocale, '/specialistiem'), lastModified: new Date('2026-12-03'), changeFrequency: 'monthly' as const, priority: 0.6 },
     ...entry('/ka-tas-darbojas', 'monthly', 0.7, staticModified),
@@ -111,25 +137,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         )
       )
       .flatMap((topic) =>
-      entry(
-        encodeURI(topicPath(topic.kind, topic.slug)),
-        'weekly',
-        topic.kind === 'tema' ? 0.7 : 0.8,
-        listsModified
-      ).slice(0, 1)
-    ),
+        // Angliski un krieviski tikai ar tulkotu ievadu, citādi lapā ir tikai šablons
+        localized(
+          encodeURI(topicPath(topic.kind, topic.slug)),
+          routing.locales.filter(
+            (locale) =>
+              locale === routing.defaultLocale ||
+              topicGuide(topic.kind, topic.slug, locale) !== null
+          ),
+          'weekly',
+          topic.kind === 'tema' ? 0.7 : 0.8,
+          () => listsModified
+        )
+      ),
     /*
-     * Raksti ir tikai latviski. /en/blog/x un /ru/blog/x rādīja to pašu
-     * latviešu tekstu ar angļu vai krievu izvēlni, un Google tos
-     * indeksēja kā trīs lapas ar vienu saturu (Search Console: angļu
-     * adreses parādījās pēc "business accountants"). Tāpēc sitemap ir
-     * tikai latviešu adrese, un pārējās uz to norāda ar canonical.
+     * Raksti latviski un tajās valodās, kurās ir tulkojums. Agrāk
+     * /en/blog/x un /ru/blog/x rādīja latviešu tekstu ar angļu vai krievu
+     * izvēlni, un Google tos indeksēja kā trīs lapas ar vienu saturu.
+     * Netulkots raksts (speciālista) joprojām ir tikai latviešu adrese.
      */
-    ...posts.map((post) => ({
-      url: url(routing.defaultLocale, `/blog/${post.slug}`),
-      lastModified: new Date(post.updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    ...posts.flatMap((post) =>
+      localized(
+        `/blog/${post.slug}`,
+        [routing.defaultLocale, ...post.translations.map((t) => t.locale)],
+        'monthly',
+        0.7,
+        (locale) =>
+          new Date(
+            post.translations.find((t) => t.locale === locale)?.updatedAt ?? post.updatedAt
+          )
+      )
+    ),
   ]
 }
