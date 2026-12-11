@@ -672,10 +672,11 @@
     "organizerCtaText": "Pievieno to MentorMe.lv bez maksas. Tas parādīsies šeit, sākumlapā, tavā profilā un tēmu lapās, un cilvēki tev rakstīs tieši.",
     "organizerCtaButton": "Pievienot pasākumu",
     "allEvents": "Visi pasākumi",
+    "allEventsCount": "Visi pasākumi ({count})",
     "upcomingTitle": "Tuvākie pasākumi",
     "upcomingLead": "Meistarklases, kursi un retrīti ar konkrētu datumu.",
     "addYoursTitle": "Rīko pasākumu?",
-    "addYoursText": "Pievieno to bez maksas.",
+    "addYoursText": "Vienkārši pievieno savu pasākumu!",
     "faqTitle": "Biežāk uzdotie jautājumi",
     "faq": [
       [

@@ -672,10 +672,11 @@
     "organizerCtaText": "Add it to MentorMe.lv for free. It will appear here, on the home page, in your profile and on topic pages, and people will write to you directly.",
     "organizerCtaButton": "Add an event",
     "allEvents": "All events",
+    "allEventsCount": "All events ({count})",
     "upcomingTitle": "Upcoming events",
     "upcomingLead": "Masterclasses, courses and retreats with a specific date.",
     "addYoursTitle": "Running an event?",
-    "addYoursText": "Add it for free.",
+    "addYoursText": "Just add your event!",
     "faqTitle": "Frequently asked questions",
     "faq": [
       [
