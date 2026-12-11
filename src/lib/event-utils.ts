@@ -49,6 +49,8 @@ export type EventCardData = {
   is_cancelled: boolean
   is_sold_out: boolean
   updated_at: string
+  /** Kad pasākums pirmo reizi publicēts. Sākumlapā jaunākie augšā. */
+  published_at?: string | null
   organizer: {
     id: string
     slug: string

@@ -18,7 +18,7 @@ export type EventDetail = EventCardData & {
 }
 
 const CARD_COLUMNS =
-  'id, slug, kind, title, summary, starts_on, ends_on, start_time, register_by, attendance, country, city, venue, region_slug, price_from, price_to, capacity, languages, niches, image_url, is_cancelled, is_sold_out, updated_at'
+  'id, slug, kind, title, summary, starts_on, ends_on, start_time, register_by, attendance, country, city, venue, region_slug, price_from, price_to, capacity, languages, niches, image_url, is_cancelled, is_sold_out, updated_at, published_at'
 
 const ORGANIZER = 'coach_profiles(id, slug, full_name, avatar_url)'
 const ORGANIZER_DETAIL = 'coach_profiles(id, slug, full_name, avatar_url, tagline, is_verified, user_id)'
@@ -88,7 +88,7 @@ export async function listCoachEvents(coachId: string): Promise<EventCardData[]>
 export async function loadEvent(slug: string): Promise<EventDetail | null> {
   const { data, error } = await createPublicClient()
     .from('events')
-    .select(`${CARD_COLUMNS}, description, published_at, ${ORGANIZER_DETAIL}`)
+    .select(`${CARD_COLUMNS}, description, ${ORGANIZER_DETAIL}`)
     .eq('slug', slug)
     .maybeSingle()
 
@@ -103,7 +103,7 @@ export async function loadEvent(slug: string): Promise<EventDetail | null> {
   return {
     ...card,
     description: row.description ?? '',
-    published_at: row.published_at,
+    published_at: row.published_at ?? null,
     organizer: first<NonNullable<EventDetail['organizer']>>(row.coach_profiles),
   }
 }

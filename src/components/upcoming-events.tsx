@@ -5,19 +5,45 @@ import { EventCard } from '@/components/event-card'
 import { listPublicEvents } from '@/lib/events'
 import { todayInRiga, upcomingEvents, type EventCardData } from '@/lib/event-utils'
 
-/** Cik pasākumu sākumlapā. Vairāk par šo lapu tikai pagarina. */
-const HOME_LIMIT = 8
+/**
+ * Sākumlapā rādām trīs rindas. Pēdējā vietā vienmēr kartīte "Rīko
+ * pasākumu?", tāpēc pasākumu ir par vienu mazāk nekā vietu:
+ * telefonā 1 kolonna (3 pasākumi), planšetē 2 (5), datorā 4 (11).
+ * Pārējie ir lapā /pasakumi.
+ */
+const SHOWN = { base: 3, sm: 5, lg: 11 }
+
+/** Pasākums ar kārtas numuru `i` redzams tikai tur, kur tas ietilpst trijās rindās. */
+function visibility(i: number): string {
+  if (i >= SHOWN.sm) return 'hidden lg:grid'
+  if (i >= SHOWN.base) return 'hidden sm:grid'
+  return 'grid'
+}
+
+/** Poga "Visi pasākumi" apakšā tikai tad, ja kaut kas nav ietilpis. */
+function moreVisibility(total: number): string | null {
+  if (total > SHOWN.lg) return 'flex'
+  if (total > SHOWN.sm) return 'flex lg:hidden'
+  if (total > SHOWN.base) return 'flex sm:hidden'
+  return null
+}
 
 /**
- * Sākumlapas josla "Tuvākie pasākumi". Ritina uz sāniem ar pirkstu vai
- * peli, bez karuseļa bibliotēkas. Ja pasākumu nav, josla neparādās vispār.
+ * Sākumlapas bloks "Tuvākie pasākumi": nākamie pasākumi, jaunāk
+ * pievienotie augšā. Ja pasākumu nav, bloks neparādās vispār.
  */
 export async function UpcomingEventsStrip() {
   const today = todayInRiga()
-  const events = upcomingEvents(await listPublicEvents(), today)
+  const all = upcomingEvents(await listPublicEvents(), today)
     .filter((e) => !e.is_cancelled)
-    .slice(0, HOME_LIMIT)
-  if (events.length === 0) return null
+    .sort((a, b) => {
+      const ka = a.published_at ?? a.updated_at
+      const kb = b.published_at ?? b.updated_at
+      return ka < kb ? 1 : ka > kb ? -1 : 0
+    })
+  if (all.length === 0) return null
+  const events = all.slice(0, SHOWN.lg)
+  const more = moreVisibility(all.length)
 
   const t = await getTranslations('Events')
 
@@ -37,13 +63,13 @@ export async function UpcomingEventsStrip() {
           </Link>
         </div>
 
-        <ul className="-mx-6 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 [scrollbar-width:thin]">
-          {events.map((event) => (
-            <li key={event.id} className="grid w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/4)]">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {events.map((event, i) => (
+            <li key={event.id} className={visibility(i)}>
               <EventCard event={event} today={today} />
             </li>
           ))}
-          <li className="grid w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/4)]">
+          <li className="grid">
             <Link
               prefetch={false}
               href="/dashboard/pasakumi"
@@ -57,6 +83,19 @@ export async function UpcomingEventsStrip() {
             </Link>
           </li>
         </ul>
+
+        {more && (
+          <div className={`${more} mt-8 justify-center`}>
+            <Link
+              prefetch={false}
+              href="/pasakumi"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-6 text-sm transition-colors hover:border-gold/50 hover:text-gold"
+            >
+              {t('allEventsCount', { count: all.length })}
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   )
