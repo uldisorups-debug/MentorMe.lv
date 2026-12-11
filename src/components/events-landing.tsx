@@ -9,6 +9,7 @@ import { ContactDialog } from '@/components/contact-dialog'
 import { EventCard, KIND_ICONS, KIND_LABEL_KEYS } from '@/components/event-card'
 import { EventFilter, type FilterItem } from '@/components/event-filter'
 import { LinkButton } from '@/components/link-button'
+import { OwnerEditButton } from '@/components/owner-edit-button'
 import { listPublicEvents, loadEvent, type EventDetail } from '@/lib/events'
 import {
   EVENT_KINDS,
@@ -308,7 +309,7 @@ export function OrganizerCta({ title, text, button }: { title: string; text: str
         <h2 className="font-display text-2xl">{title}</h2>
         <p className="mt-2 leading-relaxed text-mist">{text}</p>
       </div>
-      <LinkButton href="/auth/login?next=%2Fdashboard%2Fpasakumi" className="h-11 shrink-0 gap-2">
+      <LinkButton href="/dashboard/pasakumi" className="h-11 shrink-0 gap-2">
         <Plus className="size-4" />
         {button}
       </LinkButton>
@@ -522,7 +523,15 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
-      <Breadcrumbs crumbs={crumbs} label={t('breadcrumb')} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Breadcrumbs crumbs={crumbs} label={t('breadcrumb')} />
+        {/* Organizators no publiskās lapas tiek tieši uz redaktoru */}
+        <OwnerEditButton
+          coachUserId={event.organizer?.user_id ?? null}
+          href={`/dashboard/pasakumi/${event.id}`}
+          label="editEvent"
+        />
+      </div>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_21rem] lg:gap-14">
         <article className="min-w-0">

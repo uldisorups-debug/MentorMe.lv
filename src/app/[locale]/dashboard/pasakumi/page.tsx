@@ -35,7 +35,7 @@ export default async function MyEventsPage() {
 
   const { data: events } = await supabase
     .from('events')
-    .select('id, title, slug, status, is_approved, hidden_by_admin, starts_on, ends_on, is_cancelled')
+    .select('id, title, slug, status, hidden_by_admin, starts_on, ends_on, is_cancelled')
     .eq('coach_id', coach.id)
     .order('starts_on', { ascending: false })
 
@@ -68,11 +68,9 @@ export default async function MyEventsPage() {
               ? { label: t('statusHidden'), variant: 'ghost' as const }
               : event.status !== 'published'
                 ? { label: t('statusDraft'), variant: 'outline' as const }
-                : !event.is_approved
-                  ? { label: t('statusPending'), variant: 'outline' as const }
-                  : ended
-                    ? { label: t('statusEnded'), variant: 'ghost' as const }
-                    : { label: t('statusPublished'), variant: 'default' as const }
+                : ended
+                  ? { label: t('statusEnded'), variant: 'ghost' as const }
+                  : { label: t('statusPublished'), variant: 'default' as const }
             return (
               <li
                 key={event.id}

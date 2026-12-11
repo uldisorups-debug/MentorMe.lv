@@ -9,8 +9,8 @@ import { formatEventDates, todayInRiga } from '@/lib/event-utils'
 export const metadata: Metadata = { title: 'Pasākumi', robots: { index: false } }
 
 /**
- * Pasākumi. Augšā tie, kas gaida apstiprinājumu: publicēti, bet
- * organizators vēl nav apstiprināts. Pēc tam visi pārējie.
+ * Pasākumi. Tie parādās uzreiz pēc publicēšanas; šeit administrators
+ * noņem vai dzēš tos, par kuriem nāk sūdzības.
  */
 export default async function AdminEventsPage() {
   const supabase = await createClient()
@@ -19,7 +19,7 @@ export default async function AdminEventsPage() {
   const [{ data: events }, me] = await Promise.all([
     supabase
       .from('events')
-      .select('id, coach_id, slug, title, kind, status, is_approved, hidden_by_admin, starts_on, ends_on, city, country, attendance, created_at, coach_profiles(full_name, slug)')
+      .select('id, slug, title, kind, status, hidden_by_admin, starts_on, ends_on, city, country, attendance, created_at, coach_profiles(full_name, slug)')
       .order('created_at', { ascending: false })
       .limit(300),
     supabase.from('profiles').select('display_name').eq('id', user!.id).maybeSingle(),
@@ -31,20 +31,14 @@ export default async function AdminEventsPage() {
     return (v as { full_name?: string; slug?: string } | null) ?? null
   }
   const today = todayInRiga()
-  const rows = (events ?? []).sort((a, b) => {
-    const pa = a.status === 'published' && !a.is_approved && !a.hidden_by_admin ? 0 : 1
-    const pb = b.status === 'published' && !b.is_approved && !b.hidden_by_admin ? 0 : 1
-    return pa - pb
-  })
-  const pending = rows.filter((e) => e.status === 'published' && !e.is_approved && !e.hidden_by_admin).length
+  const rows = events ?? []
 
   return (
     <div>
       <h2 className="font-display text-xl">Pasākumi</h2>
       <p className="mt-1 text-sm text-mist">
-        Pirmo organizatora pasākumu apstiprini šeit. Apstiprinot uzticies
-        organizatoram: viņa nākamie pasākumi parādās uzreiz.
-        {pending > 0 && <strong className="ml-1 text-gold">Gaida: {pending}.</strong>}
+        Pasākumi parādās uzreiz pēc publicēšanas. Ja nāk sūdzības,
+        noņem vai dzēs tos šeit.
       </p>
 
       {rows.length === 0 ? (
@@ -53,12 +47,11 @@ export default async function AdminEventsPage() {
         <ul className="mt-6 flex flex-col gap-2">
           {rows.map((e) => {
             const org = organizer(e.coach_profiles)
-            const waiting = e.status === 'published' && !e.is_approved && !e.hidden_by_admin
             return (
               <AdminRow
                 key={e.id}
                 title={
-                  e.status === 'published' && e.is_approved && !e.hidden_by_admin ? (
+                  e.status === 'published' && !e.hidden_by_admin ? (
                     <Link href={`/pasakumi/${e.slug}`} className="hover:text-gold">{e.title}</Link>
                   ) : (
                     e.title
@@ -73,7 +66,6 @@ export default async function AdminEventsPage() {
                 }
                 badges={
                   <>
-                    {waiting && <Badge>Gaida apstiprinājumu</Badge>}
                     {e.status !== 'published' && <Badge variant="outline">Melnraksts</Badge>}
                     {e.hidden_by_admin && <Badge variant="ghost" className="text-coral">Noņēmis administrators</Badge>}
                     {e.ends_on < today && <Badge variant="ghost">Beidzies</Badge>}
@@ -82,9 +74,7 @@ export default async function AdminEventsPage() {
                 actions={
                   <EventActions
                     id={e.id}
-                    coachId={e.coach_id}
                     label={e.title}
-                    isApproved={e.is_approved}
                     isPublished={e.status === 'published'}
                     hiddenByAdmin={e.hidden_by_admin}
                     admin={admin}

@@ -13,6 +13,7 @@ export type EventDetail = EventCardData & {
   organizer: (NonNullable<EventCardData['organizer']> & {
     tagline: string | null
     is_verified: boolean
+    user_id: string | null
   }) | null
 }
 
@@ -20,7 +21,7 @@ const CARD_COLUMNS =
   'id, slug, kind, title, summary, starts_on, ends_on, start_time, register_by, attendance, country, city, venue, region_slug, price_from, price_to, capacity, languages, niches, image_url, is_cancelled, is_sold_out, updated_at'
 
 const ORGANIZER = 'coach_profiles(id, slug, full_name, avatar_url)'
-const ORGANIZER_DETAIL = 'coach_profiles(id, slug, full_name, avatar_url, tagline, is_verified)'
+const ORGANIZER_DETAIL = 'coach_profiles(id, slug, full_name, avatar_url, tagline, is_verified, user_id)'
 
 /** PostgREST ligzdoto ierakstu atgriež kā objektu vai masīvu. */
 function first<T>(value: unknown): T | null {
