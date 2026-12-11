@@ -7,6 +7,7 @@
   "Nav": {
     "myProfile": "My profile",
     "editProfile": "Edit profile",
+    "editEvent": "Edit event",
     "howItWorks": "How it works",
     "forCoaches": "I have knowledge",
     "blog": "Articles",
@@ -546,7 +547,6 @@
     "empty": "No events yet. Add your first one: a title, date, place and short description are enough.",
     "statusHidden": "Removed by an administrator",
     "statusDraft": "Draft",
-    "statusPending": "Awaiting approval",
     "statusEnded": "Ended",
     "statusPublished": "Published",
     "cancelled": "Cancelled",
@@ -561,7 +561,6 @@
     "hiddenByAdmin": "This event was removed by an administrator. Write to us if this is a mistake.",
     "deleteConfirm": "Delete this event? It cannot be restored.",
     "backToList": "My events",
-    "pendingNote": "Your event is saved and awaiting approval. We check the first event by hand, usually the same day. Your next events will appear straight away.",
     "profileHiddenNote": "Your profile is not published yet, so others will not see the event. Publish your profile and the event will appear.",
     "sectionWhat": "What",
     "kind": "Type",

@@ -7,7 +7,7 @@ import { LinkButton } from '@/components/link-button'
 import { createClient } from '@/lib/supabase/client'
 
 /**
- * Poga "Rediģēt profilu", ko redz tikai profila īpašnieks.
+ * Poga "Rediģēt profilu" (vai pasākumu), ko redz tikai profila īpašnieks.
  *
  * Profils pats paliek parasts, tāds, kādu to redz citi. Nauris (6. dec.)
  * publicēja profilu, atvēra to, pamanīja kļūdu cenā un nevarēja atrast
@@ -17,7 +17,15 @@ import { createClient } from '@/lib/supabase/client'
  * lai lapa paliktu statiska. Tas ir tikai rādīšanas lēmums: redaktors
  * pats pārbauda, kam profils pieder.
  */
-export function OwnerEditButton({ coachUserId }: { coachUserId: string | null }) {
+export function OwnerEditButton({
+  coachUserId,
+  href = '/dashboard/profile',
+  label = 'editProfile',
+}: {
+  coachUserId: string | null
+  href?: string
+  label?: 'editProfile' | 'editEvent'
+}) {
   const t = useTranslations('Nav')
   const [isOwner, setIsOwner] = useState(false)
 
@@ -37,9 +45,9 @@ export function OwnerEditButton({ coachUserId }: { coachUserId: string | null })
   if (!isOwner) return null
 
   return (
-    <LinkButton href="/dashboard/profile" variant="outline" size="sm" className="h-9 gap-2">
+    <LinkButton href={href} variant="outline" size="sm" className="h-9 gap-2">
       <Pencil className="size-3.5" />
-      {t('editProfile')}
+      {t(label)}
     </LinkButton>
   )
 }

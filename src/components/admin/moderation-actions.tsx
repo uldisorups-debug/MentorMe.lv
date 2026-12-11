@@ -270,36 +270,20 @@ export function PostActions({
 }
 
 /**
- * Pasākums: apstiprināt organizatoru, noņemt, atdot, dzēst.
- *
- * Apstiprinot uzticamies organizatoram, ne vienam pasākumam: apstiprinām
- * visus viņa pasākumus, un nākamie parādās bez gaidīšanas (DB trigeris).
+ * Pasākums: noņemt, atdot, dzēst. Apstiprināšanas nav:
+ * pasākumi parādās uzreiz pēc publicēšanas.
  */
 export function EventActions({
-  id, coachId, label, isApproved, isPublished, hiddenByAdmin, admin,
+  id, label, isPublished, hiddenByAdmin, admin,
 }: {
   id: string
-  coachId: string
   label: string
-  isApproved: boolean
   isPublished: boolean
   hiddenByAdmin: boolean
   admin: Admin
 }) {
   const router = useRouter()
   const supabase = createClient()
-
-  async function approve() {
-    const { data, error } = await supabase
-      .from('events')
-      .update({ is_approved: true })
-      .eq('coach_id', coachId)
-      .select('id')
-    if (error) return alert(error.message)
-    for (const row of data ?? []) await refreshPublicPages({ eventId: row.id })
-    await logAdminAction({ ...admin, action: 'approve_event', table: 'events', targetId: id, targetLabel: label })
-    router.refresh()
-  }
 
   async function hide() {
     const { error } = await supabase
@@ -331,12 +315,6 @@ export function EventActions({
 
   return (
     <>
-      {!isApproved && !hiddenByAdmin && (
-        <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-gold hover:text-cream" onClick={approve}>
-          <BadgeCheck className="size-3.5" />
-          Apstiprināt organizatoru
-        </Button>
-      )}
       {isPublished && !hiddenByAdmin && (
         <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-mist hover:text-cream" onClick={hide}>
           <EyeOff className="size-3.5" />

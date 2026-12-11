@@ -7,6 +7,7 @@
   "Nav": {
     "myProfile": "Mans profils",
     "editProfile": "Rediģēt profilu",
+    "editEvent": "Rediģēt pasākumu",
     "howItWorks": "Kā tas darbojas",
     "forCoaches": "Man pieder zināšanas",
     "skipToContent": "Pāriet uz saturu",
@@ -546,7 +547,6 @@
     "empty": "Vēl nav neviena pasākuma. Pievieno pirmo: pietiek ar nosaukumu, datumu, vietu un īsu aprakstu.",
     "statusHidden": "Noņēmis administrators",
     "statusDraft": "Melnraksts",
-    "statusPending": "Gaida apstiprinājumu",
     "statusEnded": "Beidzies",
     "statusPublished": "Publicēts",
     "cancelled": "Atcelts",
@@ -561,7 +561,6 @@
     "hiddenByAdmin": "Šo pasākumu noņēmis administrators. Raksti mums, ja tas ir kļūda.",
     "deleteConfirm": "Tiešām dzēst šo pasākumu? To nevarēs atjaunot.",
     "backToList": "Mani pasākumi",
-    "pendingNote": "Pasākums ir saglabāts un gaida apstiprinājumu. Pirmo pasākumu pārbaudām ar roku, parasti tās pašas dienas laikā. Nākamie parādīsies uzreiz.",
     "profileHiddenNote": "Tavs profils vēl nav publicēts, tāpēc pasākumu citi neredzēs. Publicē profilu, un pasākums parādīsies.",
     "sectionWhat": "Kas",
     "kind": "Veids",

@@ -46,7 +46,7 @@ export async function UpcomingEventsStrip() {
           <li className="grid w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/4)]">
             <Link
               prefetch={false}
-              href="/auth/login?next=%2Fdashboard%2Fpasakumi"
+              href="/dashboard/pasakumi"
               className="flex flex-col items-start justify-center gap-3 rounded-2xl border border-dashed border-gold/40 p-6 transition-colors hover:bg-gold/[0.06]"
             >
               <span className="grid size-10 place-items-center rounded-full bg-gold/15 text-gold">

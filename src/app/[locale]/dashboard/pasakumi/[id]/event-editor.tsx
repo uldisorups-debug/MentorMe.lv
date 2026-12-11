@@ -184,7 +184,7 @@ export function EventEditor({
       .from('events')
       .update({ ...eventDraftToRow(draft), status: nextPublished ? 'published' : 'draft' })
       .eq('id', event.id)
-      .select('slug, is_approved')
+      .select('slug')
       .single()
     setSaving(false)
 
@@ -238,8 +238,7 @@ export function EventEditor({
     router.refresh()
   }
 
-  const pending = published && !event.is_approved && !event.hidden_by_admin
-  const live = published && event.is_approved && !event.hidden_by_admin && profilePublished
+  const live = published && !event.hidden_by_admin && profilePublished
 
   return (
     <div className="flex flex-col gap-6">
@@ -256,19 +255,12 @@ export function EventEditor({
         <Badge variant={live ? 'default' : 'outline'}>
           {event.hidden_by_admin
             ? t('statusHidden')
-            : pending
-              ? t('statusPending')
-              : published
-                ? t('statusPublished')
-                : t('statusDraft')}
+            : published
+              ? t('statusPublished')
+              : t('statusDraft')}
         </Badge>
       </div>
 
-      {pending && (
-        <p className="rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm leading-relaxed">
-          {t('pendingNote')}
-        </p>
-      )}
       {published && !profilePublished && (
         <p className="rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-mist">
           {t('profileHiddenNote')}

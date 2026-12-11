@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ExternalLink, ShieldCheck } from 'lucide-react'
 import { LoginForm } from './login-form'
@@ -8,6 +9,7 @@ import { localePath } from '@/i18n/routing'
 import { chromeIntentUrl, inAppBrowser, isAndroid } from '@/lib/in-app-browser'
 import { safeNext } from '@/lib/safe-next'
 import { SITE_URL } from '@/lib/supabase/config'
+import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: 'Ienākt',
@@ -40,6 +42,20 @@ export default async function LoginPage({
   const formSent = str('sent') === 'signup' || str('sent') === 'forgot' ? (str('sent') as 'signup' | 'forgot') : null
 
   const next = safeNext(typeof params.next === 'string' ? params.next : null)
+
+  /*
+   * Jau ienācis cilvēks uzreiz turpina ceļu. Agrāk, spiežot "Pievienot
+   * pasākumu" vai "Pievienot profilu", viņš nonāca pieteikšanās formā,
+   * lai gan bija ienācis, un domāja, ka konts ir pazudis (Uldis, 11. dec.).
+   * Ja formai ir ko pateikt (kļūda vai "e-pasts nosūtīts"), paliekam.
+   */
+  if (!str('err') && !str('sent') && !str('mode')) {
+    const supabase = await createClient()
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+    if (user) redirect(localePath(locale, next))
+  }
 
   /*
    * Ar ko lapa atveras — ar pieteikšanos vai konta izveidi.
