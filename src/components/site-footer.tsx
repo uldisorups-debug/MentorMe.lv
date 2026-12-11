@@ -12,6 +12,7 @@ export function SiteFooter() {
     { href: '/mentori', label: t('mentors') },
     { href: '/kouci', label: t('coaches') },
     { href: '/cenas', label: t('prices') },
+    { href: '/pasakumi', label: t('events') },
     { href: '/ka-tas-darbojas', label: tNav('howItWorks') },
     { href: '/specialistiem', label: t('forSpecialists') },
     { href: '/auth/login?next=%2Fdashboard%2Fprofile', label: t('addProfile') },

@@ -1,7 +1,9 @@
 import { revalidatePath } from 'next/cache'
 import { routing } from '@/i18n/routing'
 import { createPublicClient } from '@/lib/supabase/public'
-import { profilePaths } from '@/lib/revalidate-paths'
+import { eventPaths, profilePaths } from '@/lib/revalidate-paths'
+import { KIND_SEGMENTS } from '@/lib/event-utils'
+import type { ExperienceKind } from '@/types/database'
 
 /**
  * Pārbūvē visas publiskās lapas: sarakstu, profilus, blogu un sitemap.
@@ -78,4 +80,35 @@ export async function revalidateProfile(
 /** Raksts: blogs un pats raksts. */
 export function revalidatePost(slug: string): void {
   revalidateEverywhere(['/blog', `/blog/${slug}`])
+}
+
+/**
+ * Pasākums: saraksti, pasākuma lapa, organizatora profils, tēmu, nozaru
+ * un vietas lapas, kurās tas parādās. Pirms un pēc saglabāšanas tēmas var
+ * atšķirties, bet pārējās lapas atjaunojas pašas nedēļas laikā.
+ */
+export async function revalidateEvent(event: {
+  slug: string
+  kind: ExperienceKind
+  niches: string[]
+  region_slug: string | null
+  coach_slug: string | null
+}): Promise<void> {
+  let spheres: string[] = []
+  if (event.niches.length > 0) {
+    const { data, error } = await createPublicClient()
+      .from('categories')
+      .select('sphere_slug')
+      .in('slug', event.niches)
+    if (error) console.error('Nozares atsvaidzināšanai:', error.message)
+    spheres = [...new Set((data ?? []).map((row) => row.sphere_slug))]
+  }
+  revalidateEverywhere(
+    eventPaths({ ...event, kind_segment: KIND_SEGMENTS[event.kind] }, spheres)
+  )
+}
+
+/** Pasākums izdzēsts: saraksti un sākumlapa. Pārējo atjaunos laiks. */
+export function revalidateEventLists(): void {
+  revalidateEverywhere(['/', '/pasakumi', ...Object.values(KIND_SEGMENTS).map((s) => `/pasakumi/${s}`)])
 }

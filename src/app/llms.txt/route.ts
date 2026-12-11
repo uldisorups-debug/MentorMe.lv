@@ -3,6 +3,14 @@ import { listPublishedPosts } from '@/lib/posts'
 import { loadTopicIndex } from '@/lib/topics'
 import { topicIndexable, topicPath } from '@/lib/topic-index'
 import { topicGuide } from '@/content/topic-guides'
+import { listPublicEvents } from '@/lib/events'
+import {
+  formatEventDates,
+  placeLabel,
+  priceLabel,
+  todayInRiga,
+  upcomingEvents,
+} from '@/lib/event-utils'
 
 export const revalidate = 3600
 
@@ -16,10 +24,23 @@ export const revalidate = 3600
  * starpā.
  */
 export async function GET() {
-  const [posts, topics] = await Promise.all([
+  const [posts, topics, events] = await Promise.all([
     listPublishedPosts(),
     loadTopicIndex('lv'),
+    listPublicEvents(),
   ])
+
+  /*
+   * Tuvākie pasākumi ar datumu, vietu un cenu vienā rindā: tieši tas, ko
+   * AI rīks vajag, lai atbildētu uz "kādi retrīti ir septembrī".
+   */
+  const eventLines = upcomingEvents(events, todayInRiga())
+    .filter((e) => !e.is_cancelled)
+    .slice(0, 40)
+    .map((e) => {
+      const price = priceLabel(e, 'bez maksas')
+      return `- [${e.title}](${SITE_URL}/pasakumi/${e.slug}): ${formatEventDates(e, 'lv')}, ${placeLabel(e, 'lv', 'tiešsaistē')}${price ? `, ${price}` : ''}${e.organizer ? `. Organizators: ${e.organizer.full_name}` : ''}`
+    })
 
   const topicLines = [...topics.spheres, ...topics.groups]
     .filter((t) => t.count >= 3)
@@ -66,6 +87,7 @@ export async function GET() {
 - [Cenas](${SITE_URL}/cenas): cik maksā koučs, mentors un privātskolotājs Latvijā (dati no profiliem)
 - [Speciālistiem](${SITE_URL}/specialistiem): kā koučam, mentoram vai privātskolotājam atrast klientus un izveidot profilu
 - [Kā tas darbojas un biežākie jautājumi](${SITE_URL}/ka-tas-darbojas)
+- [Pasākumi](${SITE_URL}/pasakumi): meistarklases, kursi, retrīti un pieredzes dienas ar datumu, vietu un cenu
 - [Raksti](${SITE_URL}/blog)
 - [Pilns adrešu saraksts](${SITE_URL}/sitemap.xml)
 
@@ -77,7 +99,7 @@ ${topicLines.join('\n')}
 
 ${regionLines.join('\n')}
 
-## Raksti
+${eventLines.length > 0 ? `## Tuvākie pasākumi\n\n${eventLines.join('\n')}\n\n` : ''}## Raksti
 
 ${postLines.join('\n')}
 

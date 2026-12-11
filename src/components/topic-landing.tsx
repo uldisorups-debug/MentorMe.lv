@@ -18,6 +18,11 @@ import {
   type TopicKind,
 } from '@/lib/topic-index'
 import { pickGuidePosts } from '@/lib/post-groups'
+import { EventGrid } from '@/components/upcoming-events'
+import { listPublicEvents } from '@/lib/events'
+import { eventMatchesTopic, todayInRiga, upcomingEvents } from '@/lib/event-utils'
+import { loadTaxonomy } from '@/lib/taxonomy'
+import { nicheToSphereMap } from '@/lib/topic-index'
 import { loadTopicPage } from '@/lib/topics'
 
 /**
@@ -180,6 +185,15 @@ export async function TopicLanding({
 
   const guide = topicGuide(kind, slug, locale)
   const specialistPosts = page.specialistPosts
+
+  // Pasākumi šajā tēmā, nozarē vai vietā: tuvākie seši
+  const [allEvents, taxonomy] = await Promise.all([listPublicEvents(), loadTaxonomy(locale)])
+  const sphereOf = nicheToSphereMap(taxonomy)
+  const topicEvents = upcomingEvents(
+    allEvents.filter((e) => !e.is_cancelled && eventMatchesTopic(e, kind, slug, sphereOf)),
+    todayInRiga()
+  ).slice(0, 6)
+  const tEvents = await getTranslations('Events')
   const guidePosts = pickGuidePosts(guide?.posts ?? [])
   const faqLd = guide && {
     '@context': 'https://schema.org',
@@ -243,6 +257,12 @@ export async function TopicLanding({
           </li>
         ))}
       </ul>
+
+      {topicEvents.length > 0 && (
+        <div className="mt-14">
+          <EventGrid events={topicEvents} title={tEvents('topicTitle')} />
+        </div>
+      )}
 
       {/*
         Unikāls teksts un jautājumi svarīgākajām lapām — zem kartītēm,

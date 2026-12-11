@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { ChevronDown, LogOut, ShieldCheck, PenLine, Pencil, User } from 'lucide-react'
+import { CalendarDays, ChevronDown, LogOut, ShieldCheck, PenLine, Pencil, User } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import {
@@ -103,6 +103,13 @@ export function HeaderAuth() {
           <DropdownMenuItem render={<Link href="/dashboard/raksti" />}>
             <PenLine className="size-4" />
             {tNav('myPosts')}
+          </DropdownMenuItem>
+        )}
+
+        {state.isCoach && (
+          <DropdownMenuItem render={<Link href="/dashboard/pasakumi" />}>
+            <CalendarDays className="size-4" />
+            {tNav('myEvents')}
           </DropdownMenuItem>
         )}
 

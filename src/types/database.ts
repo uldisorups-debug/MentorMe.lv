@@ -29,6 +29,9 @@ export type ExperienceKind =
   | 'course'
   | 'retreat'
 
+/** Klātienē (arī ārzemēs) vai tiešsaistē */
+export type EventAttendance = 'in_person' | 'online'
+
 export type BookEntry  = { title: string; author: string; visible: boolean }
 export type MovieEntry = { title: string; year: number | null; visible: boolean }
 export type MusicEntry = { artist: string; genre: string | null; visible: boolean }
@@ -323,6 +326,83 @@ export type Database = {
         ]
       }
 
+      events: {
+        Row: {
+          id: string
+          coach_id: string
+          kind: ExperienceKind
+          title: string
+          slug: string
+          summary: string
+          description: string
+          starts_on: string
+          ends_on: string
+          start_time: string | null
+          register_by: string | null
+          attendance: EventAttendance
+          country: string
+          city: string | null
+          venue: string | null
+          region_slug: string | null
+          price_from: number | null
+          price_to: number | null
+          capacity: number | null
+          languages: string[]
+          niches: string[]
+          image_url: string | null
+          is_cancelled: boolean
+          is_sold_out: boolean
+          status: PostStatus
+          is_approved: boolean
+          hidden_by_admin: boolean
+          published_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        /*
+         * slug aizpilda trigeris. is_approved un hidden_by_admin trigeris
+         * organizatoram piespiež pats, tāpēc Insert tipā to nav.
+         */
+        Insert: {
+          id?: string
+          coach_id: string
+          kind?: ExperienceKind
+          title: string
+          summary?: string
+          description?: string
+          starts_on: string
+          ends_on: string
+          start_time?: string | null
+          register_by?: string | null
+          attendance?: EventAttendance
+          country?: string
+          city?: string | null
+          venue?: string | null
+          region_slug?: string | null
+          price_from?: number | null
+          price_to?: number | null
+          capacity?: number | null
+          languages?: string[]
+          niches?: string[]
+          image_url?: string | null
+          is_cancelled?: boolean
+          is_sold_out?: boolean
+          status?: PostStatus
+        }
+        Update: Partial<
+          Omit<Database['public']['Tables']['events']['Insert'], 'coach_id'>
+        > & { is_approved?: boolean; hidden_by_admin?: boolean }
+        Relationships: [
+          {
+            foreignKeyName: "events_coach_id_fkey"
+            columns: ["coach_id"]
+            isOneToOne: false
+            referencedRelation: "coach_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+
       post_translations: {
         Row: {
           post_id: string
@@ -585,3 +665,4 @@ export type Database = {
 export type CoachProfile  = Database['public']['Tables']['coach_profiles']['Row']
 export type CoachContacts = Database['public']['Tables']['coach_contacts']['Row']
 export type Post          = Database['public']['Tables']['posts']['Row']
+export type EventRow      = Database['public']['Tables']['events']['Row']

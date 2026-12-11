@@ -52,4 +52,8 @@ export const ACTION_LABELS: Record<string, string> = {
   revoke_admin: 'Noņemtas administratora tiesības',
   handle_report: 'Ziņojums apstrādāts',
   update_site_code: 'Mainīts vietnes kods',
+  approve_event: 'Apstiprināts pasākumu organizators',
+  hide_event: 'Pasākums noņemts no publikācijas',
+  release_event: 'Pasākums atdots organizatoram',
+  delete_event: 'Dzēsts pasākums',
 }

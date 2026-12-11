@@ -57,6 +57,30 @@ import { priceAmount } from '../src/lib/price-text.ts'
 import { splitCommunityPosts, communityPostsForTopic, pickGuidePosts, postByline, BRAND_NAME } from '../src/lib/post-groups.ts'
 import { topicGuide, TOPIC_GUIDES } from '../src/content/topic-guides.ts'
 import {
+  KIND_SEGMENTS,
+  kindFromSegment,
+  todayInRiga,
+  sortKey,
+  upcomingEvents,
+  pastEvents,
+  registrationOpen,
+  keepIndexed,
+  formatEventDates,
+  dateBadge,
+  durationDays,
+  placeLabel,
+  priceLabel,
+  rigaOffset,
+  isoStart,
+  eventJsonLd,
+  googleCalendarUrl,
+  eventMatchesTopic,
+  eventMonths,
+  type EventCardData,
+} from '../src/lib/event-utils.ts'
+import { validateEvent, eventDraftToRow, type EventDraft } from '../src/lib/event-validation.ts'
+import { eventPaths } from '../src/lib/revalidate-paths.ts'
+import {
   buildTopicIndex,
   decodeSlug,
   MIN_INDEXED_PROFILES,
@@ -1260,6 +1284,125 @@ console.log('\nSpeciālistu raksti un MentorMe padomi')
   check('speciālists ar savu vārdu', postByline(anna)?.name, 'Anna Lieckalnina')
   check('speciālistam saite uz profilu', postByline(anna)?.profilePath, '/anna-lieckalnina')
   check('bez autora nav paraksta', postByline(null), null)
+}
+
+
+console.log('\nPasākumi')
+{
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  type Json = Record<string, any>
+  const base: EventCardData = {
+    id: 'e1', slug: 'darbnica-2026-12', kind: 'masterclass', title: 'Ziemassvētku rotājumu darbnīca',
+    summary: 'Trīs stundās izgatavosi savus rotājumus.', starts_on: '2026-12-20', ends_on: '2026-12-20',
+    start_time: '10:00:00', register_by: null, attendance: 'in_person', country: 'LV', city: 'Rīga',
+    venue: 'Kalnciema kvartāls', region_slug: 'riga', price_from: 45, price_to: null, capacity: 12,
+    languages: ['lv'], niches: ['radosa'], image_url: null, is_cancelled: false, is_sold_out: false,
+    updated_at: '2026-12-11T10:00:00Z',
+    organizer: { id: 'c1', slug: 'anna', full_name: 'Anna', avatar_url: null },
+  }
+  const ev = (patch: Partial<EventCardData>): EventCardData => ({ ...base, ...patch })
+  const today = '2026-12-11'
+
+  check('veida adrese', KIND_SEGMENTS.retreat, 'retriti')
+  check('adrese atpakaļ uz veidu', kindFromSegment('meistarklases'), 'masterclass')
+  check('pasākuma adrese nav veids', kindFromSegment('darbnica-2026-12'), null)
+  check('šodiena Rīgā pēc pusnakts UTC', todayInRiga(new Date('2026-12-11T22:30:00Z')), '2026-12-12')
+  check('šodiena Rīgā vasarā', todayInRiga(new Date('2026-07-01T21:30:00Z')), '2026-07-02')
+
+  const workshop = ev({ id: 'w', starts_on: '2026-12-20', ends_on: '2026-12-20' })
+  const africa = ev({ id: 'a', kind: 'retreat', starts_on: '2027-09-07', ends_on: '2027-09-13', register_by: '2027-06-01' })
+  const ongoing = ev({ id: 'o', starts_on: '2026-12-01', ends_on: '2027-02-28', kind: 'course' })
+  const ended = ev({ id: 'x', starts_on: '2026-11-01', ends_on: '2026-11-02' })
+  const cancelled = ev({ id: 'c', starts_on: '2026-12-12', ends_on: '2026-12-12', is_cancelled: true })
+  const soon = ev({ id: 's', starts_on: '2027-03-01', ends_on: '2027-03-01' })
+  check('tālam retrītam atslēga ir pieteikšanās termiņš', sortKey(africa, today), '2027-06-01')
+  check('notiekošam atslēga ir šodiena', sortKey(ongoing, today), today)
+  check(
+    'secība: notiek, tuvākais, pēc termiņa, atceltais beigās, beigušies ārā',
+    upcomingEvents([africa, soon, ended, cancelled, workshop, ongoing], today).map((e) => e.id),
+    ['o', 'w', 's', 'a', 'c']
+  )
+  check('beigušies, jaunākie pirmie', pastEvents([ended, ev({ id: 'y', ends_on: '2026-10-01', starts_on: '2026-10-01' })], today).map((e) => e.id), ['x', 'y'])
+  check('pieteikšanās atvērta', registrationOpen(africa, today), true)
+  check('pēc termiņa slēgta', registrationOpen(africa, '2027-06-02'), false)
+  check('atceltam slēgta', registrationOpen(cancelled, today), false)
+  check('izpārdotam slēgta', registrationOpen(ev({ is_sold_out: true }), today), false)
+  check('beidzies pirms 30 dienām: Google', keepIndexed(ev({ ends_on: '2026-11-11' }), today), true)
+  check('beidzies pirms 90 dienām: noindex', keepIndexed(ev({ ends_on: '2026-09-01' }), today), false)
+
+  check('viena diena latviski', formatEventDates(workshop, 'lv'), '2026. gada 20. decembris')
+  check('diapazons bez garās domuzīmes', /[–—]/.test(formatEventDates(africa, 'lv') + formatEventDates(africa, 'en') + formatEventDates(africa, 'ru')), false)
+  check('diapazons angliski', formatEventDates(africa, 'en'), '7 - 13 September 2027')
+  check('kalendāra lapiņa', dateBadge('2027-09-07', 'lv'), { day: '7', month: 'sept' })
+  check('ilgums ieskaitot abas dienas', durationDays(africa), 7)
+  check('vieta Latvijā', placeLabel(workshop, 'lv', 'Tiešsaistē'), 'Rīga')
+  check('vieta ārzemēs ar valsti', placeLabel(ev({ country: 'TH', city: 'Čiangmai' }), 'lv', 'Tiešsaistē'), 'Čiangmai, Taizeme')
+  check('tiešsaistē', placeLabel(ev({ attendance: 'online' }), 'lv', 'Tiešsaistē'), 'Tiešsaistē')
+  check('cena viena', priceLabel(workshop, 'Bez maksas'), '45 €')
+  check('cena diapazons ar parasto defisi', priceLabel(ev({ price_from: 350, price_to: 900 }), 'Bez maksas'), '350-900 €')
+  check('bez maksas', priceLabel(ev({ price_from: 0, price_to: null }), 'Bez maksas'), 'Bez maksas')
+  check('cena nav norādīta', priceLabel(ev({ price_from: null }), 'Bez maksas'), null)
+  check('Rīgas zona ziemā', rigaOffset('2027-01-15'), '+02:00')
+  check('Rīgas zona vasarā', rigaOffset('2027-07-15'), '+03:00')
+  check('sākums ar laiku un zonu', isoStart(workshop), '2026-12-20T10:00:00+02:00')
+  check('ārzemēs bez zonas tikai datums', isoStart(ev({ country: 'TH', start_time: '09:00:00' })), '2026-12-20')
+
+  const ld = eventJsonLd({ ...africa, description: 'Garš apraksts', country: 'TH', city: 'Čiangmai', price_from: 900 }, {
+    url: 'https://mentorme.lv/pasakumi/x', organizerUrl: 'https://mentorme.lv/anna', locale: 'lv', today, countryLabel: 'Taizeme',
+  }) as Json
+  check('retrīts ir Event', ld['@type'], 'Event')
+  check('meistarklase ir EducationEvent', (eventJsonLd({ ...workshop, description: '' }, { url: 'u', organizerUrl: null, locale: 'lv', today, countryLabel: 'Latvija' }) as Json)['@type'], 'EducationEvent')
+  check('Event vieta ar valsti', ld.location.address.addressCountry, 'TH')
+  check('Event cena eiro', [ld.offers.price, ld.offers.priceCurrency, ld.offers.validThrough], [900, 'EUR', '2027-06-01'])
+  check('Event statuss', ld.eventStatus, 'https://schema.org/EventScheduled')
+  check('Event organizators ar saiti', ld.organizer.url, 'https://mentorme.lv/anna')
+  check('atcelts Event', (eventJsonLd({ ...cancelled, description: '' }, { url: 'u', organizerUrl: null, locale: 'lv', today, countryLabel: 'Latvija' }) as Json).eventStatus, 'https://schema.org/EventCancelled')
+  check('tiešsaistes Event', (eventJsonLd({ ...ev({ attendance: 'online' }), description: '' }, { url: 'u', organizerUrl: null, locale: 'lv', today, countryLabel: 'Latvija' }) as Json).location['@type'], 'VirtualLocation')
+  check('Google kalendāra beigas nākamā diena', new URL(googleCalendarUrl(workshop, 'x', 'Latvija')).searchParams.get('dates'), '20261220/20261221')
+
+  const spheres = { radosa: 'maksla' }
+  check('tēmā', eventMatchesTopic(workshop, 'tema', 'radosa', spheres), true)
+  check('nozarē', eventMatchesTopic(workshop, 'nozare', 'maksla', spheres), true)
+  check('vietā', eventMatchesTopic(workshop, 'vieta', 'riga', spheres), true)
+  check('tiešsaistes nav vietā', eventMatchesTopic(ev({ attendance: 'online' }), 'vieta', 'riga', spheres), false)
+  check('mēneši kursam', eventMonths('2026-12-01', '2027-02-28'), ['2026-12', '2027-01', '2027-02'])
+
+  const draft: EventDraft = {
+    kind: 'retreat', title: 'Joga un meditācija Taizemē', summary: 'Septiņas dienas jogas, meditācijas un atpūtas Čiangmajā.',
+    description: 'x'.repeat(200), starts_on: '2027-09-07', ends_on: '2027-09-13', start_time: '', register_by: '2027-06-01',
+    attendance: 'in_person', country: 'TH', city: 'Čiangmai', venue: '', region_slug: 'riga', price_from: '900', price_to: '',
+    capacity: '12', languages: ['lv'], niches: ['garigs'], image_url: null, is_cancelled: false, is_sold_out: false,
+  }
+  const opts = { publishing: true, today }
+  check('pilns pasākums iziet', validateEvent(draft, opts), {})
+  check('melnrakstam apraksts nav vajadzīgs', validateEvent({ ...draft, description: '', summary: '' }, { publishing: false, today }), {})
+  check('publicējot īss apraksts', validateEvent({ ...draft, description: 'īss' }, opts).description, 'errDescriptionShort')
+  check('beigas pirms sākuma', validateEvent({ ...draft, ends_on: '2027-09-01' }, opts).ends_on, 'errEndBeforeStart')
+  check('pagājušu nepublicē', validateEvent({ ...draft, starts_on: '2026-11-01', ends_on: '2026-11-02', register_by: '' }, opts).ends_on, 'errPast')
+  check('neesošs datums', validateEvent({ ...draft, starts_on: '2027-02-30' }, opts).starts_on, 'errDate')
+  check('pieteikšanās pēc beigām', validateEvent({ ...draft, register_by: '2027-10-01' }, opts).register_by, 'errRegisterBy')
+  check('slikts laiks', validateEvent({ ...draft, start_time: '25:00' }, opts).start_time, 'errTime')
+  check('cena ar burtiem', validateEvent({ ...draft, price_from: '9OO' }, opts).price_from, 'errPrice')
+  check('cena līdz mazāka', validateEvent({ ...draft, price_from: '900', price_to: '500' }, opts).price_to, 'errPriceOrder')
+  check('0 vietas', validateEvent({ ...draft, capacity: '0' }, opts).capacity, 'errCapacity')
+  check('klātienē bez pilsētas', validateEvent({ ...draft, city: '' }, opts).city, 'errCity')
+  check('tiešsaistē pilsēta nav vajadzīga', validateEvent({ ...draft, attendance: 'online', city: '' }, opts).city, undefined)
+  check('bez tēmām nepublicē', validateEvent({ ...draft, niches: [] }, opts).niches, 'errNiches')
+  check('par garu kursu', validateEvent({ ...draft, starts_on: '2027-01-01', ends_on: '2028-06-01', register_by: '' }, opts).ends_on, 'errTooLong')
+  const row = eventDraftToRow(draft)
+  check('ārzemēm reģions netiek saglabāts', row.region_slug, null)
+  check('tukša cena ir null', row.price_to, null)
+  check('skaitlis no teksta', row.price_from, 900)
+  check('tiešsaistē adrese netiek saglabāta', eventDraftToRow({ ...draft, attendance: 'online' }).city, null)
+
+  check(
+    'pasākuma atsvaidzināmās lapas',
+    eventPaths({ slug: 'darbnica-2026-12', kind_segment: 'meistarklases', niches: ['radosa'], region_slug: 'riga', coach_slug: 'anna' }, ['maksla']),
+    ['/', '/pasakumi', '/pasakumi/meistarklases', '/pasakumi/darbnica-2026-12', '/anna', '/tema/radosa', '/vieta/riga', '/nozare/maksla']
+  )
+  check('nedrošs slug netiek atsvaidzināts', eventPaths({ slug: '../x', kind_segment: 'kursi', niches: [], region_slug: null, coach_slug: null }, []).includes('/pasakumi/../x'), false)
+  check('pasākuma bilde 3MB iet cauri', validateFile(jpg(3 * MB), 'event'), null)
+  check('pasākuma bilde 4MB par lielu', validateFile(jpg(4 * MB), 'event'), { code: 'too-large', limitMb: 3 })
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)

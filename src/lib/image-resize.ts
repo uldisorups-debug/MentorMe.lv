@@ -121,7 +121,16 @@ async function decode(file: File): Promise<Decoded | null> {
   }
 }
 
-export async function shrinkImage(file: File): Promise<ResizeResult> {
+/**
+ * Pasākuma bildei: kartītē ap 400 px, pasākuma lapā līdz 1200 px plata,
+ * Google un sociālo tīklu priekšskatījumam vajag vismaz 1200 px.
+ */
+export const EVENT_MAX_DIMENSION = 1600
+
+export async function shrinkImage(
+  file: File,
+  max: number = MAX_DIMENSION
+): Promise<ResizeResult> {
   if (!file.type.startsWith('image/')) {
     return { ok: false, error: 'not-an-image' }
   }
@@ -133,7 +142,7 @@ export async function shrinkImage(file: File): Promise<ResizeResult> {
   const source = await decode(file)
   if (!source) return { ok: false, error: 'decode-failed' }
 
-  const { width, height } = fitWithin(source.width, source.height)
+  const { width, height } = fitWithin(source.width, source.height, max)
 
   const canvas = document.createElement('canvas')
   canvas.width = width

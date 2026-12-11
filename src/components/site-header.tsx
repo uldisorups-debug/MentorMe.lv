@@ -32,6 +32,13 @@ export function SiteHeader() {
             {t('howItWorks')}
           </LinkButton>
           <LinkButton
+            href="/pasakumi"
+            variant="ghost"
+            className="hidden text-mist hover:text-cream lg:inline-flex"
+          >
+            {t('events')}
+          </LinkButton>
+          <LinkButton
             href="/blog"
             variant="ghost"
             className="hidden text-mist hover:text-cream lg:inline-flex"

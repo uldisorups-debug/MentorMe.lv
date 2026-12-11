@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 export default async function DashboardProfilePage() {
   const locale = await getLocale()
   const t = await getTranslations('Editor')
+  const tNav = await getTranslations('Nav')
 
   const supabase = await createClient()
   const {
@@ -146,6 +147,15 @@ export default async function DashboardProfilePage() {
       >
         {t('profileTips')} →
       </Link>
+      {coach.is_published && (
+        <Link
+          prefetch={false}
+          href="/dashboard/pasakumi"
+          className="mt-2 ml-4 inline-block text-sm text-gold hover:underline"
+        >
+          {tNav('myEvents')} →
+        </Link>
+      )}
 
       <div className="mt-8">
         <ProfileEditor

@@ -8,8 +8,8 @@
  * Šis fails ar nolūku ir bez importiem, lai to var testēt atsevišķi.
  */
 
-/** Vienīgais fails, ko lietotājs augšupielādē. */
-export type UploadKind = 'avatar'
+/** Faili, ko lietotājs augšupielādē: profila bilde un pasākuma bilde. */
+export type UploadKind = 'avatar' | 'event'
 
 export type UploadRule = {
   bucket: string
@@ -25,6 +25,12 @@ export const UPLOAD_RULES: Record<UploadKind, UploadRule> = {
   avatar: {
     bucket: 'avatars',
     maxBytes: 2 * MB,
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+  },
+  // Migrācija 20261211000035_pasakumi.sql
+  event: {
+    bucket: 'event-images',
+    maxBytes: 3 * MB,
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
   },
 }
