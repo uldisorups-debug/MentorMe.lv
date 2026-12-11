@@ -1,11 +1,14 @@
 import { after, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import {
+  revalidateEvent,
+  revalidateEventLists,
   revalidatePost,
   revalidateProfile,
   revalidatePublicPages,
   type ProfileFootprint,
 } from '@/lib/revalidate'
+import type { ExperienceKind } from '@/types/database'
 import { parsePrevious } from '@/lib/revalidate-paths'
 import { canonicalUrl, submitToIndexNow } from '@/lib/indexnow'
 
@@ -26,6 +29,10 @@ type Body = {
   previous?: unknown
   profileId?: string
   postId?: string
+  /** Saglabāts vai moderēts pasākums */
+  eventId?: string
+  /** Pasākums izdzēsts: tikai saraksti */
+  eventsChanged?: boolean
 }
 
 async function readBody(request: Request): Promise<Body> {
@@ -148,6 +155,19 @@ async function revalidateTargets(
     }
   }
 
+  if (typeof body.eventId === 'string') {
+    const event = await loadEventFootprint(supabase, body.eventId)
+    if (event && (isAdmin || event.coach_id === coach?.id)) {
+      handled = true
+      await revalidateEvent(event)
+    }
+  }
+
+  if (body.eventsChanged === true) {
+    handled = true
+    revalidateEventLists()
+  }
+
   if (footprints.length > 0) await revalidateProfile(...footprints)
   if (!handled) revalidatePublicPages()
 }
@@ -191,5 +211,44 @@ async function pathsToAnnounce(
     }
   }
 
+  if (typeof body.eventId === 'string') {
+    const event = await loadEventFootprint(supabase, body.eventId)
+    if (event?.isPublic && (isAdmin || event.coach_id === coach?.id)) {
+      paths.push(`/pasakumi/${event.slug}`, '/pasakumi')
+    }
+  }
+
   return paths
+}
+
+/**
+ * Pasākums ar organizatora adresi. Lasām ar izsaucēja klientu: organizators
+ * redz savus, administrators visus (RLS), svešu nepublisku neredz neviens.
+ */
+async function loadEventFootprint(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  id: string
+) {
+  const { data } = await supabase
+    .from('events')
+    .select('slug, kind, niches, region_slug, coach_id, status, is_approved, hidden_by_admin, coach_profiles(slug, is_published)')
+    .eq('id', id)
+    .maybeSingle()
+  if (!data) return null
+  const organizer = (Array.isArray(data.coach_profiles) ? data.coach_profiles[0] : data.coach_profiles) as
+    | { slug: string; is_published: boolean }
+    | null
+  return {
+    slug: data.slug,
+    kind: data.kind as ExperienceKind,
+    niches: data.niches ?? [],
+    region_slug: data.region_slug,
+    coach_id: data.coach_id,
+    coach_slug: organizer?.slug ?? null,
+    isPublic:
+      data.status === 'published' &&
+      data.is_approved &&
+      !data.hidden_by_admin &&
+      organizer?.is_published === true,
+  }
 }

@@ -10,6 +10,7 @@ import { localePath, pageAlternates } from '@/i18n/routing'
 import { jsonLdHtml } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/supabase/config'
 import { TopicLinks } from '@/components/topic-links'
+import { UpcomingEventsStrip } from '@/components/upcoming-events'
 import { buildTopicIndex } from '@/lib/topic-index'
 
 export async function generateMetadata({
@@ -112,6 +113,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         coachCount={coaches.length}
         sphereCount={taxonomy.spheres.length}
       />
+      {/* Pasākumi ar datumu: josla parādās tikai tad, ja kāds ir */}
+      <UpcomingEventsStrip />
       <CoachDirectory coaches={coaches} taxonomy={taxonomy} />
       {/*
         Nozaru kvadrāti augšā ir pogas — tās filtrē pārlūkā, un Google

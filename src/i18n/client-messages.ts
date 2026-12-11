@@ -25,6 +25,7 @@ const DASHBOARD_GROUPS = [
   'Editor',
   'Account',
   'PostEditor',
+  'EventEditor',
 ] as const
 
 function pick(

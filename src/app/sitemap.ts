@@ -7,6 +7,8 @@ import { topicGuide } from '@/content/topic-guides'
 import { roleLocales } from '@/content/role-pages'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/supabase/config'
+import { listPublicEvents } from '@/lib/events'
+import { EVENT_KINDS, KIND_SEGMENTS, keepIndexed, todayInRiga, upcomingEvents } from '@/lib/event-utils'
 
 export const revalidate = 3600
 
@@ -79,11 +81,17 @@ function localized(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [coaches, posts, topics] = await Promise.all([
+  const [coaches, posts, topics, events] = await Promise.all([
     listCoachSlugs(),
     listPostSlugs(),
     loadTopicIndex(routing.defaultLocale),
+    listPublicEvents(),
   ])
+  const today = todayInRiga()
+  const upcoming = upcomingEvents(events, today)
+  const eventsModified = new Date(
+    upcoming.map((e) => new Date(e.updated_at).getTime()).reduce((a, b) => Math.max(a, b), 0) || Date.now()
+  )
 
   /*
    * Saraksta lapas ir tik jaunas, cik jaunākais ieraksts tajās. Ja vēl
@@ -103,6 +111,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Valodās, kurās lapa ir tulkota
     ...localized('/mentori', roleLocales('mentori'), 'daily', 0.9, () => listsModified),
     ...localized('/kouci', roleLocales('kouci'), 'daily', 0.9, () => listsModified),
+    /*
+     * Pasākumi. Saraksts un veidu lapas ir tulkotas (ievads, jautājumi),
+     * tāpēc visās valodās; tikai tās, kurās ir gaidāmi pasākumi, citādi
+     * lapā ir noindex. Pasākuma lapa ir organizatora valodā, tāpēc tikai
+     * latviešu adrese, un 60 dienas pēc beigām tā no sitemap pazūd.
+     */
+    ...(upcoming.length > 0 ? entry('/pasakumi', 'daily', 0.8, eventsModified) : []),
+    ...EVENT_KINDS.filter((kind) => upcoming.some((e) => e.kind === kind)).flatMap((kind) =>
+      entry(`/pasakumi/${KIND_SEGMENTS[kind]}`, 'daily', 0.7, eventsModified)
+    ),
+    ...events
+      .filter((event) => keepIndexed(event, today))
+      .map((event) => ({
+        url: url(routing.defaultLocale, `/pasakumi/${event.slug}`),
+        lastModified: new Date(event.updated_at),
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+      })),
     { url: url(routing.defaultLocale, '/cenas'), lastModified: listsModified, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: url(routing.defaultLocale, '/specialistiem'), lastModified: new Date('2026-12-03'), changeFrequency: 'monthly' as const, priority: 0.6 },
     ...entry('/ka-tas-darbojas', 'monthly', 0.7, staticModified),

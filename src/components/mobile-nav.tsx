@@ -31,6 +31,7 @@ export function MobileNav() {
 
   const links = [
     { href: '/ka-tas-darbojas', label: t('howItWorks') },
+    { href: '/pasakumi', label: t('events') },
     { href: '/blog', label: t('blog') },
     { href: '/#kouciem', label: t('forCoaches') },
   ]

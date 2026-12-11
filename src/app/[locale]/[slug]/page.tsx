@@ -36,6 +36,9 @@ import { loadTaxonomy } from '@/lib/taxonomy'
 import { loadPublishedCards } from '@/lib/topics'
 import { nicheToSphereMap, similarCoaches, topicPath } from '@/lib/topic-index'
 import { priceAmount } from '@/lib/price-text'
+import { EventGrid } from '@/components/upcoming-events'
+import { listCoachEvents } from '@/lib/events'
+import { todayInRiga, upcomingEvents } from '@/lib/event-utils'
 
 /** Tēmas un nozares, kurām nav savas lapas — tās ir atkritne, ne joma */
 const NO_TOPIC_PAGE = new Set(['cits', 'cits-prasme'])
@@ -174,12 +177,14 @@ export default async function CoachProfilePage({
 
   if (!page) notFound()
 
-  const [regionName, spheres, allCards, taxonomy] = await Promise.all([
+  const [regionName, spheres, allCards, taxonomy, coachEvents] = await Promise.all([
     loadRegionName(page.coach.region_slug, locale),
     loadSphereNames(page.coach.niches, locale),
     loadPublishedCards(),
     loadTaxonomy(locale),
+    listCoachEvents(page.coach.id),
   ])
+  const upcoming = upcomingEvents(coachEvents, todayInRiga()).slice(0, 4)
 
   /*
    * Līdzīgi profili — lai profils nav strupceļš. Google no šejienes
@@ -201,6 +206,7 @@ export default async function CoachProfilePage({
   const tReviews = await getTranslations('Reviews')
   const tCoaches = await getTranslations('Coaches')
   const tTopics = await getTranslations('Topics')
+  const tEvents = await getTranslations('Events')
   const profileUrl = `${SITE_URL}${localePath(locale, `/${coach.slug}`)}`
   const mainSphere = spheres.find((s) => !NO_TOPIC_PAGE.has(s.value))
 
@@ -434,6 +440,9 @@ export default async function CoachProfilePage({
             </section>
           )}
 
+
+          {/* Konkrēti datumi pārdod labāk nekā "rīkoju meistarklases" */}
+          <EventGrid events={upcoming} title={tEvents('profileTitle')} showOrganizer={false} />
 
           <CultureMatch
             books={coach.books_top}

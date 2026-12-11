@@ -45,7 +45,7 @@ export default async function AdminOverviewPage() {
   // Skaitām ar head: true — atgriež tikai skaitu, ne rindas
   const HEAD = { count: 'exact' as const, head: true }
 
-  const [users, coaches, published, reviews, hidden, posts, drafts, reports] =
+  const [users, coaches, published, reviews, hidden, posts, drafts, reports, pendingEvents] =
     await Promise.all([
       supabase.from('profiles').select('*', HEAD),
       supabase.from('coach_profiles').select('*', HEAD),
@@ -55,6 +55,12 @@ export default async function AdminOverviewPage() {
       supabase.from('posts').select('*', HEAD),
       supabase.from('posts').select('*', HEAD).eq('status', 'draft'),
       supabase.from('review_reports').select('*', HEAD).eq('handled', false),
+      supabase
+        .from('events')
+        .select('*', HEAD)
+        .eq('status', 'published')
+        .eq('is_approved', false)
+        .eq('hidden_by_admin', false),
     ]).then((results) =>
       results.map((r) => (r.error ? null : (r.count ?? 0)))
     )
@@ -77,6 +83,12 @@ export default async function AdminOverviewPage() {
           <Stat label="Atsauksmes" value={reviews} hint={hint(hidden, 'paslēptas')} />
           <Stat label="Raksti" value={posts} hint={hint(drafts, 'melnraksti')} />
         </div>
+
+        {pendingEvents !== null && pendingEvents > 0 && (
+          <p className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm">
+            {pendingEvents} pasākums gaida apstiprinājumu. Skaties sadaļā Pasākumi.
+          </p>
+        )}
 
         {reports !== null && reports > 0 && (
           <p className="mt-4 rounded-xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm text-coral-soft">

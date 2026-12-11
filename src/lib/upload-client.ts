@@ -65,7 +65,7 @@ export async function removeStoredFile(
 }
 
 /** Bucket'i, kuros glabājas lietotāja faili. Mape = user_id. */
-const USER_BUCKETS = ['avatars', 'gallery', 'certificates'] as const
+const USER_BUCKETS = ['avatars', 'gallery', 'certificates', 'event-images'] as const
 
 /**
  * Izdzēš visus viena lietotāja failus no krātuves.

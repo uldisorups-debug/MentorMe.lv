@@ -17,7 +17,12 @@ import { createClient } from '@/lib/supabase/client'
  * announce — lapa, par kuru paziņot meklētājiem (IndexNow), ja tā pēc
  * izmaiņas ir publicēta.
  */
-async function refreshPublicPages(announce?: { profileId?: string; postId?: string }) {
+async function refreshPublicPages(announce?: {
+  profileId?: string
+  postId?: string
+  eventId?: string
+  eventsChanged?: boolean
+}) {
   try {
     await fetch('/api/revalidate-profile', {
       method: 'POST',
@@ -253,6 +258,100 @@ export function PostActions({
       <ConfirmButton
         confirmLabel="Dzēst rakstu"
         question={`Dzēst rakstu "${label}" neatgriezeniski?`}
+        askReason
+        onConfirm={remove}
+        className="text-mist hover:text-coral"
+      >
+        <Trash2 className="size-3.5" />
+        Dzēst
+      </ConfirmButton>
+    </>
+  )
+}
+
+/**
+ * Pasākums: apstiprināt organizatoru, noņemt, atdot, dzēst.
+ *
+ * Apstiprinot uzticamies organizatoram, ne vienam pasākumam: apstiprinām
+ * visus viņa pasākumus, un nākamie parādās bez gaidīšanas (DB trigeris).
+ */
+export function EventActions({
+  id, coachId, label, isApproved, isPublished, hiddenByAdmin, admin,
+}: {
+  id: string
+  coachId: string
+  label: string
+  isApproved: boolean
+  isPublished: boolean
+  hiddenByAdmin: boolean
+  admin: Admin
+}) {
+  const router = useRouter()
+  const supabase = createClient()
+
+  async function approve() {
+    const { data, error } = await supabase
+      .from('events')
+      .update({ is_approved: true })
+      .eq('coach_id', coachId)
+      .select('id')
+    if (error) return alert(error.message)
+    for (const row of data ?? []) await refreshPublicPages({ eventId: row.id })
+    await logAdminAction({ ...admin, action: 'approve_event', table: 'events', targetId: id, targetLabel: label })
+    router.refresh()
+  }
+
+  async function hide() {
+    const { error } = await supabase
+      .from('events')
+      .update({ status: 'draft', hidden_by_admin: true })
+      .eq('id', id)
+    if (error) return alert(error.message)
+    await refreshPublicPages({ eventId: id })
+    await logAdminAction({ ...admin, action: 'hide_event', table: 'events', targetId: id, targetLabel: label })
+    router.refresh()
+  }
+
+  async function release() {
+    const { error } = await supabase.from('events').update({ hidden_by_admin: false }).eq('id', id)
+    if (error) return alert(error.message)
+    await logAdminAction({ ...admin, action: 'release_event', table: 'events', targetId: id, targetLabel: label })
+    router.refresh()
+  }
+
+  async function remove(reason: string | null) {
+    const { error } = await supabase.from('events').delete().eq('id', id)
+    if (error) return alert(error.message)
+    await refreshPublicPages({ eventsChanged: true })
+    await logAdminAction({
+      ...admin, action: 'delete_event', table: 'events', targetId: id, targetLabel: label, reason,
+    })
+    router.refresh()
+  }
+
+  return (
+    <>
+      {!isApproved && !hiddenByAdmin && (
+        <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-gold hover:text-cream" onClick={approve}>
+          <BadgeCheck className="size-3.5" />
+          Apstiprināt organizatoru
+        </Button>
+      )}
+      {isPublished && !hiddenByAdmin && (
+        <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-mist hover:text-cream" onClick={hide}>
+          <EyeOff className="size-3.5" />
+          Noņemt
+        </Button>
+      )}
+      {hiddenByAdmin && (
+        <Button variant="ghost" size="sm" className="h-9 gap-1.5 text-mist hover:text-cream" onClick={release}>
+          <Eye className="size-3.5" />
+          Atdot organizatoram
+        </Button>
+      )}
+      <ConfirmButton
+        confirmLabel="Dzēst pasākumu"
+        question={`Dzēst pasākumu "${label}" neatgriezeniski?`}
         askReason
         onConfirm={remove}
         className="text-mist hover:text-coral"
