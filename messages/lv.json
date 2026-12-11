@@ -669,7 +669,7 @@
     "emptyText": "Speciālisti pasākumus pievieno paši. Ieskaties pēc dažām dienām vai atrodi speciālistu sarakstā un pajautā par nākamo meistarklasi.",
     "pastTitle": "Nesen notikušie",
     "organizerCtaTitle": "Rīko meistarklasi, kursu vai retrītu?",
-    "organizerCtaText": "Pievieno to MentorMe.lv bez maksas. Tas parādīsies šeit, sākumlapā, tavā profilā un tēmu lapās, un cilvēki tev rakstīs tieši.",
+    "organizerCtaText": "Pievieno to MentorMe.lv. Tas parādīsies šeit, sākumlapā, tavā profilā un tēmu lapās, un cilvēki tev rakstīs tieši.",
     "organizerCtaButton": "Pievienot pasākumu",
     "allEvents": "Visi pasākumi",
     "allEventsCount": "Visi pasākumi ({count})",
@@ -693,7 +693,7 @@
       ],
       [
         "Kā savu pasākumu pievienot MentorMe.lv?",
-        "Izveido bezmaksas speciālista profilu, tad izvēlnē „Mani pasākumi” spied „Pievienot pasākumu”. Pirmo pasākumu pārbaudām ar roku, nākamie parādās uzreiz."
+        "Izveido speciālista profilu, tad izvēlnē „Mani pasākumi” spied „Pievienot pasākumu”. Pasākums parādās uzreiz pēc publicēšanas."
       ]
     ],
     "kindTitles": {

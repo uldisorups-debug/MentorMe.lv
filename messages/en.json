@@ -669,7 +669,7 @@
     "emptyText": "Specialists add their events themselves. Check back in a few days, or find a specialist in the directory and ask about their next masterclass.",
     "pastTitle": "Recently held",
     "organizerCtaTitle": "Running a masterclass, course or retreat?",
-    "organizerCtaText": "Add it to MentorMe.lv for free. It will appear here, on the home page, in your profile and on topic pages, and people will write to you directly.",
+    "organizerCtaText": "Add it to MentorMe.lv. It will appear here, on the home page, in your profile and on topic pages, and people will write to you directly.",
     "organizerCtaButton": "Add an event",
     "allEvents": "All events",
     "allEventsCount": "All events ({count})",
@@ -693,7 +693,7 @@
       ],
       [
         "How do I add my event to MentorMe.lv?",
-        "Create a free specialist profile, then in the \"My events\" menu press \"Add an event\". We check the first event by hand; the next ones appear straight away."
+        "Create a specialist profile, then in the \"My events\" menu press \"Add an event\". Your event appears as soon as you publish it."
       ]
     ],
     "kindTitles": {
