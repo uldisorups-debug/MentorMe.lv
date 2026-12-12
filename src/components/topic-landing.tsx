@@ -1,4 +1,4 @@
-import { ogLocale, titleWithBrand } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { topicGuide } from '@/content/topic-guides'
 import { topicSeo, topicSeoDescription } from '@/content/topic-seo'
 import type { Metadata } from 'next'
@@ -24,6 +24,7 @@ import { eventMatchesTopic, todayInRiga, upcomingEvents } from '@/lib/event-util
 import { loadTaxonomy } from '@/lib/taxonomy'
 import { nicheToSphereMap } from '@/lib/topic-index'
 import { loadTopicPage } from '@/lib/topics'
+import { resolveMergedPosts } from '@/content/merged-posts'
 
 /**
  * Tēmas, nozares un vietas lapa — viena veidne visām trim.
@@ -67,11 +68,13 @@ export async function topicMetadata(
     : kind === 'vieta'
       ? t('metaTitlePlace', vars)
       : t('metaTitleTopic', vars)
-  const description = seo
-    ? topicSeoDescription(seo, page.topic.count, locale)
-    : kind === 'vieta'
-      ? t('metaDescPlace', vars)
-      : t('metaDescTopic', vars)
+  const description = fitDescription(
+    seo
+      ? topicSeoDescription(seo, page.topic.count, locale)
+      : kind === 'vieta'
+        ? t('metaDescPlace', vars)
+        : t('metaDescTopic', vars)
+  )
 
   const indexable = topicIndexable(
     page.topic.count,
@@ -194,7 +197,7 @@ export async function TopicLanding({
     todayInRiga()
   ).slice(0, 6)
   const tEvents = await getTranslations('Events')
-  const guidePosts = pickGuidePosts(guide?.posts ?? [])
+  const guidePosts = pickGuidePosts(resolveMergedPosts(guide?.posts ?? []))
   const faqLd = guide && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

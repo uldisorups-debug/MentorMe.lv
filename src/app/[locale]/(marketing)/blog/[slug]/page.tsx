@@ -11,7 +11,8 @@ import { renderMarkdown, readingMinutes } from '@/lib/markdown'
 import { loadPost } from '@/lib/posts'
 import { postByline } from '@/lib/post-groups'
 import { extractFaq } from '@/lib/post-faq'
-import { ogLocale, titleWithBrand } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
+import { postSeoTitle } from '@/content/post-seo-titles'
 import { SITE_URL } from '@/lib/supabase/config'
 
 // Diena — raksta publicēšana un labošana atsvaidzina uzreiz (revalidatePublicPages)
@@ -51,8 +52,9 @@ export async function generateMetadata({
       : { canonical: path }
 
   return {
-    title: titleWithBrand(post.title),
-    description: post.excerpt,
+    // Virsraksts līdz 60 zīmēm, apraksts līdz 160; H1 un OG paliek pilni
+    title: titleWithBrand(postSeoTitle(post.title)),
+    description: fitDescription(post.excerpt),
     alternates,
     openGraph: {
       type: 'article',

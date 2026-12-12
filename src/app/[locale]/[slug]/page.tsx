@@ -28,7 +28,7 @@ import { Badge } from '@/components/ui/badge'
 import { assembleProfileDetails, qualificationKey } from '@/lib/coaches'
 import { loadCoachPage } from '@/lib/coach-profile'
 import { loadGroupNames, loadRegionName, loadSphereNames } from '@/lib/taxonomy'
-import { firstFitting, ogLocale } from '@/lib/seo-title'
+import { firstFitting, fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { bioLinks, cleanText, linkifyBio } from '@/lib/linkify'
 import { SITE_URL } from '@/lib/supabase/config'
 import { jsonLdHtml } from '@/lib/json-ld'
@@ -127,10 +127,11 @@ export async function generateMetadata({
    * tas, kas paliek, ja viņš neko nav rakstījis.
    */
   const title = coach.meta_title?.trim() || generatedTitle
-  const description = coach.meta_description?.trim() || generatedDescription
+  // Arī paša ierakstītais: virsraksts līdz 60 zīmēm, apraksts līdz 160
+  const description = fitDescription(coach.meta_description?.trim() || generatedDescription)
 
   return {
-    title,
+    title: titleWithBrand(title),
     description,
     /*
      * Katra valodas versija norāda uz sevi, ne uz latviešu. Agrāk /en/x

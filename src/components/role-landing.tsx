@@ -7,10 +7,12 @@ import { roleLocales, rolePage } from '@/content/role-pages'
 import { localePath } from '@/i18n/routing'
 import { jsonLdHtml } from '@/lib/json-ld'
 import type { Role } from '@/lib/role-match'
-import { ogLocale } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { SITE_URL } from '@/lib/supabase/config'
 import { topicPath } from '@/lib/topic-index'
 import { loadRolePage } from '@/lib/topics'
+import { priceFacts } from '@/lib/price-stats'
+import { resolveMergedPosts } from '@/content/merged-posts'
 
 /**
  * "Mentori Latvijā" un "Kouči Latvijā": viena veidne abām lapām.
@@ -22,9 +24,10 @@ import { loadRolePage } from '@/lib/topics'
 export async function roleMetadata(role: Role, locale: string): Promise<Metadata> {
   const page = rolePage(role, locale)
   const { coaches } = await loadRolePage(role, locale)
-  const description = page.description(coaches.length)
+  const description = fitDescription(page.description(coaches.length))
   return {
-    title: { absolute: `${page.title} | MentorMe.lv` },
+    // Līdz 60 zīmēm: zīmols tikai, ja ietilpst
+    title: titleWithBrand(page.title),
     description,
     alternates:
       page.lang === locale
@@ -56,6 +59,9 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
   const pageUrl = `${SITE_URL}${localePath(page.lang, page.path)}`
   const topicCounts = new Map(index.groups.map((g) => [g.slug, g.count]))
   const topics = page.topics.filter(([slug]) => (topicCounts.get(slug) ?? 0) > 0)
+  // Cenas ievadā un jautājumos: tieši šīs lapas profili, fona profili neskaitās
+  const prices = priceFacts(coaches)
+  const faq = page.faq(prices)
 
   const jsonLd = [
     {
@@ -88,7 +94,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: page.faq.map(([q, a]) => ({
+      mainEntity: faq.map(([q, a]) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
@@ -118,7 +124,9 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
       <h1 className="rule-gold mt-6 font-display text-4xl text-balance sm:text-5xl">
         {page.h1}
       </h1>
-      <p className="mt-5 max-w-3xl leading-relaxed text-mist">{page.lead(coaches.length)}</p>
+      {/* Tieša atbilde pirmajos divos teikumos: kas tas ir un cik maksā */}
+      <p className="mt-5 max-w-3xl text-lg leading-relaxed">{page.intro(coaches.length, prices)}</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-mist">{page.lead(coaches.length)}</p>
 
       {topics.length > 0 && (
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -155,7 +163,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
 
         <h2 className="mt-12 font-display text-2xl">{page.labels.faq}</h2>
         <dl className="mt-6 flex flex-col gap-5">
-          {page.faq.map(([q, a]) => (
+          {faq.map(([q, a]) => (
             <div key={q}>
               <dt className="font-medium">{q}</dt>
               <dd className="mt-1.5 leading-relaxed text-mist">{a}</dd>
@@ -165,7 +173,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
 
         <h2 className="mt-12 font-display text-2xl">{page.labels.posts}</h2>
         <ul className="mt-4 flex flex-col gap-2 text-sm">
-          {page.posts.map(([slug, title]) => (
+          {resolveMergedPosts(page.posts).map(([slug, title]) => (
             <li key={slug}>
               <Link prefetch={false} href={`/blog/${slug}`} className="text-gold hover:underline">
                 {title} →

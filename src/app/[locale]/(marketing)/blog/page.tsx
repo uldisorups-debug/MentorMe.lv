@@ -6,7 +6,9 @@ import { LinkButton } from '@/components/link-button'
 import { WritePostCta } from '@/components/write-post-cta'
 import { listPublishedPosts, type PostSummary } from '@/lib/posts'
 import { postByline, splitCommunityPosts } from '@/lib/post-groups'
-import { pageAlternates } from '@/i18n/routing'
+import { localePath, pageAlternates } from '@/i18n/routing'
+import { jsonLdHtml } from '@/lib/json-ld'
+import { SITE_URL } from '@/lib/supabase/config'
 
 // Stunda, ne minūte: izmaiņas atsvaidzina revalidatePublicPages() uzreiz
 export const revalidate = 86400
@@ -36,9 +38,11 @@ export default async function BlogPage({
   // Angliski un krieviski: tulkotie MentorMe raksti un speciālistu raksti oriģinālā
   const posts = await listPublishedPosts(locale)
   const { community, house } = splitCommunityPosts(posts)
+  const jsonLd = blogJsonLd(locale, t('title'), t('metaDescription'), [...community, ...house])
 
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="rule-gold font-display text-4xl sm:text-5xl">
@@ -84,6 +88,43 @@ export default async function BlogPage({
       )}
     </div>
   )
+}
+
+/**
+ * Blog + ItemList: Google un AI rīki redz, ka /blog ir rakstu saraksts,
+ * nevis vienkāršs teksts, un iegūst visu rakstu adreses vienā vietā.
+ * Secība tā pati, kas lapā. Speciālista raksts citas valodas blogā ved
+ * uz savu oriģinālu (latviešu adresi), tāpat kā saite lapā.
+ */
+function blogJsonLd(locale: string, name: string, description: string, posts: PostSummary[]) {
+  const blogUrl = `${SITE_URL}${localePath(locale, '/blog')}`
+  const postUrl = (p: PostSummary) => `${SITE_URL}${localePath(p.lang, `/blog/${p.slug}`)}`
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${blogUrl}#blog`,
+      name,
+      description,
+      url: blogUrl,
+      inLanguage: locale,
+      publisher: { '@id': `${SITE_URL}/#org` },
+      isPartOf: { '@id': `${SITE_URL}/#site` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': `${blogUrl}#raksti`,
+      name,
+      numberOfItems: posts.length,
+      itemListElement: posts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: postUrl(p),
+        name: p.title,
+      })),
+    },
+  ]
 }
 
 function PostList({ posts, locale }: { posts: PostSummary[]; locale: string }) {

@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
+import { mergedPostRedirects } from './src/content/merged-posts'
 
 /**
  * Storage hostname nāk no tā paša mainīgā, kas viss pārējais.
@@ -38,6 +39,8 @@ const nextConfig: NextConfig = {
       // "Par mums" saplūda ar "Kā tas darbojas"
       { source: '/par-mums', destination: '/ka-tas-darbojas', permanent: true },
       { source: '/:locale(en|ru)/par-mums', destination: '/:locale/ka-tas-darbojas', permanent: true },
+      // Apvienotie raksti: tukšs, kamēr MERGED_POSTS_ACTIVE ir false
+      ...mergedPostRedirects(),
     ]
   },
 

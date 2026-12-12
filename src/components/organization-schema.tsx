@@ -1,5 +1,5 @@
 import { jsonLdHtml } from '@/lib/json-ld'
-import { LINKEDIN_URL } from '@/lib/site-links'
+import { ORGANIZATION_SAME_AS } from '@/lib/site-links'
 import { SITE_URL } from '@/lib/supabase/config'
 
 /**
@@ -49,8 +49,9 @@ export function OrganizationSchema() {
           email: 'info@forgecore.lv',
           availableLanguage: ['lv', 'en', 'ru'],
         },
-        // Tā pati organizācija citur — Google to sasaista ar šo vietni
-        sameAs: [LINKEDIN_URL],
+        // Tā pati organizācija citur: Google to sasaista ar šo vietni.
+        // Tukšās adreses (Facebook, Google uzņēmuma profils) izlaižam.
+        sameAs: ORGANIZATION_SAME_AS,
         description:
           'Latvijas zināšanu un prasmju direktorija: mentori, kouči, privātskolotāji, meistari, kursi, meistarklases un retrīti vienuviet.',
         // Par ko organizācija ir — Google un AI rīki to lieto, lai saprastu,
