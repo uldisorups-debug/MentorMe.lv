@@ -4,14 +4,12 @@
  * Šie raksti konkurēja Google savā starpā (viens jautājums, trīs
  * atbildes). Apvienotie melnraksti ir drafts/seo-2026-12/.
  *
- * GAIDA LĒMUMU: kamēr MERGED_POSTS_ACTIVE ir false, nekas nemainās.
- * Ieslēdz to tikai reizē ar datubāzes izmaiņām (galvenajos rakstos
- * apvienotais teksts, vecie raksti noņemti no publikācijas), citādi
- * pāradresācija aizvedīs uz rakstu, kurā vēl nav apvienotā satura.
+ * Ieslēgts 2026. gada decembrī reizē ar datubāzes izmaiņām: galvenajos
+ * rakstos ir apvienotais teksts, vecie raksti noņemti no publikācijas.
  *
  * Bez importiem: to lasa arī next.config.ts.
  */
-export const MERGED_POSTS_ACTIVE = false
+export const MERGED_POSTS_ACTIVE = true
 
 export const MERGED_POSTS: Record<string, string> = {
   // a) mentora atrašana
