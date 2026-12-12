@@ -45,7 +45,8 @@ import { parsePrevious, profilePaths } from '../src/lib/revalidate-paths.ts'
 import { extractFaq } from '../src/lib/post-faq.ts'
 import { matchesRole } from '../src/lib/role-match.ts'
 import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
-import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX } from '../src/lib/seo-title.ts'
+import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX, shortenTitle, fitDescription } from '../src/lib/seo-title.ts'
+import { postSeoTitle } from '../src/content/post-seo-titles.ts'
 import { topicSeo, topicSeoDescription, specialists, TOPIC_SEO } from '../src/content/topic-seo.ts'
 import { TOPIC_SEO_EN } from '../src/content/topic-seo-en.ts'
 import { TOPIC_SEO_RU } from '../src/content/topic-seo-ru.ts'
@@ -1002,6 +1003,22 @@ check(
 )
 check('zīmols: īsam virsrakstam sufikss', titleWithBrand('Raksti'), 'Raksti')
 check('zīmols: garam bez sufiksa', titleWithBrand('x'.repeat(50)), { absolute: 'x'.repeat(50) })
+
+console.log('\nVirsrakstu un aprakstu garums')
+check('pie kola', shortenTitle('Mākslīgā intelekta apmācības darbiniekiem: kā ieviest MI uzņēmumā bez haosa', 60), 'Mākslīgā intelekta apmācības darbiniekiem')
+check('par īsu daļu pirms kola neņem', shortenTitle('Stress darbā: ' + 'vārds '.repeat(12), 60).startsWith('Stress darbā: vārds'), true)
+check('komats nav robeža', shortenTitle('ICF sertifikācija: ko nozīmē ACC, PCC un MCC un vai koučam tā vajadzīga', 60) === 'ICF sertifikācija: ko nozīmē ACC', false)
+check('pa vārdiem bez karājoša saikļa', shortenTitle('Kam mēs kā vadītāji visbiežāk uzticam vēl vienu uzdevumu kad pašiem kaut kas', 60), 'Kam mēs kā vadītāji visbiežāk uzticam vēl vienu uzdevumu')
+check('nekad virs 60', (titleWithBrand('a '.repeat(80)) as { absolute: string }).absolute.length <= 60, true)
+check('īsais raksta virsraksts', postSeoTitle('Kā izvēlēties psihologu: 7 jautājumi pirms pirmās konsultācijas'), 'Kā izvēlēties psihologu: 7 jautājumi')
+check('nezināms virsraksts paliek', postSeoTitle('Cits virsraksts'), 'Cits virsraksts')
+check('apraksts īss paliek', fitDescription('  Īss   apraksts. '), 'Īss apraksts.')
+check('tukšs apraksts', fitDescription(''), undefined)
+const longDesc = 'Pirmais teikums ir pietiekami garš, lai ar to vien pietiktu apraksta minimumam, kas ir simt divdesmit zīmes garš teksts. Otrais teikums vairs neietilpst limitā, jo tas ir krietni par garu.'
+check('pa teikumiem', fitDescription(longDesc), 'Pirmais teikums ir pietiekami garš, lai ar to vien pietiktu apraksta minimumam, kas ir simt divdesmit zīmes garš teksts.')
+check('MentorMe.lv nav teikuma beigas', fitDescription('MentorMe.lv ir ' + 'vārds '.repeat(40))!.startsWith('MentorMe.lv ir'), true)
+const cut = fitDescription('Īss. ' + 'garš vārds '.repeat(30))!
+check('pa vārdiem ar daudzpunkti', cut.length <= 160 && cut.endsWith('…'), true)
 check('og locale', [ogLocale('lv'), ogLocale('ru'), ogLocale('xx')], ['lv_LV', 'ru_RU', 'lv_LV'])
 
 const faqMd = `Ievads.

@@ -34,7 +34,7 @@ import {
 } from '@/lib/event-utils'
 import { jsonLdHtml } from '@/lib/json-ld'
 import { cleanText, linkifyBio } from '@/lib/linkify'
-import { ogLocale, titleWithBrand } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { SITE_URL } from '@/lib/supabase/config'
 import type { ExperienceKind } from '@/types/database'
 
@@ -66,7 +66,7 @@ export async function eventsListingMetadata(
   const upcoming = upcomingEvents(kind ? events.filter((e) => e.kind === kind) : events, today)
   const path = kind ? `/pasakumi/${KIND_SEGMENTS[kind]}` : '/pasakumi'
   const title = kind ? t(`kindTitles.${kind}`) : t('metaTitle')
-  const description = kind ? t(`kindMeta.${kind}`) : t('metaDescription')
+  const description = fitDescription(kind ? t(`kindMeta.${kind}`) : t('metaDescription'))
 
   return {
     title: titleWithBrand(title),
@@ -334,7 +334,7 @@ export async function eventDetailMetadata(slug: string, locale: string): Promise
   if (!event) return { title: t('notFound'), robots: { index: false } }
 
   const title = detailTitle(event, locale, t('online'))
-  const description = (event.summary || event.description).slice(0, 300)
+  const description = fitDescription(event.summary || event.description)
   const today = todayInRiga()
 
   return {

@@ -1,4 +1,4 @@
-import { ogLocale, titleWithBrand } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { topicGuide } from '@/content/topic-guides'
 import { topicSeo, topicSeoDescription } from '@/content/topic-seo'
 import type { Metadata } from 'next'
@@ -67,11 +67,13 @@ export async function topicMetadata(
     : kind === 'vieta'
       ? t('metaTitlePlace', vars)
       : t('metaTitleTopic', vars)
-  const description = seo
-    ? topicSeoDescription(seo, page.topic.count, locale)
-    : kind === 'vieta'
-      ? t('metaDescPlace', vars)
-      : t('metaDescTopic', vars)
+  const description = fitDescription(
+    seo
+      ? topicSeoDescription(seo, page.topic.count, locale)
+      : kind === 'vieta'
+        ? t('metaDescPlace', vars)
+        : t('metaDescTopic', vars)
+  )
 
   const indexable = topicIndexable(
     page.topic.count,
