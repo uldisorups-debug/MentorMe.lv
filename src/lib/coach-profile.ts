@@ -12,6 +12,10 @@ export type CoachDetail = CoachCardData & {
   user_id: string | null
   bio: string | null
   calendly_url: string | null
+  instagram_url: string | null
+  facebook_url: string | null
+  linkedin_url: string | null
+  website_url: string | null
   meta_title: string | null
   meta_description: string | null
   cert_note: string | null
@@ -67,7 +71,7 @@ export async function loadCoachPage(slug: string): Promise<CoachPage | null> {
   const { data: coach, error } = await supabase
     .from('coach_profiles')
     .select(
-      'id, user_id, slug, full_name, tagline, bio, avatar_url, qualification, cert_note, is_verified, years_experience, session_languages, price_tier, price_from, price_to, niches, teaching_format, region_slug, city, experience_kinds, is_background, avg_rating, review_count, meta_title, meta_description, calendly_url, books_top, movies_top, music_top, profile_views, created_at, updated_at'
+      'id, user_id, slug, full_name, tagline, bio, avatar_url, qualification, cert_note, is_verified, years_experience, session_languages, price_tier, price_from, price_to, niches, teaching_format, region_slug, city, experience_kinds, is_background, avg_rating, review_count, meta_title, meta_description, calendly_url, instagram_url, facebook_url, linkedin_url, website_url, books_top, movies_top, music_top, profile_views, created_at, updated_at'
     )
     .eq('slug', slug)
     .eq('is_published', true)

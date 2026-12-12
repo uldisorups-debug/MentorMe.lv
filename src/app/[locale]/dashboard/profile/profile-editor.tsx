@@ -38,6 +38,7 @@ import {
   type ProfileDraft,
 } from '@/lib/profile-validation'
 import { hasAnyContact } from '@/lib/contacts'
+import { normalizeSocial, SOCIAL_COLUMNS, SOCIAL_KINDS, type SocialKind } from '@/lib/social-links'
 import type {
   BookEntry,
   CoachContacts,
@@ -114,6 +115,14 @@ export function ProfileEditor({
     other_label: savedContacts?.other_label ?? '',
     other_value: savedContacts?.other_value ?? '',
   })
+  // Publiskās saites: ievadīto rādām tādu, kā saglabāts (pilna saite)
+  const [social, setSocial] = useState<Record<SocialKind, string>>({
+    instagram: coach.instagram_url ?? '',
+    facebook: coach.facebook_url ?? '',
+    linkedin: coach.linkedin_url ?? '',
+    website: coach.website_url ?? '',
+  })
+  const [socialErrors, setSocialErrors] = useState<Partial<Record<SocialKind, string>>>({})
   const [seo, setSeo] = useState<SeoDraft>({
     meta_title: coach.meta_title ?? '',
     meta_description: coach.meta_description ?? '',
@@ -236,6 +245,26 @@ export function ProfileEditor({
       consent_given: consent,
     }
 
+    /*
+     * Saites pārbaudām pirms visa pārējā: nederīgu saiti saglabāt nevar,
+     * un pārējās kļūdas cilvēks redzēs pēc tam, kad šo izlabos.
+     */
+    const socialResults = SOCIAL_KINDS.map((kind) => [kind, normalizeSocial(kind, social[kind])] as const)
+    const socialFound = Object.fromEntries(
+      socialResults.filter(([, r]) => r.error).map(([kind, r]) => [kind, t(r.error!)])
+    ) as Partial<Record<SocialKind, string>>
+    setSocialErrors(socialFound)
+    if (Object.keys(socialFound).length > 0) {
+      setSaveError(t('errSocial'))
+      requestAnimationFrame(() => {
+        document.querySelector('[data-field-error]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+      return
+    }
+    const socialValues = Object.fromEntries(
+      socialResults.map(([kind, r]) => [SOCIAL_COLUMNS[kind], r.url])
+    ) as Record<(typeof SOCIAL_COLUMNS)[SocialKind], string | null>
+
     const found = validateProfile(checked)
     setErrors(found)
     if (hasErrors(found)) {
@@ -346,6 +375,7 @@ export function ProfileEditor({
         meta_title: seo.meta_title.trim() || null,
         meta_description: seo.meta_description.trim() || null,
         calendly_url: draft.calendly_url.trim() || null,
+        ...socialValues,
         books_top: cleanBooks,
         movies_top: cleanMovies,
         music_top: cleanMusic,
@@ -403,6 +433,12 @@ export function ProfileEditor({
       return
     }
 
+    setSocial({
+      instagram: socialValues.instagram_url ?? '',
+      facebook: socialValues.facebook_url ?? '',
+      linkedin: socialValues.linkedin_url ?? '',
+      website: socialValues.website_url ?? '',
+    })
     setBooks(cleanBooks)
     setMovies(cleanMovies)
     setMusic(cleanMusic)
@@ -790,6 +826,31 @@ export function ProfileEditor({
             className="bg-ink"
           />
         </Field>
+      </Section>
+
+      <Section title={t('sectionSocial')}>
+        <p className="-mt-2 text-sm leading-relaxed text-mist">{t('socialLead')}</p>
+        {SOCIAL_KINDS.map((kind) => (
+          <Field
+            key={kind}
+            label={t(`social_${kind}`)}
+            htmlFor={`social-${kind}`}
+            error={socialErrors[kind]}
+          >
+            <Input
+              id={`social-${kind}`}
+              inputMode="url"
+              autoComplete="off"
+              placeholder={t(`social_${kind}Placeholder`)}
+              value={social[kind]}
+              onChange={(event) => {
+                setSocial((current) => ({ ...current, [kind]: event.target.value }))
+                markChanged()
+              }}
+              className="bg-ink"
+            />
+          </Field>
+        ))}
       </Section>
 
       <Section title={t('sectionContacts')}>

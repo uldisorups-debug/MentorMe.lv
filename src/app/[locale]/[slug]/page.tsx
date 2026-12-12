@@ -20,6 +20,8 @@ import { LinkButton } from '@/components/link-button'
 import { ProfileViewTracker } from '@/components/profile-view-tracker'
 import { OwnerEditButton } from '@/components/owner-edit-button'
 import { ReviewForm } from '@/components/review-form'
+import { SocialLinkButtons } from '@/components/social-link-buttons'
+import { socialLinks } from '@/lib/social-links'
 import { ReviewList } from '@/components/review-list'
 import { StarRating } from '@/components/star-rating'
 import { Badge } from '@/components/ui/badge'
@@ -208,6 +210,14 @@ export default async function CoachProfilePage({
   const tTopics = await getTranslations('Topics')
   const tEvents = await getTranslations('Events')
   const profileUrl = `${SITE_URL}${localePath(locale, `/${coach.slug}`)}`
+  const social = socialLinks(coach)
+  // Paša speciālista profili citur: Google un AI tā sasaista to pašu cilvēku
+  const sameAs = [
+    ...new Set([
+      ...social.map((l) => l.url),
+      ...(coach.is_verified && coach.bio ? bioLinks(coach.bio) : []),
+    ]),
+  ]
   const mainSphere = spheres.find((s) => !NO_TOPIC_PAGE.has(s.value))
 
   const qualKey = qualificationKey(coach.qualification)
@@ -248,12 +258,11 @@ export default async function CoachProfilePage({
       ...(coach.tagline ? { jobTitle: coach.tagline } : {}),
       ...(coach.bio ? { description: cleanText(coach.bio) } : {}),
       /*
-       * Pārbaudītam profilam: cilvēka paša vietne un profili citur. Google
-       * un AI rīki tā sasaista šo profilu ar to pašu cilvēku citur tīklā.
+       * Cilvēka paša profili citur (Instagram, LinkedIn, mājaslapa) un,
+       * pārbaudītam profilam, saites no apraksta. Google un AI rīki tā
+       * sasaista šo profilu ar to pašu cilvēku citur tīklā.
        */
-      ...(coach.is_verified && coach.bio && bioLinks(coach.bio).length > 0
-        ? { sameAs: bioLinks(coach.bio) }
-        : {}),
+      ...(sameAs.length > 0 ? { sameAs } : {}),
       ...(coach.avatar_url ? { image: coach.avatar_url } : {}),
       /*
        * Gan konkrētās tēmas ("Biznesa koučings"), gan nozares
@@ -397,6 +406,8 @@ export default async function CoachProfilePage({
                   </span>
                 )}
               </div>
+
+              <SocialLinkButtons links={social} websiteLabel={t('website')} className="mt-5" />
             </div>
           </div>
         </div>

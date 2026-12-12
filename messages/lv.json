@@ -196,7 +196,8 @@
     "qualCertified": "Sertificēts",
     "qualNone": "Bez sertifikāta",
     "qualStudying": "Mācās / apgūst",
-    "metaDescriptionRich": "{name}: {details}. Atrodi un sazinies MentorMe.lv."
+    "metaDescriptionRich": "{name}: {details}. Atrodi un sazinies MentorMe.lv.",
+    "website": "Mājaslapa"
   },
   "Culture": {
     "title": "Iedvesmas avoti",
@@ -429,7 +430,24 @@
     "missingContact": "kontakts (e-pasts, WhatsApp u.c. ar piekrišanu)",
     "draftSavedMissing": "Saglabāts kā melnraksts, bet profils vēl NAV publicēts. Lai publicētu, trūkst: {list}.",
     "missingConsent": "ķeksītis pie piekrišanas, ka kontaktus drīkst rādīt",
-    "draftSavedNote": "Saglabāts kā melnraksts. Lai publicētu, vēl trūkst: {list}."
+    "draftSavedNote": "Saglabāts kā melnraksts. Lai publicētu, vēl trūkst: {list}.",
+    "sectionSocial": "Sociālie tīkli un mājaslapa",
+    "socialLead": "Šīs saites redz visi, kas atver tavu profilu, un ar vienu klikšķi nonāk tavā Instagram, Facebook, LinkedIn vai mājaslapā. Ja kādu lauku atstāsi tukšu, tā poga profilā nerādīsies.",
+    "social_instagram": "Instagram",
+    "social_instagramPlaceholder": "@tavsvards vai instagram.com/tavsvards",
+    "social_facebook": "Facebook",
+    "social_facebookPlaceholder": "facebook.com/tavalapa",
+    "social_linkedin": "LinkedIn",
+    "social_linkedinPlaceholder": "linkedin.com/in/tavsvards",
+    "social_website": "Mājaslapa",
+    "social_websitePlaceholder": "tavalapa.lv",
+    "errInstagram": "Ieraksti Instagram lietotājvārdu (@tavsvards) vai saiti uz profilu.",
+    "errFacebook": "Ieraksti saiti uz savu Facebook lapu, piemēram facebook.com/tavalapa.",
+    "errLinkedin": "Ieraksti saiti uz LinkedIn profilu, piemēram linkedin.com/in/tavsvards.",
+    "errWebsite": "Ieraksti mājaslapas adresi, piemēram tavalapa.lv.",
+    "errWebsiteSocial": "Sociālā tīkla saiti ieraksti tam paredzētajā laukā augstāk.",
+    "errLinkTooLong": "Saite ir par garu.",
+    "errSocial": "Kāda saite sadaļā \"Sociālie tīkli un mājaslapa\" nav pareiza. Izlabo to un saglabā vēlreiz."
   },
   "Contact": {
     "sendMessage": "Sūtīt ziņu",

@@ -196,7 +196,8 @@
     "qualCertified": "Сертифицирован",
     "qualNone": "Без сертификата",
     "qualStudying": "Учится",
-    "metaDescriptionRich": "{name} — {details}. Найдите и свяжитесь на MentorMe.lv."
+    "metaDescriptionRich": "{name} — {details}. Найдите и свяжитесь на MentorMe.lv.",
+    "website": "Сайт"
   },
   "Culture": {
     "title": "Источники вдохновения",
@@ -460,7 +461,24 @@
     "missingContact": "контакт (e-mail, WhatsApp и т.д. с согласием)",
     "draftSavedMissing": "Сохранено как черновик, но профиль ещё НЕ опубликован. Для публикации не хватает: {list}.",
     "missingConsent": "отметка согласия на показ контактов",
-    "draftSavedNote": "Сохранено как черновик. Для публикации ещё не хватает: {list}."
+    "draftSavedNote": "Сохранено как черновик. Для публикации ещё не хватает: {list}.",
+    "sectionSocial": "Соцсети и сайт",
+    "socialLead": "Эти ссылки видят все, кто открывает ваш профиль, и одним нажатием попадают в ваш Instagram, Facebook, LinkedIn или на сайт. Если оставить поле пустым, эта кнопка в профиле не появится.",
+    "social_instagram": "Instagram",
+    "social_instagramPlaceholder": "@vashe_imya или instagram.com/vashe_imya",
+    "social_facebook": "Facebook",
+    "social_facebookPlaceholder": "facebook.com/vasha_stranica",
+    "social_linkedin": "LinkedIn",
+    "social_linkedinPlaceholder": "linkedin.com/in/vashe_imya",
+    "social_website": "Сайт",
+    "social_websitePlaceholder": "vashsait.lv",
+    "errInstagram": "Укажите имя пользователя Instagram (@vashe_imya) или ссылку на профиль.",
+    "errFacebook": "Укажите ссылку на вашу страницу Facebook, например facebook.com/vasha_stranica.",
+    "errLinkedin": "Укажите ссылку на профиль LinkedIn, например linkedin.com/in/vashe_imya.",
+    "errWebsite": "Укажите адрес сайта, например vashsait.lv.",
+    "errWebsiteSocial": "Ссылки на соцсети укажите в отдельных полях выше.",
+    "errLinkTooLong": "Ссылка слишком длинная.",
+    "errSocial": "Одна из ссылок в разделе «Соцсети и сайт» указана неверно. Исправьте её и сохраните ещё раз."
   },
   "Account": {
     "sectionTitle": "Аккаунт",
