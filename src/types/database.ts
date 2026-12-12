@@ -98,6 +98,10 @@ export type Database = {
           meta_title: string | null
           meta_description: string | null
           calendly_url: string | null
+          instagram_url: string | null
+          facebook_url: string | null
+          linkedin_url: string | null
+          website_url: string | null
           books_top: BookEntry[]
           movies_top: MovieEntry[]
           music_top: MusicEntry[]
@@ -136,6 +140,10 @@ export type Database = {
           meta_title?: string | null
           meta_description?: string | null
           calendly_url?: string | null
+          instagram_url?: string | null
+          facebook_url?: string | null
+          linkedin_url?: string | null
+          website_url?: string | null
           books_top?: BookEntry[]
           movies_top?: MovieEntry[]
           music_top?: MusicEntry[]

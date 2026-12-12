@@ -24,6 +24,7 @@ import {
   type CoachCardData,
 } from '../src/lib/coaches.ts'
 import { normalize, stem, parseQuery } from '../src/lib/search.ts'
+import { normalizeSocial, socialLinks } from '../src/lib/social-links.ts'
 import {
   validateContact,
   buildContactLinks,
@@ -1403,6 +1404,40 @@ console.log('\nPasākumi')
   check('nedrošs slug netiek atsvaidzināts', eventPaths({ slug: '../x', kind_segment: 'kursi', niches: [], region_slug: null, coach_slug: null }, []).includes('/pasakumi/../x'), false)
   check('pasākuma bilde 3MB iet cauri', validateFile(jpg(3 * MB), 'event'), null)
   check('pasākuma bilde 4MB par lielu', validateFile(jpg(4 * MB), 'event'), { code: 'too-large', limitMb: 3 })
+}
+
+{
+  console.log('\nProfila saites (Instagram, Facebook, LinkedIn, mājaslapa)')
+  const url = (k: Parameters<typeof normalizeSocial>[0], v: string) => normalizeSocial(k, v).url
+  const err = (k: Parameters<typeof normalizeSocial>[0], v: string) => normalizeSocial(k, v).error
+  check('tukšs lauks nav kļūda', normalizeSocial('instagram', '  '), { url: null, error: null })
+  check('instagram ar @', url('instagram', '@meistars.koks'), 'https://www.instagram.com/meistars.koks/')
+  check('instagram bez @', url('instagram', 'meistars_koks'), 'https://www.instagram.com/meistars_koks/')
+  check('instagram saite ar ?igsh', url('instagram', 'https://www.instagram.com/meistars/?igsh=abc123'), 'https://www.instagram.com/meistars/')
+  check('instagram bez https', url('instagram', 'instagram.com/meistars'), 'https://www.instagram.com/meistars/')
+  check('instagram cita vietne', err('instagram', 'https://tiktok.com/@meistars'), 'errInstagram')
+  check('facebook vārds', url('facebook', 'meistarslapa'), 'https://www.facebook.com/meistarslapa')
+  check('facebook saite', url('facebook', 'http://m.facebook.com/meistarslapa?ref=x'), 'https://www.facebook.com/meistarslapa')
+  check('facebook profile.php', url('facebook', 'https://www.facebook.com/profile.php?id=100012345&ref=a'), 'https://www.facebook.com/profile.php?id=100012345')
+  check('facebook bez lapas', err('facebook', 'facebook.com'), 'errFacebook')
+  check('linkedin profils', url('linkedin', 'lv.linkedin.com/in/anna-berzina/'), 'https://www.linkedin.com/in/anna-berzina/')
+  check('linkedin uzņēmums', url('linkedin', 'https://www.linkedin.com/company/mentorme'), 'https://www.linkedin.com/company/mentorme')
+  check('linkedin bez profila', err('linkedin', 'linkedin.com'), 'errLinkedin')
+  check('mājaslapa bez https', url('website', 'meistars.lv'), 'https://meistars.lv/')
+  check('mājaslapa ar http paliek', url('website', 'http://meistars.lv/darbi'), 'http://meistars.lv/darbi')
+  check('mājaslapa bez punkta', err('website', 'meistars'), 'errWebsite')
+  check('mājaslapā instagram', err('website', 'instagram.com/meistars'), 'errWebsiteSocial')
+  check('javascript nav saite', err('website', 'javascript:alert(1)'), 'errWebsite')
+  check('par garu', err('website', 'a.lv/' + 'x'.repeat(300)), 'errLinkTooLong')
+  check(
+    'profilā tikai aizpildītās, pareizā secībā',
+    socialLinks({ website_url: 'https://www.meistars.lv/', instagram_url: 'https://www.instagram.com/meistars/', facebook_url: null, linkedin_url: '' }),
+    [
+      { kind: 'instagram', url: 'https://www.instagram.com/meistars/', label: '@meistars' },
+      { kind: 'website', url: 'https://www.meistars.lv/', label: 'meistars.lv' },
+    ]
+  )
+  check('nekā nav, nekas nerādās', socialLinks({}), [])
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)
