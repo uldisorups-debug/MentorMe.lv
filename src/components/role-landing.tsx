@@ -7,7 +7,7 @@ import { roleLocales, rolePage } from '@/content/role-pages'
 import { localePath } from '@/i18n/routing'
 import { jsonLdHtml } from '@/lib/json-ld'
 import type { Role } from '@/lib/role-match'
-import { ogLocale } from '@/lib/seo-title'
+import { fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { SITE_URL } from '@/lib/supabase/config'
 import { topicPath } from '@/lib/topic-index'
 import { loadRolePage } from '@/lib/topics'
@@ -24,9 +24,10 @@ import { resolveMergedPosts } from '@/content/merged-posts'
 export async function roleMetadata(role: Role, locale: string): Promise<Metadata> {
   const page = rolePage(role, locale)
   const { coaches } = await loadRolePage(role, locale)
-  const description = page.description(coaches.length)
+  const description = fitDescription(page.description(coaches.length))
   return {
-    title: { absolute: `${page.title} | MentorMe.lv` },
+    // Līdz 60 zīmēm: zīmols tikai, ja ietilpst
+    title: titleWithBrand(page.title),
     description,
     alternates:
       page.lang === locale
