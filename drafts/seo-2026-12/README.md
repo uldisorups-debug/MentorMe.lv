@@ -9,23 +9,23 @@ Visās saitēs pārbaudīts, ka raksts, tēma (`/tema/...`) vai nozare
 `**Jautājums?**` un atbildi nākamajā rindā (to nolasa `src/lib/post-faq.ts`).
 
 Cenas: no MentorMe.lv profiliem 2026. gada decembrī (bez fona profiliem,
-sākumcena 1-300 €). Kur avota nav, diapazons ar atzīmi "(jāpārbauda)".
+sākumcena 1-300 €). Pārējās cenas un nosacījumi pārbaudīti publiskos avotos 2026. gada decembrī (NVD, NVA, VIAA, LV portāls, OpenAI, sporta klubu un speciālistu cenrāži).
 
 ## 5. Uzlabotie raksti (11 + izdegšana 6. punktā)
 
 | Slug | Atslēgvārds | Galvenās izmaiņas |
 |---|---|---|
 | cik-maksa-koucs-mentors-latvija | koučs cena | Jauni skaitļi (decembris), tabula pa veidiem, kopējās izmaksas |
-| chatgpt-latviski-ka-izmantot-darba | chatgpt latviski | Tieša atbilde, "kā sākt latviski", cena (jāpārbauda) |
+| chatgpt-latviski-ka-izmantot-darba | chatgpt latviski | Tieša atbilde, "kā sākt latviski", ChatGPT Plus cena |
 | ka-uzrakstit-cv-paraugs | cv paraugs | Virsraksts sākas ar "CV paraugs", paraugs bez pieredzes |
-| trauksme-ka-tikt-gala | trauksme | Tieša atbilde, cenas, valsts apmaksātas konsultācijas (jāpārbauda) |
+| trauksme-ka-tikt-gala | trauksme | Tieša atbilde, cenas, līdz 10 valsts apmaksātas konsultācijas |
 | ka-izveleties-psihologu | psihologs rīgā | Sadaļa "psihologs vai psihoterapeits", cenas, Rīga |
-| gramatvedibas-kursi-ka-klut-par-gramatvedi | grāmatvedības kursi | Kursu cenas (jāpārbauda) |
-| meditacija-iesacejiem-nemierigs-prats | meditācija | Nodarbību cenas (jāpārbauda), saite uz retrītiem |
+| gramatvedibas-kursi-ka-klut-par-gramatvedi | grāmatvedības kursi | Kursu apjoms un NVA atbalsts |
+| meditacija-iesacejiem-nemierigs-prats | meditācija | Nodarbību cenas, saite uz retrītiem |
 | emocionala-inteligence-darba | emocionālā inteliģence | Tieša atbilde, cenas |
 | excel-kursi-ko-iemacities | excel kursi | Cenas no profiliem |
 | maksliga-intelekta-apmacibas-uznemumam | mākslīgā intelekta kursi | Virsraksts sākas ar atslēgvārdu, jaunas cenas |
-| personigais-treneris-ka-izveleties | fitnesa treneris | Sadaļa "personīgais vai fitnesa treneris", cenas (jāpārbauda) |
+| personigais-treneris-ka-izveleties | fitnesa treneris | Sadaļa "personīgais vai fitnesa treneris", Rīgas cena ap 40 €/st |
 
 ## 6. Apvienotie raksti (pāradresācijas sagatavotas, izslēgtas)
 
@@ -46,7 +46,7 @@ netiek apvienots (speciālista teksts).
 
 ## Kas notiks pēc tava "jā"
 
-1. Pārbaudīt un izlabot vietas ar "(jāpārbauda)".
+1. Vietas ar "(jāpārbauda)" pārbaudītas un izlabotas.
 2. Datubāzē: 11 + 3 rakstiem jauns `title`, `excerpt`, `content`; 3 jauni
    raksti ar MentorMe.lv parakstu; 5 apvienotie raksti `status = 'draft'`.
 3. Kodā: `MERGED_POSTS_ACTIVE = true` (src/content/merged-posts.ts), lai

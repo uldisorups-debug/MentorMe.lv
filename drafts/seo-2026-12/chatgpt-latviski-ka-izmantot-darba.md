@@ -15,7 +15,7 @@ Mākslīgais intelekts vairs nav tikai programmētājiem. Grāmatvedis, pārdev�
 1. Atver chatgpt.com un izveido kontu ar e-pastu vai Google kontu.
 2. Raksti uzdevumu latviski, tieši tāpat kā kolēģim. Nav jāraksta angliski, lai saņemtu latvisku atbildi.
 3. Ja atbilde nāk angliski, pievieno uzdevuma beigās "Atbildi latviski".
-4. Iestatījumos vari izvēlēties saskarnes valodu un izslēgt sarunu izmantošanu modeļa apmācībai (iespējas mainās, jāpārbauda konkrētajā versijā).
+4. Iestatījumos vari izvēlēties saskarnes valodu un izslēgt sarunu izmantošanu modeļa apmācībai.
 
 ## Kā uzrakstīt labu uzdevumu
 
@@ -70,7 +70,7 @@ Visus speciālistus vienuviet atradīsi lapās [mentori Latvijā](/mentori) un [
 Jā. ChatGPT un citi populāri MI rīki saprot latviešu valodu un atbild latviski, lai gan teksts reizēm jāpielabo, lai tas skanētu dabiski.
 
 **Cik maksā ChatGPT?**
-Ir bezmaksas versija ar ierobežojumiem. Maksas abonements ChatGPT Plus 2026. gadā maksā aptuveni 20 ASV dolārus mēnesī plus PVN (cena jāpārbauda OpenAI lapā), un uzņēmumiem ir atsevišķi plāni ar datu aizsardzību.
+Ir bezmaksas versija ar ierobežojumiem. ChatGPT Plus 2026. gadā maksā 20 ASV dolārus mēnesī (Eiropā var nākt klāt PVN), lētākais maksas plāns Go 8 dolārus mēnesī, un uzņēmumiem ir atsevišķi plāni ar datu aizsardzību.
 
 **Vai drīkst ievadīt klientu datus?**
 Labāk nē. Neievadi personas datus, paroles vai konfidenciālu informāciju, ja uzņēmumam nav noslēgta līguma ar rīka piedāvātāju.

@@ -4,9 +4,9 @@ title: "Uztura speciālists: kad iet, cik maksā un kā izvēlēties"
 excerpt: "Uztura speciālists: kad vērsties, ar ko atšķiras no dietologa, kā notiek pirmā konsultācija, cik tā maksā Latvijā un kā izvēlēties speciālistu."
 keyword: uztura speciālists
 status: "JAUNS raksts, melnraksts"
-note: "MentorMe.lv nav tēmas par uzturu, tāpēc saite uz /tema/sports un /nozare/sports. Profesiju regulējums un cenas atzīmētas (jāpārbauda)."
+note: "MentorMe.lv nav tēmas par uzturu, tāpēc saites uz /tema/sports un /nozare/sports. Cenas pēc Rīgas speciālistu publiskajiem cenrāžiem 2026. gadā."
 ---
-Uztura speciālists ir ārstniecības persona, kas palīdz sastādīt uzturu konkrētam mērķim vai veselības stāvoklim: svara samazināšanai, gremošanas problēmām, diabētam, sportam vai grūtniecībai. Konsultācija Latvijā orientējoši maksā 30 līdz 70 eiro (jāpārbauda pie konkrētā speciālista), un pirmajā reizē speciālists izvērtē tavu ēšanu, veselību un mērķi.
+Uztura speciālists ir ārstniecības persona ar augstāko izglītību uzturā, kas palīdz sastādīt uzturu konkrētam mērķim vai veselības stāvoklim: svara samazināšanai, gremošanas problēmām, diabētam, sportam vai grūtniecībai. Pirmā konsultācija Rīgā parasti maksā 80 līdz 100 eiro, atkārtotā ap 50 eiro, un pirmajā reizē speciālists izvērtē tavu ēšanu, veselību un mērķi.
 
 Tālāk par to, kad vērts iet pie uztura speciālista, ar ko viņš atšķiras no dietologa un uztura konsultanta un kā izvēlēties.
 
@@ -14,7 +14,7 @@ Tālāk par to, kad vērts iet pie uztura speciālista, ar ko viņš atšķiras 
 
 | | Uztura speciālists | Ārsts dietologs | Uztura konsultants vai treneris |
 |---|---|---|---|
-| Izglītība | Augstākā izglītība uzturā, ārstniecības persona (jāpārbauda reģistrā) | Ārsts ar specializāciju | Dažāda, bieži kursi |
+| Izglītība | Augstākā izglītība uzturā, ieraksts ārstniecības personu reģistrā | Ārsts ar specializāciju | Dažāda, bieži kursi |
 | Ar ko strādā | Uzturs veselības stāvokļiem un mērķiem | Slimības, kurās uzturs ir daļa no ārstēšanas | Vispārīgi ieteikumi veseliem cilvēkiem |
 | Kad izvēlēties | Ir veselības jautājumi vai konkrēts mērķis | Ir diagnoze, kurai vajag ārsta uzraudzību | Gribi labākus ieradumus bez veselības problēmām |
 
@@ -42,7 +42,7 @@ Pirmā konsultācija parasti ilgst ilgāk par nākamajām, jo speciālistam jāi
 
 ## Cik maksā uztura speciālists
 
-Privāta konsultācija Latvijā orientējoši maksā 30 līdz 70 eiro, bet pirmā konsultācija mēdz būt dārgāka par atkārtotām (diapazoni jāpārbauda). Daļa speciālistu piedāvā paketi ar ēdienkarti un vairākām tikšanās reizēm. Ar ārsta nosūtījumu dažos gadījumos uztura speciālista konsultācija var būt valsts apmaksāta (kārtība jāpārbauda pie ģimenes ārsta).
+Privāti Rīgā pirmā konsultācija, kas ilgst ap stundu, 2026. gadā parasti maksā 80 līdz 100 eiro, bet atkārtotā, ap pusstundu, ap 50 eiro. Daļa speciālistu piedāvā paketi ar ēdienkarti un vairākām tikšanās reizēm.
 
 ## Kā izvēlēties uztura speciālistu
 
@@ -61,10 +61,10 @@ Labākais rezultāts parasti ir tad, ja uzturu maina kopā ar kustību un miegu.
 Uztura speciālistam ir augstākā izglītība uzturā, un viņš strādā ar uzturu veselības stāvokļiem un mērķiem. Dietologs ir ārsts, kurš strādā ar slimībām, kurās uzturs ir daļa no ārstēšanas.
 
 **Cik maksā uztura speciālista konsultācija?**
-Orientējoši 30 līdz 70 eiro, pirmā konsultācija bieži dārgāka (jāpārbauda pie konkrētā speciālista).
+Rīgā pirmā konsultācija parasti maksā 80 līdz 100 eiro, atkārtotā ap 50 eiro.
 
 **Vai pie uztura speciālista vajag nosūtījumu?**
-Privāti var pierakstīties bez nosūtījuma. Valsts apmaksātai konsultācijai vajag ārsta nosūtījumu.
+Privāti var pierakstīties bez nosūtījuma. Ja ir diagnoze, pajautā ģimenes ārstam, vai tev pienākas valsts apmaksāta konsultācija.
 
 **Cik konsultāciju vajag?**
 Bieži pietiek ar 3 līdz 5 tikšanās reizēm dažu mēnešu laikā, lai izveidotu ieradumus un pielāgotu plānu.

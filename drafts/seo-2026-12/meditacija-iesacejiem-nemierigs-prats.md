@@ -3,7 +3,6 @@ slug: meditacija-iesacejiem-nemierigs-prats
 title: "Meditācija iesācējiem: 5 vienkāršas prakses nemierīgam prātam"
 excerpt: "Meditācija iesācējiem: kas tā ir un kas nav, 5 prakses, ko vari sākt šodien, kā izveidot ieradumu, cik maksā nodarbības un kur Latvijā atrast skolotāju."
 keyword: meditācija
-note: "Nodarbību cenu diapazoni atzīmēti (jāpārbauda)."
 ---
 Meditācija ir uzmanības treniņš: tu pamani, kad prāts aizklīst, un mierīgi atgriez uzmanību pie elpas, ķermeņa vai skaņām. Iesācējam pietiek ar 5 minūtēm dienā vienā un tajā pašā laikā, un vienkāršākās prakses ir lēna elpošana, ķermeņa skenēšana un apzināta pastaiga.
 
@@ -67,7 +66,7 @@ MentorMe.lv sadaļā [meditācija un apzinātības prakses](/tema/meditacija) at
 
 ## Cik maksā meditācijas nodarbības
 
-Grupas nodarbība Latvijā parasti maksā mazāk nekā individuāla, un daudzas tiešsaistes prakses ir pieejamas par brīvu. Orientējoši grupas nodarbība maksā 10-25 eiro, individuāla nodarbība 30-70 eiro, bet vairāku dienu retrīts no dažiem simtiem eiro (diapazoni jāpārbauda pie konkrētiem skolotājiem). Tuvākie retrīti ar datumiem un cenām ir lapā [Retrīti](/pasakumi/retriti).
+Grupas nodarbība parasti maksā mazāk nekā individuāla, un daļa grupu prakšu Rīgā notiek par ziedojumu vai bez maksas, piemēram, publiskās meditācijas bibliotēkās un kultūras centros. Individuālas nodarbības cenu nosaka skolotājs, un tā ir redzama viņa profilā. Vairāku dienu retrīts maksā vairāk, jo cenā ir arī naktsmītne un ēdināšana. Tuvākie retrīti ar datumiem un cenām ir lapā [Retrīti](/pasakumi/retriti).
 
 Ja meditācija tev ir daļa no lielākām pārmaiņām dzīvē, skolotāju vari atrast arī starp [dzīves koučiem](/kouci).
 
@@ -83,7 +82,7 @@ Domas nav jāaptur. Meditācijā tu pamani, ka domā, un atgriez uzmanību pie e
 Vieglas trauksmes un ikdienas stresa gadījumā regulāra prakse var palīdzēt. Spēcīgas trauksmes, panikas lēkmju vai depresijas gadījumā vispirms jārunā ar ārstu vai psihologu.
 
 **Cik maksā meditācijas nodarbība?**
-Orientējoši grupas nodarbība maksā 10-25 eiro un individuāla 30-70 eiro. Var sākt arī pats ar vienkāršām praksēm, un skolotājs palīdz izvairīties no tipiskām kļūdām.
+Grupas nodarbība ir lētāka par individuālu, un daļa grupu prakšu notiek par ziedojumu. Individuālās nodarbības cena ir skolotāja profilā. Var sākt arī pats ar vienkāršām praksēm.
 
 **Kur atrast meditācijas nodarbības Rīgā vai Latvijā?**
 MentorMe.lv sadaļā [meditācija un apzinātības prakses](/tema/meditacija) ir skolotāji, kas vada nodarbības klātienē un tiešsaistē. Katrā profilā redzama pieredze, pieeja un cena.

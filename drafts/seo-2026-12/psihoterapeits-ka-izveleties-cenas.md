@@ -4,9 +4,9 @@ title: "Psihoterapeits: kā izvēlēties, cenas un ar ko atšķiras no psihologa
 excerpt: "Psihoterapeits: ar ko atšķiras no psihologa un psihiatra, psihoterapijas virzieni, cik maksā sesija Latvijā un kā izvēlēties sev piemērotu speciālistu."
 keyword: psihoterapeits
 status: "JAUNS raksts, melnraksts"
-note: "Regulējuma detaļas un cenas atzīmētas (jāpārbauda). Nav izdomātu statistikas skaitļu."
+note: "Cenas pēc Rīgas speciālistu publiskajiem sarakstiem 2026. gadā. Regulējums pēc LV portāla skaidrojuma (2026)."
 ---
-Psihoterapeits ir speciālists, kurš ar sarunām un noteiktu psihoterapijas metodi ilgstoši palīdz tikt galā ar dziļākām emocionālām grūtībām: trauksmi, depresiju, traumām un atkārtotiem modeļiem attiecībās. Psihoterapijas sesija Latvijā orientējoši maksā 50 līdz 90 eiro (jāpārbauda pie konkrētā speciālista), un parasti tā notiek reizi nedēļā vairākus mēnešus.
+Psihoterapeits Latvijā ir ārsts, kurš ar sarunām un noteiktu psihoterapijas metodi ilgstoši palīdz tikt galā ar dziļākām emocionālām grūtībām: trauksmi, depresiju, traumām un atkārtotiem modeļiem attiecībās. Privāta psihoterapijas sesija Rīgā parasti maksā no 40 līdz 90 eiro, un ar ģimenes ārsta vai psihiatra nosūtījumu noteiktos gadījumos var saņemt līdz 10 valsts apmaksātām konsultācijām.
 
 Tālāk par to, ar ko psihoterapeits atšķiras no psihologa un psihiatra, kādi ir psihoterapijas virzieni un kā izvēlēties speciālistu, kurš der tieši tev.
 
@@ -16,10 +16,12 @@ Tālāk par to, ar ko psihoterapeits atšķiras no psihologa un psihiatra, kādi
 
 | | Psihologs | Psihoterapeits | Psihiatrs |
 |---|---|---|---|
-| Izglītība | Psiholoģija, ieraksts psihologu reģistrā | Papildu ilgstoša apmācība psihoterapijas metodē; ārsts psihoterapeits ir arī ārsts (kārtība jāpārbauda) | Ārsts ar specializāciju psihiatrijā |
+| Izglītība | Psiholoģija, ieraksts psihologu reģistrā | Ārsts ar specializāciju psihoterapijā un apmācību konkrētā metodē | Ārsts ar specializāciju psihiatrijā |
 | Ar ko strādā | Konsultē, izvērtē, palīdz ar konkrētām grūtībām | Dziļākas un ilgstošas problēmas, traumas, modeļi | Psihiskās veselības traucējumi |
 | Darba ilgums | Dažas reizes līdz vairākiem mēnešiem | Bieži vairāki mēneši vai gadi | Pēc vajadzības, kopā ar ārstēšanu |
-| Medikamenti | Neizraksta | Ārsts psihoterapeits var izrakstīt | Izraksta |
+| Medikamenti | Neizraksta | Var izrakstīt | Izraksta |
+
+Latvijā psihoterapeits ir ārsta profesija. Ir arī psihoterapijas speciālisti bez medicīniskās izglītības, kas apguvuši kādu psihoterapijas metodi, taču viņu darbam valstī vēl nav atsevišķa regulējuma, tāpēc pajautā par izglītību un sertifikātu.
 
 Ja nezini, ar ko sākt, sāc ar psihologu vai ģimenes ārstu: viņi palīdzēs saprast, vai vajag psihoterapiju vai psihiatra konsultāciju. Kā izvēlēties psihologu, lasi rakstā [Psihologs: kā izvēlēties psihologu Rīgā un Latvijā](/blog/ka-izveleties-psihologu).
 
@@ -45,9 +47,9 @@ Neviena metode nav "labākā" visiem. Svarīgāk ir, vai speciālists strādā a
 
 ## Cik maksā psihoterapija
 
-Psihoterapijas sesija privāti orientējoši maksā 50 līdz 90 eiro, bet pieredzējušiem speciālistiem Rīgā var būt dārgāk (diapazons jāpārbauda). MentorMe.lv profilos mentālās veselības speciālistu (psihologu, terapeitu) konsultācija 2026. gada decembrī visbiežāk maksā 43 līdz 68 eiro, vidēji 55 eiro.
+Psihoterapijas sesija privāti Rīgā parasti maksā no 40 līdz 90 eiro, bet pieredzējušiem speciālistiem var būt dārgāk. MentorMe.lv profilos mentālās veselības speciālistu (psihologu, terapeitu) konsultācija 2026. gada decembrī visbiežāk maksā 43 līdz 68 eiro, vidēji 55 eiro.
 
-Tā kā psihoterapija bieži notiek reizi nedēļā vairākus mēnešus, pajautā par kopējām izmaksām un atcelšanas noteikumiem jau pirmajā sarunā. Daļa psihoterapijas pakalpojumu Latvijā var būt valsts apmaksāti ar ārsta nosūtījumu; aktuālo kārtību jāpārbauda pie ģimenes ārsta vai Nacionālā veselības dienesta mājaslapā.
+Tā kā psihoterapija bieži notiek reizi nedēļā vairākus mēnešus, pajautā par kopējām izmaksām un atcelšanas noteikumiem jau pirmajā sarunā. Ar ģimenes ārsta vai psihiatra nosūtījumu var saņemt līdz 10 valsts apmaksātām psihologa vai psihoterapeita konsultācijām, ja ir, piemēram, depresija, ar stresu saistīti vai neirotiska spektra traucējumi vai ēšanas traucējumi. Iestādes, kur tās sniedz, ir sarakstā rindapiearsta.lv.
 
 ## Kā izvēlēties psihoterapeitu
 
@@ -67,10 +69,10 @@ MentorMe.lv sadaļā [psiholoģija un terapija](/nozare/psihologija) ir psiholog
 ## Biežāk uzdotie jautājumi
 
 **Ar ko psihoterapeits atšķiras no psihologa?**
-Psihologs konsultē un izvērtē, un viņam ir psiholoģijas izglītība. Psihoterapeits ilgstoši strādā ar dziļākām problēmām pēc noteiktas metodes, un ārsts psihoterapeits var izrakstīt medikamentus.
+Psihologs konsultē un izvērtē, un viņam ir psiholoģijas izglītība. Psihoterapeits Latvijā ir ārsts, kurš ilgstoši strādā ar dziļākām problēmām pēc noteiktas metodes un var izrakstīt medikamentus.
 
 **Cik maksā psihoterapeits?**
-Privāti sesija orientējoši maksā 50 līdz 90 eiro (jāpārbauda). Daļa pakalpojumu var būt valsts apmaksāti ar ārsta nosūtījumu.
+Privāti sesija Rīgā parasti maksā 40 līdz 90 eiro. Ar ģimenes ārsta vai psihiatra nosūtījumu noteiktos gadījumos ir pieejamas līdz 10 valsts apmaksātas konsultācijas.
 
 **Cik ilgi ilgst psihoterapija?**
 Atkarīgs no metodes un problēmas. Strukturēta terapija, piemēram, KBT, var ilgt dažus mēnešus, dziļāks darbs gadu vai ilgāk, parasti ar sesiju reizi nedēļā.

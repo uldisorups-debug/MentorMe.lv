@@ -4,9 +4,9 @@ title: "Karjeras konsultants: ko dara, cik maksā, kad vajag"
 excerpt: "Karjeras konsultants palīdz izvēlēties profesiju, mainīt darbu un sakārtot CV. Kad vērsties, cik tas maksā Latvijā un kā izvēlēties konsultantu."
 keyword: karjeras konsultants
 status: "JAUNS raksts, melnraksts"
-note: "MentorMe.lv cenas: tēmā karjera ir tikai 4 profili ar cenu (40-180 €, vidēji 63 €). NVA nosacījumi atzīmēti (jāpārbauda)."
+note: "MentorMe.lv cenas: tēmā karjera ir tikai 4 profili ar cenu (40-180 €, vidēji 63 €)."
 ---
-Karjeras konsultants palīdz izvēlēties profesiju, saprast savas stiprās puses, mainīt darbu, sakārtot CV un sagatavoties darba intervijai. Privāta konsultācija MentorMe.lv profilos 2026. gada decembrī maksā no 40 līdz 180 eiro, vidēji ap 63 eiro, bet daļai cilvēku karjeras konsultācijas pieejamas arī bez samaksas caur NVA vai skolu.
+Karjeras konsultants palīdz izvēlēties profesiju, saprast savas stiprās puses, mainīt darbu, sakārtot CV un sagatavoties darba intervijai. Privāta konsultācija MentorMe.lv profilos 2026. gada decembrī maksā no 40 līdz 180 eiro, vidēji ap 63 eiro, bet bez samaksas karjeras konsultācijas piedāvā arī NVA, pašvaldību karjeras konsultanti un skolas.
 
 Tālāk par to, kad vērts runāt ar karjeras konsultantu, kā notiek konsultācija un kā izvēlēties speciālistu.
 
@@ -44,7 +44,8 @@ Bieži pietiek ar 2 līdz 4 konsultācijām, bet profesijas maiņā sadarbība v
 | Kur | Cena |
 |---|---|
 | Privāts karjeras konsultants vai koučs (MentorMe.lv profili) | 40-180 € par konsultāciju, vidēji ap 63 € |
-| NVA karjeras konsultācijas | Bez samaksas reģistrētiem bezdarbniekiem un dažām citām grupām (nosacījumi jāpārbauda NVA) |
+| NVA karjeras konsultācijas | Bez samaksas bezdarbniekiem, darba meklētājiem, jauniešiem, cilvēkiem ar invaliditāti, arī strādājošajiem |
+| Pašvaldību karjeras konsultanti (VIAA projekts) | Bez samaksas pieaugušajiem visā Latvijā |
 | Skolas pedagogs karjeras konsultants | Skolēniem skolā |
 | Augstskolas karjeras centrs | Studentiem un absolventiem |
 
@@ -70,7 +71,7 @@ Palīdz saprast stiprās puses un intereses, izvēlēties profesiju vai mainīt 
 MentorMe.lv profilos privāta konsultācija maksā no 40 līdz 180 eiro, vidēji ap 63 eiro. NVA un skolās konsultācijas daļai cilvēku pieejamas bez samaksas.
 
 **Vai karjeras konsultācija ir pieejama bez maksas?**
-Jā, reģistrētiem bezdarbniekiem caur NVA, skolēniem skolā un studentiem augstskolu karjeras centros (nosacījumi jāpārbauda).
+Jā. NVA konsultē bezdarbniekus, darba meklētājus, jauniešus un arī strādājošos, pašvaldību karjeras konsultanti pieaugušos, skolēnus skolā, studentus augstskolu karjeras centri.
 
 **Cik konsultāciju vajag?**
 Bieži pietiek ar 2 līdz 4 konsultācijām. Profesijas maiņā sadarbība var ilgt vairākus mēnešus.

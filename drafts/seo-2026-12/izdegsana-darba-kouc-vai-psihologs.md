@@ -64,7 +64,7 @@ Labs koučs pats pateiks, ja tava situācija prasa psihologu. Tā ir profesional
 
 ## Cik maksā palīdzība
 
-MentorMe.lv profilos 2026. gada decembrī psihologa vai mentālās veselības speciālista konsultācija visbiežāk maksā 43 līdz 68 eiro, bet koučinga sesija 50 līdz 75 eiro. Daļu psihologa konsultāciju var saņemt valsts apmaksātas ar ģimenes ārsta nosūtījumu (kārtība jāpārbauda pie ģimenes ārsta).
+MentorMe.lv profilos 2026. gada decembrī psihologa vai mentālās veselības speciālista konsultācija visbiežāk maksā 43 līdz 68 eiro, bet koučinga sesija 50 līdz 75 eiro. Ar ģimenes ārsta vai psihiatra nosūtījumu var saņemt līdz 10 valsts apmaksātām psihologa vai psihoterapeita konsultācijām, ja ir, piemēram, depresija, ar stresu saistīti vai neirotiska spektra traucējumi vai ēšanas traucējumi. Iestādes, kur tās sniedz, ir sarakstā rindapiearsta.lv.
 
 ## Ja tu esi vadītājs
 

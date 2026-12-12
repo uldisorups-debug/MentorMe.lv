@@ -3,7 +3,6 @@ slug: gramatvedibas-kursi-ka-klut-par-gramatvedi
 title: "Grāmatvedības kursi: kā kļūt par grāmatvedi Latvijā"
 excerpt: "Grāmatvedības kursi Latvijā: kādi veidi pastāv, cik tie maksā, ko iemācīties vispirms, mākoņgrāmatvedība un kas vajadzīgs ārpakalpojuma grāmatveža licencei."
 keyword: grāmatvedības kursi
-note: "Kursu cenu diapazoni ir orientējoši un atzīmēti ar (jāpārbauda): pirms publicēšanas jāsalīdzina ar 2-3 Latvijas kursu rīkotājiem."
 ---
 Grāmatvedības kursi Latvijā ir trīs veidos: īsi ievadkursi uzņēmējiem (no vienas dienas līdz dažām nedēļām), profesionālās tālākizglītības programmas profesijas maiņai (vairāki mēneši) un individuālas nodarbības ar praktizējošu grāmatvedi. Lai kārtotu grāmatvedību citiem uzņēmumiem, pēc kursiem vajag arī praksi un VID izsniegtu ārpakalpojuma grāmatveža licenci.
 
@@ -25,16 +24,9 @@ Daļai kursu var pieteikties ar Nodarbinātības valsts aģentūras (NVA) vai pi
 
 ## Cik maksā grāmatvedības kursi
 
-Cenas ļoti atšķiras pēc ilguma un formāta, tāpēc šie ir orientējoši diapazoni, kas jāpārbauda pie konkrētā kursu rīkotāja:
+Cena ir atkarīga no ilguma, un vienota cenrāža nav, tāpēc salīdzini vismaz trīs kursu rīkotājus. Profesionālā programma grāmatveža kvalifikācijai (4. kvalifikācijas līmenis) ir apjomīga, piemēram, ap 960 stundām. Īsi semināri un ievadkursi maksā krietni mazāk.
 
-| Veids | Orientējošā cena |
-|---|---|
-| Vienas dienas seminārs | 50-150 € (jāpārbauda) |
-| Ievadkurss dažās nedēļās | 150-500 € (jāpārbauda) |
-| Profesionālās tālākizglītības programma | vairāki simti līdz ap 1500 € (jāpārbauda) |
-| Individuāla nodarbība ar grāmatvedi | pēc speciālista stundas likmes |
-
-Ar NVA vai pieaugušo izglītības projektu atbalstu daļu programmu var apgūt bez savas samaksas vai ar daļēju līdzmaksājumu.
+Ja esi reģistrēts bezdarbnieks, mācības var apmaksāt NVA, bet strādājošajiem NVA piedāvā līdzfinansētas mācības. Pirms maksā pats, pārbaudi aktuālos nosacījumus nva.gov.lv.
 
 ## Ko iemācīties vispirms
 
@@ -82,7 +74,7 @@ Pamatus var apgūt dažos mēnešos, bet patstāvīgam darbam vajag arī praksi.
 Strādāt uzņēmumā par grāmatveža palīgu vai grāmatvedi var arī ar profesionālo izglītību un praksi. Ārpakalpojuma grāmatveža licencei Grāmatvedības likums nosaka konkrētas izglītības un pieredzes prasības.
 
 **Cik maksā grāmatvedības kursi?**
-Vienas dienas seminārs orientējoši maksā 50-150 eiro, garāks ievadkurss 150-500 eiro, bet profesionālās programmas vairākus simtus eiro. Daļu programmu var apgūt ar NVA atbalstu.
+Vienota cenrāža nav: īsi semināri maksā maz, bet profesionālā programma grāmatveža kvalifikācijai ir ap 960 stundām. Bezdarbniekiem mācības var apmaksāt NVA, strādājošajiem ir NVA līdzfinansētas mācības.
 
 **Vai uzņēmējam ir vērts iet grāmatvedības kursos?**
 Jā, ja gribi saprast savus skaitļus un runāt ar grāmatvedi vienā valodā. Pat ja grāmatvedību kārto cits, pamatu zināšanas pasargā no dārgām kļūdām.

@@ -25,10 +25,10 @@ Abi strādā ar emocionālām grūtībām, bet atšķiras izglītība un darba v
 
 | | Psihologs | Psihoterapeits |
 |---|---|---|
-| Izglītība | Psiholoģijas augstākā izglītība un ieraksts psihologu reģistrā | Ārsts psihoterapeits vai psihoterapijas speciālists ar papildu apmācību konkrētā metodē (kārtība jāpārbauda) |
+| Izglītība | Psiholoģijas augstākā izglītība un ieraksts psihologu reģistrā | Latvijā psihoterapeits ir ārsta profesija: ārsts ar specializāciju psihoterapijā |
 | Ar ko strādā | Emocionālas, uzvedības un attiecību grūtības, izvērtēšana | Dziļākas un ilgstošas problēmas, traumas, atkārtoti modeļi |
 | Darba ilgums | Dažas konsultācijas līdz vairākiem mēnešiem | Bieži vairāki mēneši vai gadi, reizi nedēļā |
-| Medikamenti | Neizraksta | Ārsts psihoterapeits var izrakstīt, ja vajag |
+| Medikamenti | Neizraksta | Var izrakstīt, jo ir ārsts |
 
 Ja nezini, ar ko sākt, sāc ar psihologu: viņš palīdzēs saprast, vai vajag psihoterapiju vai psihiatra konsultāciju. Psihiatrs ir ārsts, kurš ārstē psihiskās veselības traucējumus un var izrakstīt medikamentus. Sīkāk par psihoterapiju rakstā [Psihoterapeits: kā izvēlēties un cik maksā](/blog/psihoterapeits-ka-izveleties-cenas).
 
@@ -78,13 +78,13 @@ Ja trauksme ir galvenā problēma, palasi arī [Trauksme: kā tikt galā ar nemi
 Pārbaudi ierakstu psihologu reģistrā, pieredzi ar tavu situāciju un atsauksmes. MentorMe.lv profilos var atlasīt psihologus pēc pilsētas un redzēt cenu, pirms raksti.
 
 **Cik maksā konsultācija pie psihologa?**
-MentorMe.lv profilos psihologa vai mentālās veselības speciālista konsultācija maksā no 15 līdz 120 eiro, visbiežāk 43 līdz 68 eiro. Daļu konsultāciju var saņemt valsts apmaksātas ar ģimenes ārsta nosūtījumu (kārtība jāpārbauda).
+MentorMe.lv profilos psihologa vai mentālās veselības speciālista konsultācija maksā no 15 līdz 120 eiro, visbiežāk 43 līdz 68 eiro. Ar ģimenes ārsta vai psihiatra nosūtījumu noteiktos gadījumos var saņemt līdz 10 valsts apmaksātām konsultācijām.
 
 **Ar ko psihologs atšķiras no psihoterapeita?**
-Psihologs konsultē un izvērtē, un viņam ir psiholoģijas izglītība. Psihoterapeits ilgstoši strādā ar dziļākām problēmām pēc noteiktas metodes, un ārsts psihoterapeits var izrakstīt medikamentus.
+Psihologs konsultē un izvērtē, un viņam ir psiholoģijas izglītība. Psihoterapeits Latvijā ir ārsts, kurš ilgstoši strādā ar dziļākām problēmām pēc noteiktas metodes un var izrakstīt medikamentus.
 
 **Vai pie psihologa vajag nosūtījumu?**
-Privāti pie psihologa var pierakstīties bez nosūtījuma. Valsts apmaksātiem pakalpojumiem nosacījumi atšķiras, tos vari pajautāt ģimenes ārstam.
+Privāti pie psihologa var pierakstīties bez nosūtījuma. Ar ģimenes ārsta vai psihiatra nosūtījumu var saņemt līdz 10 valsts apmaksātām psihologa vai psihoterapeita konsultācijām, ja ir, piemēram, depresija, ar stresu saistīti vai neirotiska spektra traucējumi vai ēšanas traucējumi. Iestādes, kur tās sniedz, ir sarakstā rindapiearsta.lv.
 
 **Cik konsultāciju vajag?**
 Konkrētam jautājumam parasti dažas reizes, dziļākām grūtībām vairāki mēneši. Par to vienojies ar speciālistu jau pirmajā konsultācijā.

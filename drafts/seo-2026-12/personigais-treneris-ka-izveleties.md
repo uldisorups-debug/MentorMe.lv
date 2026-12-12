@@ -3,7 +3,7 @@ slug: personigais-treneris-ka-izveleties
 title: "Personīgais treneris: kā izvēlēties fitnesa treneri"
 excerpt: "Kā izvēlēties personīgo vai fitnesa treneri: sertifikāts, pirmais treniņš, cik bieži trenēties, cik tas maksā un kā saprast, vai treneris der."
 keyword: personīgais treneris, fitnesa treneris
-note: "Cena Rīgā 25-50 € atzīmēta (jāpārbauda). MentorMe.lv sporta profilu ar cenu ir tikai 4."
+note: "Rīgas cena pēc lielo sporta klubu cenrāžiem 2026. gadā. MentorMe.lv sporta profilu ar cenu ir tikai 4."
 ---
 Personīgo vai fitnesa treneri izvēlies pēc trim lietām: sporta speciālista sertifikāts, pieredze tieši ar tavu mērķi un tas, vai pirmajā tikšanās reizē viņš jautā par veselību un pārbauda, kā tu kustas, pirms sastāda plānu. Pirmās izmaiņas spēkā un pašsajūtā parasti jūt pēc 4 līdz 8 nedēļām, trenējoties 2 līdz 3 reizes nedēļā.
 
@@ -81,7 +81,7 @@ Visus speciālistus vienuviet atradīsi lapās [mentori Latvijā](/mentori) un [
 ## Biežāk uzdotie jautājumi
 
 **Cik maksā personīgais treneris?**
-Individuāls treniņš Rīgā orientējoši maksā 25-50 eiro (jāpārbauda pie konkrētā trenera), grupu treniņi ir lētāki. MentorMe.lv sporta profilos cena 2026. gada decembrī ir no 15 līdz 99 eiro, bet profilu ar cenu vēl ir maz.
+Lielajos sporta klubos Rīgā individuāls treniņš 2026. gadā maksā ap 40 eiro stundā, paketē lētāk, un nebiedriem var būt papildu ieejas maksa. Treniņš ar draugu vai mazā grupā uz vienu cilvēku ir lētāks. MentorMe.lv sporta profilos cena 2026. gada decembrī ir no 15 līdz 99 eiro, bet profilu ar cenu vēl ir maz.
 
 **Vai personīgajam trenerim vajag sertifikātu?**
 Latvijā Sporta likums prasa sporta speciālista sertifikātu tiem, kuri strādā ar cilvēkiem sportā. Droši pajautā trenerim, vai tāds viņam ir.

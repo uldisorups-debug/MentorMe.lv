@@ -67,7 +67,7 @@ Trauksmi labi ārstē. Psihologs vai psihoterapeits palīdz saprast tās cēloņ
 
 MentorMe.lv profilos psihologa, psihoterapeita vai mentālās veselības speciālista konsultācija 2026. gada decembrī maksā no 15 līdz 120 eiro, visbiežāk 43 līdz 68 eiro, vidēji 55 eiro. Psihoterapija parasti ir regulāra, vienu reizi nedēļā vairākus mēnešus, tāpēc pajautā par kopējām izmaksām jau pirmajā sarunā.
 
-Daļu psihologa konsultāciju Latvijā var saņemt valsts apmaksātas ar ģimenes ārsta nosūtījumu. Kārtība un pieejamība mainās, tāpēc to jāpārbauda pie sava ģimenes ārsta vai Nacionālā veselības dienesta mājaslapā.
+Ar ģimenes ārsta vai psihiatra nosūtījumu var saņemt līdz 10 valsts apmaksātām psihologa vai psihoterapeita konsultācijām, ja ir, piemēram, depresija, ar stresu saistīti vai neirotiska spektra traucējumi vai ēšanas traucējumi. Iestādes, kur tās sniedz, ir sarakstā rindapiearsta.lv.
 
 ## Kur atrast atbalstu
 
@@ -87,7 +87,7 @@ Stresam parasti ir skaidrs iemesls, un tas pāriet. Trauksme bieži turpinās be
 Ja tā ilgst vairākas nedēļas, traucē ikdienai, ir panikas lēkmes vai domas par paškaitējumu.
 
 **Cik maksā psihologs trauksmes dēļ?**
-MentorMe.lv profilos konsultācija maksā no 15 līdz 120 eiro, visbiežāk 43 līdz 68 eiro. Daļu konsultāciju var saņemt valsts apmaksātas ar ģimenes ārsta nosūtījumu.
+MentorMe.lv profilos konsultācija maksā no 15 līdz 120 eiro, visbiežāk 43 līdz 68 eiro. Ar ģimenes ārsta vai psihiatra nosūtījumu var saņemt līdz 10 valsts apmaksātām konsultācijām.
 
 **Kur zvanīt krīzes brīdī?**
 Krīzes tālrunis 116123, neatliekamā medicīniskā palīdzība 113, ārkārtas situācijās 112.

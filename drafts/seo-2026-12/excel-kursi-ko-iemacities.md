@@ -42,7 +42,7 @@ Ja Excel vajag konkrētam darbam, piemēram, atskaitēm vai noliktavas uzskaitei
 
 ## Cik maksā Excel kursi
 
-MentorMe.lv profilos tehnoloģiju, MI un Excel pasniedzēju nodarbība 2026. gada decembrī maksā no 25 līdz 159 eiro, visbiežāk 32 līdz 83 eiro, vidēji 45 eiro. Grupu kursi par stundu parasti ir lētāki, bet kopējā cena atkarīga no ilguma (jāpārbauda pie konkrētā kursu rīkotāja). Daļu datorprasmju kursu var apgūt arī ar NVA atbalstu.
+MentorMe.lv profilos tehnoloģiju, MI un Excel pasniedzēju nodarbība 2026. gada decembrī maksā no 25 līdz 159 eiro, visbiežāk 32 līdz 83 eiro, vidēji 45 eiro. Grupu kursi par stundu parasti ir lētāki, bet kopējā cena atkarīga no ilguma. Bezdarbniekiem datorprasmju mācības var apmaksāt NVA, bet strādājošajiem ir NVA līdzfinansētas mācības.
 
 ## Kā mācīties efektīvi
 
