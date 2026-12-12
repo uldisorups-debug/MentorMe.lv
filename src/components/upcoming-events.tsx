@@ -1,13 +1,13 @@
 import { getTranslations } from 'next-intl/server'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { EventCard } from '@/components/event-card'
 import { listPublicEvents } from '@/lib/events'
 import { todayInRiga, upcomingEvents, type EventCardData } from '@/lib/event-utils'
 
 /**
- * Sākumlapā rādām trīs rindas. Pēdējā vietā vienmēr kartīte "Rīko
- * pasākumu?", tāpēc pasākumu ir par vienu mazāk nekā vietu:
+ * Sākumlapā rādām trīs rindas. Pirmajā vietā vienmēr reklāmas kartīte
+ * organizatoriem, tāpēc pasākumu ir par vienu mazāk nekā vietu:
  * telefonā 1 kolonna (3 pasākumi), planšetē 2 (5), datorā 4 (11).
  * Pārējie ir lapā /pasakumi.
  */
@@ -64,24 +64,29 @@ export async function UpcomingEventsStrip() {
         </div>
 
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Pirmā kartīte: reklāma organizatoriem, tikai bilde */}
+          <li className="grid">
+            <Link
+              prefetch={false}
+              href="/dashboard/pasakumi"
+              aria-label={`${t('addYoursTitle')} ${t('addYoursText')}`}
+              className="grid place-items-center overflow-hidden rounded-2xl border border-gold/30 bg-[#0f0d19] transition-colors hover:border-gold/60"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/paraugs/publice-pasakumu.webp"
+                alt=""
+                width={1254}
+                height={1254}
+                className="aspect-square w-full object-contain"
+              />
+            </Link>
+          </li>
           {events.map((event, i) => (
             <li key={event.id} className={visibility(i)}>
               <EventCard event={event} today={today} />
             </li>
           ))}
-          <li className="grid">
-            <Link
-              prefetch={false}
-              href="/dashboard/pasakumi"
-              className="flex flex-col items-start justify-center gap-3 rounded-2xl border border-dashed border-gold/40 p-6 transition-colors hover:bg-gold/[0.06]"
-            >
-              <span className="grid size-10 place-items-center rounded-full bg-gold/15 text-gold">
-                <Plus className="size-5" />
-              </span>
-              <span className="font-display text-xl">{t('addYoursTitle')}</span>
-              <span className="text-sm text-mist">{t('addYoursText')}</span>
-            </Link>
-          </li>
         </ul>
 
         {more && (
