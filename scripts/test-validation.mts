@@ -47,6 +47,7 @@ import { matchesRole } from '../src/lib/role-match.ts'
 import { linkifyBio, bioLinks, cleanText } from '../src/lib/linkify.ts'
 import { firstFitting, titleWithBrand, ogLocale, TITLE_SUFFIX, shortenTitle, fitDescription } from '../src/lib/seo-title.ts'
 import { postSeoTitle } from '../src/content/post-seo-titles.ts'
+import { MERGED_POSTS, MERGED_POSTS_ACTIVE, mergedPostRedirects, resolveMergedPosts } from '../src/content/merged-posts.ts'
 import { topicSeo, topicSeoDescription, specialists, TOPIC_SEO } from '../src/content/topic-seo.ts'
 import { TOPIC_SEO_EN } from '../src/content/topic-seo-en.ts'
 import { TOPIC_SEO_RU } from '../src/content/topic-seo-ru.ts'
@@ -1455,6 +1456,19 @@ console.log('\nPasākumi')
     ]
   )
   check('nekā nav, nekas nerādās', socialLinks({}), [])
+}
+
+{
+  console.log('\nApvienotie raksti')
+  check('nav ķēžu (galvenais nav apvienots citā)', Object.values(MERGED_POSTS).filter((to) => to in MERGED_POSTS), [])
+  check('nav pāradresācijas uz sevi', Object.entries(MERGED_POSTS).filter(([a, b]) => a === b), [])
+  if (!MERGED_POSTS_ACTIVE) {
+    check('kamēr nav ieslēgts, pāradresāciju nav', mergedPostRedirects(), [])
+    check('kamēr nav ieslēgts, saites nemainās', resolveMergedPosts([['stress-darba-ka-mazinat', 'Stress']] as const), [['stress-darba-ka-mazinat', 'Stress']])
+  } else {
+    check('katram vecajam 2 pāradresācijas (lv un en/ru)', mergedPostRedirects().length, Object.keys(MERGED_POSTS).length * 2)
+    check('dublikāts izmests', resolveMergedPosts([['izdegsana-darba-kouc-vai-psihologs', 'A'], ['stress-darba-ka-mazinat', 'B']] as const).length, 1)
+  }
 }
 
 console.log(`\n  ${passed} izturēja, ${failed} kritušas\n`)

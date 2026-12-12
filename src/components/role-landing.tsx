@@ -12,6 +12,7 @@ import { SITE_URL } from '@/lib/supabase/config'
 import { topicPath } from '@/lib/topic-index'
 import { loadRolePage } from '@/lib/topics'
 import { priceFacts } from '@/lib/price-stats'
+import { resolveMergedPosts } from '@/content/merged-posts'
 
 /**
  * "Mentori Latvijā" un "Kouči Latvijā": viena veidne abām lapām.
@@ -171,7 +172,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
 
         <h2 className="mt-12 font-display text-2xl">{page.labels.posts}</h2>
         <ul className="mt-4 flex flex-col gap-2 text-sm">
-          {page.posts.map(([slug, title]) => (
+          {resolveMergedPosts(page.posts).map(([slug, title]) => (
             <li key={slug}>
               <Link prefetch={false} href={`/blog/${slug}`} className="text-gold hover:underline">
                 {title} →
