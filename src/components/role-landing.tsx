@@ -11,6 +11,7 @@ import { ogLocale } from '@/lib/seo-title'
 import { SITE_URL } from '@/lib/supabase/config'
 import { topicPath } from '@/lib/topic-index'
 import { loadRolePage } from '@/lib/topics'
+import { priceFacts } from '@/lib/price-stats'
 
 /**
  * "Mentori Latvijā" un "Kouči Latvijā": viena veidne abām lapām.
@@ -56,6 +57,9 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
   const pageUrl = `${SITE_URL}${localePath(page.lang, page.path)}`
   const topicCounts = new Map(index.groups.map((g) => [g.slug, g.count]))
   const topics = page.topics.filter(([slug]) => (topicCounts.get(slug) ?? 0) > 0)
+  // Cenas ievadā un jautājumos: tieši šīs lapas profili, fona profili neskaitās
+  const prices = priceFacts(coaches)
+  const faq = page.faq(prices)
 
   const jsonLd = [
     {
@@ -88,7 +92,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: page.faq.map(([q, a]) => ({
+      mainEntity: faq.map(([q, a]) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
@@ -118,7 +122,9 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
       <h1 className="rule-gold mt-6 font-display text-4xl text-balance sm:text-5xl">
         {page.h1}
       </h1>
-      <p className="mt-5 max-w-3xl leading-relaxed text-mist">{page.lead(coaches.length)}</p>
+      {/* Tieša atbilde pirmajos divos teikumos: kas tas ir un cik maksā */}
+      <p className="mt-5 max-w-3xl text-lg leading-relaxed">{page.intro(coaches.length, prices)}</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-mist">{page.lead(coaches.length)}</p>
 
       {topics.length > 0 && (
         <ul className="mt-8 flex flex-wrap gap-2">
@@ -155,7 +161,7 @@ export async function RoleLanding({ role, locale }: { role: Role; locale: string
 
         <h2 className="mt-12 font-display text-2xl">{page.labels.faq}</h2>
         <dl className="mt-6 flex flex-col gap-5">
-          {page.faq.map(([q, a]) => (
+          {faq.map(([q, a]) => (
             <div key={q}>
               <dt className="font-medium">{q}</dt>
               <dd className="mt-1.5 leading-relaxed text-mist">{a}</dd>

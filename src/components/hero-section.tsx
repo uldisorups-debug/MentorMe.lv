@@ -6,9 +6,12 @@ import { TypingHeadline } from '@/components/typing-headline'
 export function HeroSection({
   coachCount,
   sphereCount,
+  intro,
 }: {
   coachCount: number
   sphereCount: number
+  /** Divi teikumi: kas tas ir un cik maksā (content/home-faq.ts) */
+  intro?: string
 }) {
   const t = useTranslations('Hero')
   const rotating = t.raw('rotating') as string[]
@@ -41,6 +44,11 @@ export function HeroSection({
         <p className="mx-auto mt-6 max-w-2xl text-lg text-mist text-balance sm:text-xl">
           {t('subline')}
         </p>
+        {intro && (
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-mist/90 sm:text-base">
+            {intro}
+          </p>
+        )}
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <LinkButton

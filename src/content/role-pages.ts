@@ -1,3 +1,4 @@
+import type { PriceFacts } from '@/lib/price-stats'
 import type { Role } from '@/lib/role-match'
 
 /**
@@ -31,7 +32,10 @@ export type RolePage = {
   guide: string[]
   /** Tēmas, pa kurām sadalīt: [slug, nosaukums] */
   topics: [string, string][]
-  faq: [string, string][]
+  /** Divi teikumi lapas sākumā: kas tas ir un cik maksā (cenas no profiliem) */
+  intro: (count: number, prices: PriceFacts) => string
+  /** 5 jautājumi; cenas atbildē no pašu profiliem, ne izdomātas */
+  faq: (prices: PriceFacts) => [string, string][]
   posts: [string, string][]
   /** Otra lapa saitei "skaties arī" */
   other: { path: string; label: string }
@@ -82,12 +86,23 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['pardosana', 'Pārdošana'],
       ['marketings', 'Mārketings'],
     ],
-    faq: [
-      ['Kas ir mentors?', 'Mentors ir pieredzējis cilvēks, kurš dalās ar savām zināšanām un pieredzi un palīdz citam augt tajā pašā jomā: biznesā, karjerā, vadībā vai profesijā.'],
-      ['Ar ko mentors atšķiras no kouča?', 'Mentors dod padomu un stāsta, ko darītu viņš. Koučs ar jautājumiem palīdz tev pašam atrast risinājumu. Ja tev trūkst pieredzes, meklē mentoru; ja zini, kas jādara, bet tas nenotiek, meklē kouču.'],
-      ['Cik maksā mentors Latvijā?', 'MentorMe.lv profilos biznesa mentora konsultācija maksā no 29 eiro, visbiežāk ap 90 līdz 100 eiro. Daļa mentoru pirmo sarunu vai visu sadarbību piedāvā bez maksas.'],
-      ['Kā atrast mentoru Rīgā?', 'Šajā lapā atlasi vietu "Rīga" vai skaties profilus, kuros norādīts darbs klātienē Rīgā. Daudzi mentori strādā arī attālināti visā Latvijā.'],
-      ['Vai mentoru var atrast bez maksas?', 'Jā. Daļa mentoru dalās pieredzē bez maksas, un sākumlapā tos var atlasīt ar budžeta filtru "Bezmaksas".'],
+    intro: (n, p) =>
+      `Mentors ir pieredzējis cilvēks, kurš dalās ar savu pieredzi biznesā, karjerā vai dzīvē un palīdz tev neatkārtot viņa kļūdas. ${
+        p
+          ? `MentorMe.lv mentora konsultācija visbiežāk maksā ${p.range}, vidēji ${p.median} € par sesiju.`
+          : 'Cena katram mentoram redzama profilā, un par to vienojies tieši ar viņu.'
+      }`,
+    faq: (p) => [
+      ['Kas ir mentors?', 'Mentors ir pieredzējis cilvēks, kurš dalās ar savām zināšanām un pieredzi un palīdz citam augt tajā pašā jomā: biznesā, karjerā, vadībā vai profesijā. Atšķirībā no kouča mentors dod padomu un stāsta, ko darītu viņš.'],
+      [
+        'Cik maksā mentors Latvijā?',
+        p
+          ? `MentorMe.lv profilos mentora konsultācija visbiežāk maksā ${p.range}, vidēji ${p.median} € par sesiju. Cenu katrs mentors norāda profilā, un MentorMe.lv no tās neņem komisiju.`
+          : 'Cenu katrs mentors norāda savā profilā, un par to vienojies tieši ar viņu. MentorMe.lv no cenas neņem komisiju.',
+      ],
+      ['Kā notiek pirmā tikšanās ar mentoru?', 'Pirmajā sarunā, parasti 30 līdz 60 minūtēs, tu izstāsti, kur esi tagad un ko gribi sasniegt, un mentors pastāsta par savu pieredzi. Jūs vienojaties, cik bieži tiksieties, visbiežāk reizi mēnesī, un ko tu izdarīsi līdz nākamajai reizei.'],
+      ['Kā izvēlēties mentoru?', 'Izvēlies cilvēku, kurš pats nesen ir izdarījis to, ko gribi izdarīt tu, piemēram, uzņēmēju no līdzīgas nozares vai vadītāju ar savu komandu. Pirms sadarbības pajautā par konkrētiem rezultātiem un pārliecinies, ka viņa pieredze atbilst tavam mērķim.'],
+      ['Vai ar mentoru var tikties tiešsaistē?', 'Jā. Profilā redzams, vai mentors tiekas klātienē Rīgā vai citur Latvijā, tiešsaistē vai abos veidos. Tiešsaistes saruna ir tikpat noderīga un ļauj izvēlēties mentoru no jebkuras pilsētas.'],
     ],
     posts: [
       ['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoru programmas Latvijā: bezmaksas un maksas'],
@@ -129,12 +144,23 @@ export const ROLE_PAGES: Record<Role, RolePage> = {
       ['mental', 'Mentālā veselība'],
       ['parmainas', 'Dzīves pārmaiņas'],
     ],
-    faq: [
-      ['Ko dara koučs?', 'Koučs ar jautājumiem palīdz tev pašam atrast risinājumu, formulēt mērķi un spert konkrētus soļus. Sadarbība parasti ilgst trīs līdz sešus mēnešus ar sesiju reizi divās nedēļās.'],
-      ['Cik maksā koučs Latvijā?', 'MentorMe.lv profilos koučinga sesija maksā no 15 līdz 180 eiro, visbiežāk ap 50 eiro. Biznesa un vadītāju koučings parasti ir dārgāks par dzīves koučingu.'],
-      ['Kā atrast sertificētu kouču?', 'Katrā profilā redzama kouča kvalifikācija, un sarakstu var atlasīt pēc sertifikācijas. ICF sertifikātu var pārbaudīt arī ICF publiskajā reģistrā.'],
-      ['Vai koučings notiek attālināti?', 'Jā. Lielākā daļa kouču Latvijā strādā gan klātienē, gan tiešsaistē, un attālināta sesija ir tikpat efektīva.'],
-      ['Ar ko koučs atšķiras no psihologa?', 'Koučs strādā ar mērķiem un nākotni, psihologs ar emocionālām grūtībām un to cēloņiem. Ja ir trauksme, depresija vai izdegšana, vispirms vajag psihologu.'],
+    intro: (n, p) =>
+      `Koučs ar jautājumiem palīdz tev pašam atrast risinājumu, formulēt mērķi un spert konkrētus soļus dzīvē, biznesā vai karjerā. ${
+        p
+          ? `MentorMe.lv koučinga sesija visbiežāk maksā ${p.range}, vidēji ${p.median} €.`
+          : 'Cena katram koučam redzama profilā, un par to vienojies tieši ar viņu.'
+      }`,
+    faq: (p) => [
+      ['Ko dara koučs?', 'Koučs ar jautājumiem palīdz tev pašam atrast risinājumu, formulēt mērķi un spert konkrētus soļus. Ar trauksmi, depresiju vai izdegšanu strādā psihologs, nevis koučs.'],
+      [
+        'Cik maksā koučs Latvijā?',
+        p
+          ? `MentorMe.lv profilos koučinga sesija visbiežāk maksā ${p.range}, vidēji ${p.median} €. Biznesa un vadītāju koučings parasti ir dārgāks par dzīves koučingu.`
+          : 'Cenu katrs koučs norāda savā profilā. Biznesa un vadītāju koučings parasti ir dārgāks par dzīves koučingu.',
+      ],
+      ['Kā notiek pirmā koučinga sesija?', 'Pirmā sesija, parasti 45 līdz 60 minūtes, ir iepazīšanās: koučs izjautā par tavu situāciju un mērķi, un jūs vienojaties par sadarbības ritmu, visbiežāk sesija reizi divās nedēļās trīs līdz sešus mēnešus. Daudzi kouči pirms tam piedāvā īsu iepazīšanās sarunu.'],
+      ['Kā izvēlēties kouču?', 'Vispirms izvēlies koučinga veidu: dzīves, biznesa, vadītāju vai karjeras. Tad pārbaudi kvalifikāciju, piemēram, ICF sertifikātu (ACC, PCC vai MCC), un pēc iepazīšanās sarunas izvērtē, vai ar šo cilvēku vari runāt atklāti.'],
+      ['Vai koučings notiek tiešsaistē?', 'Jā. Lielākā daļa kouču Latvijā strādā gan klātienē, gan tiešsaistē, un tiešsaistes sesija ir tikpat efektīva. Profilā redzams, kā strādā konkrētais koučs.'],
     ],
     posts: [
       ['koucings-latvija-veidi', 'Koučings Latvijā: 5 veidi un kurš tev der'],
@@ -220,12 +246,23 @@ const ROLE_PAGES_EN: Partial<Record<Role, RolePage>> = {
       ['pardosana', 'Sales'],
       ['marketings', 'Marketing'],
     ],
-    faq: [
-      ['What is a mentor?', 'A mentor is an experienced person who shares their knowledge and experience and helps someone else grow in the same field: business, career, leadership or a profession.'],
-      ['How is a mentor different from a coach?', 'A mentor gives advice and tells you what they would do. A coach uses questions to help you find the solution yourself. If you lack experience, look for a mentor; if you know what needs doing but it is not happening, look for a coach.'],
-      ['How much does a mentor cost in Latvia?', 'In MentorMe.lv profiles a consultation with a business mentor costs from 29 euros, most often around 90 to 100 euros. Some mentors offer the first conversation or the whole collaboration free of charge.'],
-      ['How do I find a mentor in Riga?', 'On this page choose the location "Riga" or look for profiles that mention meeting in person in Riga. Many mentors also work online across Latvia.'],
-      ['Can I find a mentor for free?', 'Yes. Some mentors share their experience free of charge, and on the home page you can find them with the "Free" budget filter.'],
+    intro: (n, p) =>
+      `A mentor is an experienced person who shares their experience in business, career or life and helps you avoid their mistakes. ${
+        p
+          ? `On MentorMe.lv a mentoring session most often costs ${p.range}, ${p.median} € on average.`
+          : 'Every mentor shows their price in their profile, and you agree on it directly with them.'
+      }`,
+    faq: (p) => [
+      ['What is a mentor?', 'A mentor is an experienced person who shares their knowledge and experience and helps someone else grow in the same field: business, career, leadership or a profession. Unlike a coach, a mentor gives advice and tells you what they would do.'],
+      [
+        'How much does a mentor cost in Latvia?',
+        p
+          ? `In MentorMe.lv profiles a mentoring session most often costs ${p.range}, ${p.median} € on average. Each mentor states their price in their profile, and MentorMe.lv takes no commission.`
+          : 'Each mentor states their price in their profile, and you agree on it directly with them. MentorMe.lv takes no commission.',
+      ],
+      ['How does the first meeting with a mentor work?', 'In the first conversation, usually 30 to 60 minutes, you explain where you are now and what you want to achieve, and the mentor shares their experience. You agree how often to meet, most often once a month, and what you will do before the next meeting.'],
+      ['How do I choose a mentor?', 'Choose someone who has recently done what you want to do, for example an entrepreneur from a similar industry or a manager who leads a team. Before you start, ask about specific results and make sure their experience matches your goal.'],
+      ['Can I meet a mentor online?', 'Yes. The profile shows whether the mentor meets in person in Riga or elsewhere in Latvia, online or both. An online conversation is just as useful and lets you choose a mentor from any city.'],
     ],
     posts: [
       ['mentoru-programmas-latvija-bezmaksas-mentorings', 'Mentoring programmes in Latvia: free and paid'],
@@ -267,12 +304,23 @@ const ROLE_PAGES_EN: Partial<Record<Role, RolePage>> = {
       ['mental', 'Mental health'],
       ['parmainas', 'Life changes'],
     ],
-    faq: [
-      ['What does a coach do?', 'A coach uses questions to help you find the solution yourself, define a goal and take concrete steps. Working together usually lasts three to six months, with a session every two weeks.'],
-      ['How much does a coach cost in Latvia?', 'In MentorMe.lv profiles a coaching session costs from 15 to 180 euros, most often around 50 euros. Business and executive coaching usually costs more than life coaching.'],
-      ['How do I find a certified coach?', 'Each profile shows the coach’s qualifications, and you can filter the list by certification. You can also check an ICF certificate in the ICF public register.'],
-      ['Does coaching take place online?', 'Yes. Most coaches in Latvia work both in person and online, and an online session is just as effective.'],
-      ['How is a coach different from a psychologist?', 'A coach works with goals and the future; a psychologist works with emotional difficulties and their causes. If you have anxiety, depression or burnout, see a psychologist first.'],
+    intro: (n, p) =>
+      `A coach uses questions to help you find your own solution, set a goal and take concrete steps in life, business or your career. ${
+        p
+          ? `On MentorMe.lv a coaching session most often costs ${p.range}, ${p.median} € on average.`
+          : 'Every coach shows their price in their profile, and you agree on it directly with them.'
+      }`,
+    faq: (p) => [
+      ['What does a coach do?', 'A coach uses questions to help you find your own solution, set a goal and take concrete steps. Anxiety, depression or burnout are for a psychologist, not a coach.'],
+      [
+        'How much does a coach cost in Latvia?',
+        p
+          ? `In MentorMe.lv profiles a coaching session most often costs ${p.range}, ${p.median} € on average. Business and executive coaching usually costs more than life coaching.`
+          : 'Each coach states their price in their profile. Business and executive coaching usually costs more than life coaching.',
+      ],
+      ['How does the first coaching session work?', 'The first session, usually 45 to 60 minutes, is an introduction: the coach asks about your situation and goal, and you agree on a rhythm, most often a session every two weeks for three to six months. Many coaches offer a short introductory call first.'],
+      ['How do I choose a coach?', 'First choose the type of coaching: life, business, executive or career. Then check qualifications such as an ICF certificate (ACC, PCC or MCC), and after the introductory call decide whether you can speak openly with this person.'],
+      ['Does coaching take place online?', 'Yes. Most coaches in Latvia work both in person and online, and an online session is just as effective. The profile shows how each coach works.'],
     ],
     posts: [
       ['koucings-latvija-veidi', 'Coaching in Latvia: 5 types and which one suits you'],
@@ -321,12 +369,23 @@ const ROLE_PAGES_RU: Partial<Record<Role, RolePage>> = {
       ['pardosana', 'Продажи'],
       ['marketings', 'Маркетинг'],
     ],
-    faq: [
-      ['Кто такой ментор?', 'Ментор является опытным человеком, который делится своими знаниями и опытом и помогает другому расти в той же сфере: в бизнесе, карьере, управлении или профессии.'],
-      ['Чем ментор отличается от коуча?', 'Ментор даёт советы и рассказывает, что сделал бы он. Коуч с помощью вопросов помогает вам самому найти решение. Если вам не хватает опыта, ищите ментора; если вы знаете, что делать, но это не происходит, ищите коуча.'],
-      ['Сколько стоит ментор в Латвии?', 'В профилях MentorMe.lv консультация бизнес-ментора стоит от 29 евро, чаще всего около 90-100 евро. Некоторые менторы предлагают первый разговор или всё сотрудничество бесплатно.'],
-      ['Как найти ментора в Риге?', 'На этой странице выберите место «Рига» или смотрите профили, в которых указана работа очно в Риге. Многие менторы работают и онлайн по всей Латвии.'],
-      ['Можно ли найти ментора бесплатно?', 'Да. Некоторые менторы делятся опытом бесплатно, и на главной странице их можно найти с фильтром бюджета «Бесплатно».'],
+    intro: (n, p) =>
+      `Ментор является опытным человеком, который делится своим опытом в бизнесе, карьере или жизни и помогает вам не повторять его ошибок. ${
+        p
+          ? `На MentorMe.lv консультация ментора чаще всего стоит ${p.range}, в среднем ${p.median} € за сессию.`
+          : 'Цена каждого ментора указана в профиле, а договариваетесь вы с ним напрямую.'
+      }`,
+    faq: (p) => [
+      ['Кто такой ментор?', 'Ментор является опытным человеком, который делится знаниями и опытом и помогает другому расти в той же сфере: бизнесе, карьере, управлении или профессии. В отличие от коуча, ментор даёт совет и рассказывает, что сделал бы он.'],
+      [
+        'Сколько стоит ментор в Латвии?',
+        p
+          ? `В профилях MentorMe.lv консультация ментора чаще всего стоит ${p.range}, в среднем ${p.median} € за сессию. Цену каждый ментор указывает в профиле, а MentorMe.lv не берёт комиссию.`
+          : 'Цену каждый ментор указывает в профиле, и вы договариваетесь с ним напрямую. MentorMe.lv не берёт комиссию.',
+      ],
+      ['Как проходит первая встреча с ментором?', 'На первой встрече, обычно 30-60 минут, вы рассказываете, где находитесь сейчас и чего хотите достичь, а ментор делится своим опытом. Вы договариваетесь, как часто встречаться, чаще всего раз в месяц, и что сделаете до следующей встречи.'],
+      ['Как выбрать ментора?', 'Выбирайте человека, который сам недавно сделал то, что хотите сделать вы, например предпринимателя из похожей отрасли или руководителя со своей командой. Перед сотрудничеством спросите о конкретных результатах.'],
+      ['Можно ли встречаться с ментором онлайн?', 'Да. В профиле видно, встречается ли ментор очно в Риге или другом городе Латвии, онлайн или в обоих форматах. Онлайн-разговор так же полезен и позволяет выбрать ментора из любого города.'],
     ],
     posts: [
       ['mentoru-programmas-latvija-bezmaksas-mentorings', 'Программы менторства в Латвии: бесплатные и платные'],
@@ -368,12 +427,23 @@ const ROLE_PAGES_RU: Partial<Record<Role, RolePage>> = {
       ['mental', 'Ментальное здоровье'],
       ['parmainas', 'Жизненные перемены'],
     ],
-    faq: [
-      ['Что делает коуч?', 'Коуч с помощью вопросов помогает вам самому найти решение, сформулировать цель и сделать конкретные шаги. Сотрудничество обычно длится три-шесть месяцев с сессией раз в две недели.'],
-      ['Сколько стоит коуч в Латвии?', 'В профилях MentorMe.lv коучинговая сессия стоит от 15 до 180 евро, чаще всего около 50 евро. Бизнес-коучинг и коучинг руководителей обычно дороже лайф-коучинга.'],
-      ['Как найти сертифицированного коуча?', 'В каждом профиле видна квалификация коуча, а список можно отфильтровать по сертификации. Сертификат ICF можно проверить и в публичном реестре ICF.'],
-      ['Проходит ли коучинг онлайн?', 'Да. Большинство коучей в Латвии работают и очно, и онлайн, и онлайн-сессия так же эффективна.'],
-      ['Чем коуч отличается от психолога?', 'Коуч работает с целями и будущим, психолог с эмоциональными трудностями и их причинами. Если есть тревога, депрессия или выгорание, сначала нужен психолог.'],
+    intro: (n, p) =>
+      `Коуч с помощью вопросов помогает вам самим найти решение, сформулировать цель и сделать конкретные шаги в жизни, бизнесе или карьере. ${
+        p
+          ? `На MentorMe.lv коучинговая сессия чаще всего стоит ${p.range}, в среднем ${p.median} €.`
+          : 'Цена каждого коуча указана в профиле, а договариваетесь вы с ним напрямую.'
+      }`,
+    faq: (p) => [
+      ['Чем занимается коуч?', 'Коуч с помощью вопросов помогает вам самим найти решение, сформулировать цель и сделать конкретные шаги. С тревогой, депрессией или выгоранием работает психолог, а не коуч.'],
+      [
+        'Сколько стоит коуч в Латвии?',
+        p
+          ? `В профилях MentorMe.lv коучинговая сессия чаще всего стоит ${p.range}, в среднем ${p.median} €. Бизнес-коучинг и коучинг руководителей обычно дороже лайф-коучинга.`
+          : 'Цену каждый коуч указывает в профиле. Бизнес-коучинг и коучинг руководителей обычно дороже лайф-коучинга.',
+      ],
+      ['Как проходит первая коучинговая сессия?', 'Первая сессия, обычно 45-60 минут, является знакомством: коуч расспрашивает о вашей ситуации и цели, и вы договариваетесь о ритме, чаще всего сессия раз в две недели в течение трёх-шести месяцев. Многие коучи сначала предлагают короткий ознакомительный разговор.'],
+      ['Как выбрать коуча?', 'Сначала выберите вид коучинга: лайф, бизнес, для руководителей или карьерный. Затем проверьте квалификацию, например сертификат ICF (ACC, PCC или MCC), и после ознакомительного разговора решите, можете ли вы говорить с этим человеком открыто.'],
+      ['Проходит ли коучинг онлайн?', 'Да. Большинство коучей в Латвии работают и очно, и онлайн, а онлайн-сессия так же эффективна. В профиле видно, как работает конкретный коуч.'],
     ],
     posts: [
       ['koucings-latvija-veidi', 'Коучинг в Латвии: 5 видов и какой подходит вам'],

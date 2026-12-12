@@ -71,3 +71,16 @@ export function euroRange(low: number | null, high: number | null): string {
   if (low === null || high === null) return '-'
   return low === high ? `${low} €` : `${low}-${high} €`
 }
+
+/**
+ * Cenu fakti tekstiem ("visbiežāk 30-76 €, vidēji 50 €"). null, ja
+ * profilu ar cenu ir par maz, lai skaitlis kaut ko nozīmētu: tad teksts
+ * cenu nesauc, nevis izdomā.
+ */
+export type PriceFacts = { range: string; median: number; priced: number } | null
+
+export function priceFacts(profiles: PricedProfile[]): PriceFacts {
+  const stats = priceStats(profiles)
+  if (stats.priced < MIN_SAMPLE || stats.median === null) return null
+  return { range: euroRange(stats.low, stats.high), median: stats.median, priced: stats.priced }
+}

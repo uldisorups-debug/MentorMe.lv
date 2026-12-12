@@ -12,6 +12,9 @@ import { SITE_URL } from '@/lib/supabase/config'
 import { TopicLinks } from '@/components/topic-links'
 import { UpcomingEventsStrip } from '@/components/upcoming-events'
 import { buildTopicIndex } from '@/lib/topic-index'
+import { FaqSection } from '@/components/faq-section'
+import { HOME_FAQ } from '@/content/home-faq'
+import { priceFacts } from '@/lib/price-stats'
 
 export async function generateMetadata({
   params,
@@ -82,6 +85,9 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
    * (mūsu pašu, ne piedāvājumi) sarakstā neiet.
    */
   const listed = coaches.filter((c) => !c.is_background).slice(0, 30)
+  // Ievads un jautājumi ar cenām no pašu profiliem (fona profili neskaitās)
+  const faq = HOME_FAQ[locale] ?? HOME_FAQ.lv
+  const prices = priceFacts(coaches)
   const homeUrl = `${SITE_URL}${localePath(locale, '/')}`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -112,6 +118,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <HeroSection
         coachCount={coaches.length}
         sphereCount={taxonomy.spheres.length}
+        intro={faq.intro(prices)}
       />
       {/* Pasākumi ar datumu: josla parādās tikai tad, ja kāds ir */}
       <UpcomingEventsStrip />
@@ -122,6 +129,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         katra tēma, kurā kāds ir, ir sasniedzama no sākumlapas.
       */}
       <TopicLinks index={buildTopicIndex(coaches, taxonomy)} />
+      <div className="px-6 py-16">
+        <FaqSection
+          title={faq.title}
+          items={faq.items(prices)}
+          className="mx-auto max-w-3xl"
+        />
+      </div>
       <ForCoaches />
     </>
   )
