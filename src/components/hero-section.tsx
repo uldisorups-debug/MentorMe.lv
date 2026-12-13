@@ -6,18 +6,15 @@ import { TypingHeadline } from '@/components/typing-headline'
 export function HeroSection({
   coachCount,
   sphereCount,
-  intro,
 }: {
   coachCount: number
   sphereCount: number
-  /** Divi teikumi: kas tas ir un cik maksā (content/home-faq.ts) */
-  intro?: string
 }) {
   const t = useTranslations('Hero')
   const rotating = t.raw('rotating') as string[]
 
   return (
-    <section className="relative overflow-hidden px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <section className="relative overflow-hidden px-6 pt-20 pb-8 sm:pt-28 sm:pb-12">
       <div className="mx-auto max-w-3xl text-center">
         <h1 className="font-display text-4xl leading-[1.1] font-medium text-balance sm:text-6xl">
           {/*
@@ -44,11 +41,6 @@ export function HeroSection({
         <p className="mx-auto mt-6 max-w-2xl text-lg text-mist text-balance sm:text-xl">
           {t('subline')}
         </p>
-        {intro && (
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-mist/90 sm:text-base">
-            {intro}
-          </p>
-        )}
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <LinkButton
