@@ -8,11 +8,14 @@ import { jsonLdHtml } from '@/lib/json-ld'
 export function FaqSection({
   title,
   items,
+  lead,
   id = 'jautajumi',
   className,
 }: {
   title: string
   items: [string, string][]
+  /** Īss ievads zem virsraksta (nav daļa no FAQ shēmas) */
+  lead?: string
   id?: string
   className?: string
 }) {
@@ -32,6 +35,7 @@ export function FaqSection({
       <h2 id={`${id}-virsraksts`} className="font-display text-3xl">
         {title}
       </h2>
+      {lead && <p className="mt-4 leading-relaxed text-mist">{lead}</p>}
       <dl className="mt-6 flex flex-col gap-5">
         {items.map(([q, a]) => (
           <div key={q}>

@@ -118,7 +118,6 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <HeroSection
         coachCount={coaches.length}
         sphereCount={taxonomy.spheres.length}
-        intro={faq.intro(prices)}
       />
       {/* Pasākumi ar datumu: josla parādās tikai tad, ja kāds ir */}
       <UpcomingEventsStrip />
@@ -132,6 +131,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <div className="px-6 py-16">
         <FaqSection
           title={faq.title}
+          lead={faq.intro(prices)}
           items={faq.items(prices)}
           className="mx-auto max-w-3xl"
         />
