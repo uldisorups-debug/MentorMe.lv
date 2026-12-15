@@ -439,6 +439,7 @@ export async function EventDetailPage({ slug, locale }: { slug: string; locale: 
       locale,
       today,
       countryLabel: countryName(event.country, 'lv'),
+      fallbackImage: `${SITE_URL}/lv/opengraph-image`,
     }),
     {
       '@context': 'https://schema.org',
