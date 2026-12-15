@@ -283,8 +283,19 @@ export function eventJsonLd(
     locale: string
     today: string
     countryLabel: string
+    /** Rezerves bilde, ja pasākumam un organizatoram bildes nav (vietnes OG). */
+    fallbackImage?: string
   }
 ): Record<string, unknown> {
+  /*
+   * Search Console "Events" atskaite (2026-12-15) prasa image un
+   * offers.validFrom. Pasākumam bez savas bildes ņemam organizatora
+   * foto, tad vietnes kopējo OG bildi — bez image Google pasākumu
+   * bagātinātajos rezultātos nerāda.
+   */
+  const image =
+    event.image_url ?? event.organizer?.avatar_url ?? options.fallbackImage ?? null
+  const validFrom = (event.published_at ?? event.updated_at)?.slice(0, 10)
   const online = event.attendance === 'online'
   const location = online
     ? { '@type': 'VirtualLocation', url: options.url }
@@ -319,6 +330,7 @@ export function eventJsonLd(
           : registrationOpen(event, options.today)
             ? 'https://schema.org/InStock'
             : 'https://schema.org/Discontinued',
+        ...(validFrom ? { validFrom } : {}),
         ...(event.register_by ? { validThrough: event.register_by } : {}),
       }
     : undefined
@@ -338,7 +350,7 @@ export function eventJsonLd(
       ? 'https://schema.org/OnlineEventAttendanceMode'
       : 'https://schema.org/OfflineEventAttendanceMode',
     location,
-    ...(event.image_url ? { image: [event.image_url] } : {}),
+    ...(image ? { image: [image] } : {}),
     ...(organizer ? { organizer, performer: organizer } : {}),
     ...(offers ? { offers } : {}),
     ...(event.capacity ? { maximumAttendeeCapacity: event.capacity } : {}),
