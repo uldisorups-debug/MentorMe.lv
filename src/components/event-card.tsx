@@ -38,6 +38,27 @@ const KIND_GRADIENTS: Record<ExperienceKind, string> = {
 }
 
 /**
+ * Bilde pasākumiem, kam organizators savu nav pievienojis: foto no
+ * MentorMe.lv reklāmas (public/paraugs/publice-pasakumu.webp).
+ */
+export const KIND_FALLBACK_IMAGES: Record<ExperienceKind, string> = {
+  masterclass: '/paraugs/pasakumi/meistarklase.webp',
+  course: '/paraugs/pasakumi/kurss.webp',
+  retreat: '/paraugs/pasakumi/retrits.webp',
+  experience: '/paraugs/pasakumi/meistarklase.webp',
+}
+
+/**
+ * Vairāki viena veida pasākumi bez bildes blakus nedrīkst izskatīties
+ * pēc kopijām: pusei bilde ir spoguļattēlā (pēc id, lai vienmēr tā pati).
+ */
+export function fallbackMirrored(id: string): boolean {
+  let sum = 0
+  for (let i = 0; i < id.length; i++) sum += id.charCodeAt(i)
+  return sum % 2 === 1
+}
+
+/**
  * Pasākuma kartīte. Bez klienta koda: tā pati kartīte sarakstā, sākumlapā,
  * profilā un tēmu lapās. Datums ir kalendāra lapiņā, jo pēc tā cilvēks
  * izvēlas vispirms.
@@ -88,7 +109,15 @@ export function EventCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <Icon aria-hidden="true" className="absolute right-5 bottom-4 size-14 text-cream/25" />
+          <div className={cn('absolute inset-0 overflow-hidden', fallbackMirrored(event.id) && '-scale-x-100')}>
+            <Image
+              src={KIND_FALLBACK_IMAGES[event.kind]}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 85vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
         )}
         <div className="absolute top-3 left-3 flex min-w-12 flex-col items-center rounded-xl bg-ink/85 px-2.5 py-1.5 leading-none backdrop-blur">
           <span className="font-display text-xl text-cream">{badge.day}</span>
