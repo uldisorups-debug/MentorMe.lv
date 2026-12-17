@@ -155,7 +155,9 @@ export default async function PrivacyPage({
         <Section title="Cik ilgi glabājam">
           <p>
             Kamēr tev ir konts. Kad kontu izdzēs, profils, kontakti, bildes,
-            raksti un saņemtās atsauksmes tiek izdzēstas neatgriezeniski.
+            raksti, pasākumi un saņemtās atsauksmes tiek izdzēstas neatgriezeniski.
+            Ja dzēšot pastāsti, kāpēc aizej, šo atbildi glabājam bez vārda,
+            e-pasta vai citas saites uz tevi.
           </p>
         </Section>
 
@@ -189,7 +191,8 @@ export default async function PrivacyPage({
           </p>
           <p>
             Profilu vari labot jebkurā brīdī redaktorā. Kontu un visus datus vari
-            izdzēst pats sadaļā &quot;Konts&quot;. Ja kaut kas nav skaidrs, raksti uz{' '}
+            izdzēst pats: profila redaktora apakšā ir saite &quot;Dzēst profilu&quot;.
+            Ja kaut kas nav skaidrs, raksti uz{' '}
             <a href="mailto:info@forgecore.lv" className="text-gold hover:underline">
               info@forgecore.lv
             </a>

@@ -184,7 +184,8 @@ export default async function DashboardProfilePage() {
         </div>
       )}
 
-      <div className="mt-10">
+      {/* Maza saite pašā apakšā: dzēšana ar iemesliem un ciparu apstiprinājumu */}
+      <div className="mt-16 border-t border-hairline pt-6 text-center">
         <DeleteAccount />
       </div>
     </div>
