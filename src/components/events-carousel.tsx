@@ -78,6 +78,8 @@ export function EventsCarousel({
   const playing = choice ?? !reduced
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  // Kamēr pirksts uz kartītes, nemainām: cilvēks lasa vai velk
+  const [held, setHeld] = useState(false)
   const [inView, setInView] = useState(false)
   const [pageVisible, setPageVisible] = useState(true)
 
@@ -90,7 +92,7 @@ export function EventsCarousel({
   const count = mode === 'base' ? n + 1 : n
   const perPage = PER_PAGE[mode]
   const canMove = count > perPage
-  const running = canMove && playing && !hovered && !focused && inView && pageVisible
+  const running = canMove && playing && !hovered && !focused && !held && inView && pageVisible
 
   const place = useCallback(
     (p: number, withAnimation: boolean) => {
@@ -189,8 +191,14 @@ export function EventsCarousel({
           onTouchStart={(e) => {
             const t = e.touches[0]
             touch.current = { x: t.clientX, y: t.clientY }
+            setHeld(true)
+          }}
+          onTouchCancel={() => {
+            touch.current = null
+            setHeld(false)
           }}
           onTouchEnd={(e) => {
+            setHeld(false)
             const start = touch.current
             touch.current = null
             if (!start) return
@@ -244,9 +252,13 @@ export function EventsCarousel({
         </div>
       </div>
 
-      {/* Zem kustīgās daļas, lai reklāmas kartīte ir tikpat augsta kā pasākumi */}
+      {/*
+        Zem kustīgās daļas, lai reklāmas kartīte ir tikpat augsta kā pasākumi.
+        Telefonā pogu nav: tur velk ar pirkstu, un, kamēr pirksts uz
+        kartītes, maiņa stāv.
+      */}
       {canMove && (
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex items-center gap-2 sm:col-start-2 lg:col-[2/5]">
             <div className="relative mr-2 h-0.5 flex-1 overflow-hidden rounded-full bg-hairline">
               {running && (
