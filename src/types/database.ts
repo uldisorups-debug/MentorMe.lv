@@ -480,6 +480,19 @@ export type Database = {
         Relationships: []
       }
 
+      account_deletion_feedback: {
+        Row: {
+          id: number
+          reasons: string[]
+          comment: string | null
+          had_public_profile: boolean
+          created_at: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+
       admin_actions: {
         Row: {
           id: string
@@ -631,7 +644,7 @@ export type Database = {
         Returns: undefined
       }
       delete_own_account: {
-        Args: Record<string, never>
+        Args: { p_reasons?: string[]; p_comment?: string }
         Returns: undefined
       }
       is_admin: {

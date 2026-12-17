@@ -79,7 +79,7 @@ export async function removeAllUserFiles(userId: string): Promise<void> {
   const supabase = createClient()
 
   for (const bucket of USER_BUCKETS) {
-    const { data, error } = await supabase.storage.from(bucket).list(userId)
+    const { data, error } = await supabase.storage.from(bucket).list(userId, { limit: 1000 })
 
     if (error) {
       console.error(`Neizdevās nolasīt ${bucket}/${userId}:`, error.message)
