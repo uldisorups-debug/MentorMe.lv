@@ -705,8 +705,6 @@
     "allEventsCount": "All events ({count})",
     "carouselPrev": "Previous events",
     "carouselNext": "Next events",
-    "carouselPause": "Pause rotating events",
-    "carouselPlay": "Resume rotating events",
     "upcomingTitle": "Upcoming events",
     "upcomingLead": "Masterclasses, courses and retreats with a specific date.",
     "addYoursTitle": "Running an event?",
