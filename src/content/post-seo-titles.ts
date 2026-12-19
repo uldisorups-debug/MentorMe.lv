@@ -24,6 +24,9 @@ export const POST_SEO_TITLES: Record<string, string> = {
   'Komunikācija attiecībās: kā runāt ar partneri, lai saprastu viens otru': 'Komunikācija attiecībās: kā runāt ar partneri',
   'Kā izvēlēties psihologu: 7 jautājumi pirms pirmās konsultācijas': 'Kā izvēlēties psihologu: 7 jautājumi',
   'Trauksme: kā tikt galā ar nemieru ikdienā un kad meklēt palīdzību': 'Trauksme: kā tikt galā ar nemieru ikdienā',
+  'Atgriešanās darbā pēc izdegšanas: 8 nedēļu plāns un kas palīdz': 'Atgriešanās darbā pēc izdegšanas: 8 nedēļu plāns',
+  'Uzņēmēja un vadītāja izdegšana: pazīmes un 6 soļi, kad viss ir uz tevis': 'Uzņēmēja un vadītāja izdegšana: ko darīt',
+  'Izdegšanas tests: 15 jautājumi, lai saprastu, cik tālu esi': 'Izdegšanas tests: 15 jautājumi pašpārbaudei',
 
   // en
   'Learning from experience: why you learn faster from a person than from a book': 'Learning from experience: why people teach faster',
