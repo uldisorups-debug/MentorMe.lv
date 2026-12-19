@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /**
@@ -9,9 +9,12 @@ import { cn } from '@/lib/utils'
  *
  * Baymard Institute: kartītēm ar virsrakstu un dažām birkām pietiek ar
  * 5 līdz 7 sekundēm, teksta pilnām līdz 10. Vienā maiņā ir trīs kartītes
- * (veids, nosaukums, datums, vieta, cena), tāpēc ņemam 8. WCAG 2.2.2:
- * kustībai jābūt apturamai, tāpēc ir pauzes poga, un tā apstājas arī
- * zem peles, ar tastatūras fokusu, ārpus ekrāna un neaktīvā cilnē.
+ * (veids, nosaukums, datums, vieta, cena), tāpēc ņemam 8.
+ *
+ * Maiņa iet visu laiku, arī zem peles: laika līnija un pauzes poga
+ * novērsa uzmanību (Ulda lēmums 2026-12-19). Apstājas tikai ārpus
+ * ekrāna, neaktīvā cilnē, kamēr pirksts uz kartītes, un tiem, kam
+ * ierīcē ieslēgts "mazāk kustību".
  */
 export const CAROUSEL_INTERVAL_MS = 8000
 const SLIDE_MS = 700
@@ -43,8 +46,9 @@ function subscribeToMedia(onChange: () => void) {
 
 const noSubscribe = () => () => {}
 
-const controlClass =
-  'inline-flex size-9 items-center justify-center rounded-full border border-hairline text-mist transition-colors hover:border-gold/50 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
+/** Bultas uz rindas malām, pa pusei ārpus kartītēm: parādās, kad pele virs rindas. */
+const arrowClass =
+  'absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-cream/15 bg-ink/75 text-cream opacity-0 shadow-lg backdrop-blur transition duration-300 group-hover/car:opacity-100 hover:border-gold/60 hover:text-gold focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-gold sm:flex'
 
 /**
  * Viena rinda ar pasākumiem, kas pa trim mainās pa apli. Reklāmas kartīte
@@ -58,7 +62,7 @@ export function EventsCarousel({
 }: {
   promo: ReactNode
   items: ReactNode[]
-  labels: { region: string; prev: string; next: string; pause: string; play: string }
+  labels: { region: string; prev: string; next: string }
 }) {
   // Serverī pieņemam datoru; izkārtojumu tik un tā nosaka CSS
   const mode = useSyncExternalStore(subscribeToMedia, currentMode, () => 'lg' as Mode)
@@ -73,11 +77,8 @@ export function EventsCarousel({
   const pos = slot.mode === mode ? slot.pos : 0
   const [animated, setAnimated] = useState(false)
   const [tick, setTick] = useState(0)
-  // null: lietotājs nav spiedis pauzi; ar "mazāk kustību" nemainās pats
-  const [choice, setChoice] = useState<boolean | null>(null)
-  const playing = choice ?? !reduced
-  const [hovered, setHovered] = useState(false)
-  const [focused, setFocused] = useState(false)
+  // Ar "mazāk kustību" pats nemainās, tikai ar bultām vai pirkstu
+  const playing = !reduced
   // Kamēr pirksts uz kartītes, nemainām: cilvēks lasa vai velk
   const [held, setHeld] = useState(false)
   const [inView, setInView] = useState(false)
@@ -92,7 +93,7 @@ export function EventsCarousel({
   const count = mode === 'base' ? n + 1 : n
   const perPage = PER_PAGE[mode]
   const canMove = count > perPage
-  const running = canMove && playing && !hovered && !focused && !held && inView && pageVisible
+  const running = canMove && playing && !held && inView && pageVisible
 
   const place = useCallback(
     (p: number, withAnimation: boolean) => {
@@ -173,21 +174,24 @@ export function EventsCarousel({
       aria-roledescription="carousel"
       aria-label={labels.region}
       className="mt-6"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
-      onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
-      onFocus={(e) => {
-        if (e.target instanceof HTMLElement && e.target.matches(':focus-visible')) setFocused(true)
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)
-      }}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Reklāmas kartīte uz vietas: planšetē un datorā */}
         <div className="hidden sm:grid">{promo}</div>
 
+        <div className="group/car relative min-w-0 lg:col-span-3">
+        {canMove && (
+          <>
+            <button type="button" className={cn(arrowClass, '-left-5')} onClick={() => go(-1)} aria-label={labels.prev}>
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </button>
+            <button type="button" className={cn(arrowClass, '-right-5')} onClick={() => go(1)} aria-label={labels.next}>
+              <ChevronRight className="size-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
         <div
-          className="min-w-0 overflow-hidden lg:col-span-3"
+          className="overflow-hidden"
           onTouchStart={(e) => {
             const t = e.touches[0]
             touch.current = { x: t.clientX, y: t.clientY }
@@ -250,47 +254,9 @@ export function EventsCarousel({
             )}
           </ul>
         </div>
+        </div>
       </div>
 
-      {/*
-        Zem kustīgās daļas, lai reklāmas kartīte ir tikpat augsta kā pasākumi.
-        Telefonā pogu nav: tur velk ar pirkstu, un, kamēr pirksts uz
-        kartītes, maiņa stāv.
-      */}
-      {canMove && (
-        <div className="mt-5 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex items-center gap-2 sm:col-start-2 lg:col-[2/5]">
-            <div className="relative mr-2 h-0.5 flex-1 overflow-hidden rounded-full bg-hairline">
-              {running && (
-                <span
-                  key={tick}
-                  aria-hidden="true"
-                  className="absolute inset-0 origin-left bg-gold/70"
-                  style={{ animation: `carousel-progress ${CAROUSEL_INTERVAL_MS}ms linear forwards` }}
-                />
-              )}
-            </div>
-            <button type="button" className={controlClass} onClick={() => go(-1)} aria-label={labels.prev}>
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={controlClass}
-              onClick={() => setChoice(!playing)}
-              aria-label={playing ? labels.pause : labels.play}
-            >
-              {playing ? (
-                <Pause className="size-3.5" aria-hidden="true" />
-              ) : (
-                <Play className="size-3.5" aria-hidden="true" />
-              )}
-            </button>
-            <button type="button" className={controlClass} onClick={() => go(1)} aria-label={labels.next}>
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

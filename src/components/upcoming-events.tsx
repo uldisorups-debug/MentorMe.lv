@@ -75,8 +75,6 @@ export async function UpcomingEventsStrip() {
             region: t('upcomingTitle'),
             prev: t('carouselPrev'),
             next: t('carouselNext'),
-            pause: t('carouselPause'),
-            play: t('carouselPlay'),
           }}
         />
       </div>
