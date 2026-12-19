@@ -5,7 +5,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   BadgeCheck,
   CalendarCheck,
-  Compass,
   Eye,
   Languages,
   MapPin,
@@ -27,7 +26,7 @@ import { StarRating } from '@/components/star-rating'
 import { Badge } from '@/components/ui/badge'
 import { assembleProfileDetails, qualificationKey } from '@/lib/coaches'
 import { loadCoachPage } from '@/lib/coach-profile'
-import { loadGroupNames, loadRegionName, loadSphereNames } from '@/lib/taxonomy'
+import { loadGroupNames, loadRegionName } from '@/lib/taxonomy'
 import { firstFitting, fitDescription, ogLocale, titleWithBrand } from '@/lib/seo-title'
 import { bioLinks, cleanText, linkifyBio } from '@/lib/linkify'
 import { SITE_URL } from '@/lib/supabase/config'
@@ -79,7 +78,6 @@ export async function generateMetadata({
 
   const { coach } = page
   const tagline = coach.tagline ?? t('metaFallbackTagline')
-  const qualKeyForMeta = qualificationKey(coach.qualification)
 
   // Google nogriež virsrakstu ap 60 rakstzīmēm, un layout pieliek
   // vēl " | MentorMe.lv". Ja tagline ir gara, ņemam tēmu un pilsētu,
@@ -93,7 +91,6 @@ export async function generateMetadata({
       tagline,
       nicheLabel && coach.city ? `${nicheLabel}, ${coach.city}` : null,
       nicheLabel,
-      qualKeyForMeta ? t(qualKeyForMeta) : null,
       t('metaFallbackTagline'),
     ],
     46
@@ -180,9 +177,8 @@ export default async function CoachProfilePage({
 
   if (!page) notFound()
 
-  const [regionName, spheres, allCards, taxonomy, coachEvents] = await Promise.all([
+  const [regionName, allCards, taxonomy, coachEvents] = await Promise.all([
     loadRegionName(page.coach.region_slug, locale),
-    loadSphereNames(page.coach.niches, locale),
     loadPublishedCards(),
     loadTaxonomy(locale),
     listCoachEvents(page.coach.id),
@@ -219,7 +215,6 @@ export default async function CoachProfilePage({
       ...(coach.is_verified && coach.bio ? bioLinks(coach.bio) : []),
     ]),
   ]
-  const mainSphere = spheres.find((s) => !NO_TOPIC_PAGE.has(s.value))
 
   const qualKey = qualificationKey(coach.qualification)
   const price = priceAmount(coach.price_from, coach.price_to)
@@ -242,7 +237,6 @@ export default async function CoachProfilePage({
   const knowsAbout = [
     ...new Set([
       ...coach.niches.map((niche) => categoryNames[niche]).filter(Boolean),
-      ...spheres.map((sphere) => sphere.label),
     ]),
   ]
   const jsonLd = {
@@ -299,14 +293,6 @@ export default async function CoachProfilePage({
    */
   const crumbs = [
     { name: tTopics('home'), item: `${SITE_URL}${localePath(locale, '/')}` },
-    ...(mainSphere
-      ? [
-          {
-            name: mainSphere.label,
-            item: `${SITE_URL}${localePath(locale, topicPath('nozare', mainSphere.value))}`,
-          },
-        ]
-      : []),
     { name: coach.full_name, item: profileUrl },
   ]
   const breadcrumbLd = {
@@ -357,7 +343,9 @@ export default async function CoachProfilePage({
                   <BadgeCheck
                     className="size-6 text-gold"
                     aria-label={tCoaches('verified')}
-                  />
+                  >
+                    <title>{tCoaches('verified')}</title>
+                  </BadgeCheck>
                 )}
               </h1>
 
@@ -518,16 +506,8 @@ export default async function CoachProfilePage({
                         {coach.cert_note}
                       </span>
                     )}
-                    <span
-                      className={
-                        coach.is_verified
-                          ? 'mt-0.5 block text-xs text-gold'
-                          : 'mt-0.5 block text-xs text-mist'
-                      }
-                    >
-                      {coach.is_verified
-                        ? t('certVerified')
-                        : t('certUnverified')}
+                    <span className="mt-0.5 block text-xs text-mist">
+                      {t('certUnverified')}
                     </span>
                   </dd>
                 </div>
@@ -544,35 +524,11 @@ export default async function CoachProfilePage({
               )}
 
               {/*
-                No šejienes uz leju — tieši tas, pēc kā cilvēku atlasa
-                filtrā, un tajos pašos vārdos. Ja profilā to nav, meklētājs
-                neredz, kāpēc viņš šo cilvēku atrada.
+                No šejienes uz leju: tieši tas, pēc kā cilvēku atlasa
+                filtrā, un tajos pašos vārdos. Nozari profilā vairs nerādām
+                (2026-12-19): to cilvēks pats neizvēlas, un "Psiholoģija"
+                pie nepsihologa maldināja.
               */}
-              {spheres.length > 0 && (
-                <div>
-                  <dt className="flex items-center gap-1.5 text-xs text-mist">
-                    <Compass className="size-3.5" />
-                    {t('sphere')}
-                  </dt>
-                  <dd className="mt-1">
-                    {spheres.map((s, i) => (
-                      <span key={s.value}>
-                        {i > 0 && ', '}
-                        {NO_TOPIC_PAGE.has(s.value) ? (
-                          s.icon ? `${s.icon} ${s.label}` : s.label
-                        ) : (
-                          <Link prefetch={false}
-                            href={topicPath('nozare', s.value)}
-                            className="underline decoration-hairline underline-offset-4 hover:text-gold"
-                          >
-                            {s.icon ? `${s.icon} ${s.label}` : s.label}
-                          </Link>
-                        )}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
 
               <div>
                 <dt className="flex items-center gap-1.5 text-xs text-mist">

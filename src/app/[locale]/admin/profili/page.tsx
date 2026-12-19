@@ -26,10 +26,11 @@ export default async function AdminProfilesPage() {
     <div className="flex flex-col gap-8">
       {waiting.length > 0 && (
         <section>
-          <h2 className="font-display text-xl">Gaida sertifikāta pārbaudi</h2>
+          <h2 className="font-display text-xl">Gaida pārbaudi</h2>
           <p className="mt-1 text-sm text-mist">
-            Failu vairs neaugšupielādē — cilvēks apraksta, kas viņam ir.
-            Pārbaudi sarakstoties, tad uzliec zīmi.
+            Zīme &bdquo;Verificēts&ldquo; nozīmē tikai to, ka persona ir īsta:
+            apstiprināts e-pasts, sociālo tīklu saites ved uz to pašu cilvēku.
+            Sertifikātus un kvalifikāciju mēs neapliecinām.
           </p>
           <ul className="mt-4 flex flex-col gap-2">
             {waiting.map((c) => (
