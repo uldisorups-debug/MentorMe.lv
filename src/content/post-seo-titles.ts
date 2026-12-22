@@ -27,6 +27,7 @@ export const POST_SEO_TITLES: Record<string, string> = {
   'Atgriešanās darbā pēc izdegšanas: 8 nedēļu plāns un kas palīdz': 'Atgriešanās darbā pēc izdegšanas: 8 nedēļu plāns',
   'Uzņēmēja un vadītāja izdegšana: pazīmes un 6 soļi, kad viss ir uz tevis': 'Uzņēmēja un vadītāja izdegšana: ko darīt',
   'Izdegšanas tests: 15 jautājumi, lai saprastu, cik tālu esi': 'Izdegšanas tests: 15 jautājumi pašpārbaudei',
+  'Pašnodarbinātais 2027. gadā: nodokļi, reģistrācija un režīma izvēle': 'Pašnodarbinātais 2027: nodokļi un reģistrācija',
 
   // en
   'Learning from experience: why you learn faster from a person than from a book': 'Learning from experience: why people teach faster',
