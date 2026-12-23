@@ -10,8 +10,6 @@ import { SITE_URL } from '@/lib/supabase/config'
 import { listPublicEvents } from '@/lib/events'
 import { EVENT_KINDS, KIND_SEGMENTS, keepIndexed, todayInRiga, upcomingEvents } from '@/lib/event-utils'
 
-export const revalidate = 3600
-
 /** Latviešu paliek uz saknes, pārējām valodām prefikss. */
 function url(locale: string, path: string): string {
   const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
@@ -80,7 +78,8 @@ function localized(
   }))
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+/** Visas sitemap adreses. XML no tām taisa src/app/sitemap.xml/route.ts. */
+export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const [coaches, posts, topics, events] = await Promise.all([
     listCoachSlugs(),
     listPostSlugs(),
@@ -195,4 +194,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       )
     ),
   ]
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+/** Tas pats XML, ko Next.js uztaisītu no app/sitemap.ts. */
+export function sitemapXml(entries: MetadataRoute.Sitemap): string {
+  const urls = entries.map((item) => {
+    const lines = [`<loc>${escapeXml(item.url)}</loc>`]
+    for (const [language, href] of Object.entries(item.alternates?.languages ?? {})) {
+      lines.push(
+        `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(String(href))}" />`
+      )
+    }
+    if (item.lastModified) {
+      lines.push(`<lastmod>${new Date(item.lastModified).toISOString()}</lastmod>`)
+    }
+    if (item.changeFrequency) lines.push(`<changefreq>${item.changeFrequency}</changefreq>`)
+    if (typeof item.priority === 'number') lines.push(`<priority>${item.priority}</priority>`)
+    return `<url>\n${lines.join('\n')}\n</url>\n`
+  })
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    urls.join('') +
+    '</urlset>\n'
+  )
 }

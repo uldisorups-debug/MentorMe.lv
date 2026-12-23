@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import sitemap from '@/app/sitemap'
+import { sitemapEntries } from '@/lib/sitemap'
 import { createClient } from '@/lib/supabase/server'
 import { submitToIndexNow } from '@/lib/indexnow'
 
@@ -29,7 +29,7 @@ export async function POST() {
     .maybeSingle()
   if (!profile?.is_admin) return NextResponse.json({ ok: false }, { status: 403 })
 
-  const entries = await sitemap()
+  const entries = await sitemapEntries()
   const result = await submitToIndexNow(entries.map((entry) => entry.url))
 
   const accepted = result.status === 200 || result.status === 202
