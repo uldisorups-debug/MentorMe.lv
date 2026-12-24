@@ -1,20 +1,35 @@
 import { sitemapEntries, sitemapXml } from '@/lib/sitemap'
 
-export const revalidate = 3600
-
 /**
- * sitemap.xml kā parasts maršruts, nevis Next.js app/sitemap.ts.
+ * Apzināti dinamisks, nevis ISR (`revalidate`).
  *
- * app/sitemap.ts atbildei Next.js pats pieliek Cache-Control
- * "max-age=0, must-revalidate" bez s-maxage, un tad `revalidate` vērtība
- * atbildē vairs neparādās. Vietnē sitemap 24.12.2026. joprojām bija tāds
- * kā 19.12. izvietošanā, bez jaunajiem rakstiem, kamēr llms.txt ar to
- * pašu `revalidate` atjaunojās.
- *
- * Tāpēc te Cache-Control apzināti nav: to no `revalidate` ieliek Next.js.
+ * Ja /sitemap.xml ir uzģenerēts būvēšanas laikā, Next.js 16 to Vercel
+ * nodod kā statisku failu, un tas nemainās līdz nākamajai izvietošanai,
+ * lai kāds būtu `revalidate`. Tā 19.–24.12.2026. sitemap trūka visu
+ * jauno rakstu. Stundas kešu dod Vercel CDN pēc s-maxage, tāpēc
+ * datubāze joprojām netiek aiztikta katrā pieprasījumā.
  */
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
-  return new Response(sitemapXml(await sitemapEntries()), {
-    headers: { 'Content-Type': 'application/xml' },
+  const entries = await sitemapEntries()
+
+  /*
+   * Datu slānis kļūdas gadījumā atdod tukšu sarakstu. Sitemap bez
+   * rakstiem Google pateiktu, ka to vairs nav, tāpēc labāk kļūda:
+   * tad Google patur iepriekšējo versiju un atnāk vēlreiz.
+   */
+  if (!entries.some((entry) => entry.url.includes('/blog/'))) {
+    return new Response('Sitemap īslaicīgi nav pieejams', {
+      status: 503,
+      headers: { 'Retry-After': '600', 'Cache-Control': 'no-store' },
+    })
+  }
+
+  return new Response(sitemapXml(entries), {
+    headers: {
+      'Content-Type': 'application/xml',
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+    },
   })
 }
