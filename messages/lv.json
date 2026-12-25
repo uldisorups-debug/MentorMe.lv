@@ -790,5 +790,10 @@
     "profileTitle": "Tuvākie pasākumi",
     "topicTitle": "Pasākumi šajā tēmā",
     "notFound": "Šāda pasākuma nav"
+  },
+  "Christmas": {
+    "title": "Priecīgus Ziemassvētkus!",
+    "wish": "Lai svētkos pietiek laika tiem, kas tev ir svarīgi. Un lai jaunajā gadā izdodas iemācīties to, ko jau sen gribi.",
+    "lights": "{count, plural, one {Šajā eglītē deg # gaismiņa: pa vienai par katru cilvēku, kurš MentorMe.lv dalās ar savām zināšanām.} other {Šajā eglītē deg # gaismiņas: pa vienai par katru cilvēku, kurš MentorMe.lv dalās ar savām zināšanām.}}"
   }
 }
