@@ -25,7 +25,7 @@ export async function generateMetadata({
  * Es neesmu jurists. Pirms lielākas plūsmas šo būtu vērts iedot
  * cilvēkam, kas ir.
  */
-const UPDATED = '2026. gada 19. decembris'
+const UPDATED = '2026. gada 25. decembris'
 
 export default async function TermsPage({
   params,
@@ -67,6 +67,14 @@ export default async function TermsPage({
         <p>
           Ja kādreiz kaut kas kļūs maksas, to pateiksim iepriekš un skaidri. Kas
           jau ir bijis bezmaksas, par tādu arī paliks.
+        </p>
+        <p>
+          Kas pats vēlas, var{' '}
+          <Link href="/atbalstit" className="text-gold hover:underline">
+            brīvprātīgi atbalstīt
+          </Link>{' '}
+          vietnes attīstību. Par to neko nedodam pretī: tas neietekmē ne profila
+          vietu sarakstā, ne to, kā izskatām ziņojumus.
         </p>
       </LegalSection>
 

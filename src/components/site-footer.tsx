@@ -21,6 +21,7 @@ export function SiteFooter() {
     { href: '/privatums', label: t('privacy') },
     { href: '/lietosanas-noteikumi', label: t('terms') },
     { href: '/sikdatnes', label: t('cookies') },
+    { href: '/atbalstit', label: t('support') },
   ]
 
   return (
