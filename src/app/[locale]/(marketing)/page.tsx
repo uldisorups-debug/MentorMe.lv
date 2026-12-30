@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { CoachDirectory } from '@/components/coach-directory'
 import { ForCoaches } from '@/components/for-coaches'
-import { ChristmasGreeting } from '@/components/christmas/christmas-greeting'
 import { HeroSection } from '@/components/hero-section'
+import { NewYearGreeting } from '@/components/new-year/new-year-greeting'
 import type { SearchableCoach } from '@/lib/coaches'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { loadTaxonomy } from '@/lib/taxonomy'
@@ -116,8 +116,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
       />
-      {/* Līdz 6. janvārim, tad pazūd pats */}
-      <ChristmasGreeting coachCount={coaches.length} />
+      {/* Līdz 10. janvārim, tad pazūd pats */}
+      <NewYearGreeting coachCount={coaches.length} />
       <HeroSection
         coachCount={coaches.length}
         sphereCount={taxonomy.spheres.length}

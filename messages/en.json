@@ -791,9 +791,9 @@
     "topicTitle": "Events on this topic",
     "notFound": "No such event"
   },
-  "Christmas": {
-    "title": "Merry Christmas!",
-    "wish": "May the holidays leave time for the people who matter to you. And may the new year be when you learn the thing you have long wanted to.",
-    "lights": "{count, plural, one {There is # light on this tree: one for every person who shares their knowledge on MentorMe.lv.} other {There are # lights on this tree: one for every person who shares their knowledge on MentorMe.lv.}}"
+  "NewYear": {
+    "title": "Happy New Year!",
+    "wish": "May 2027 bring you a quiet winter, good people close by and at least one new skill to be glad about.",
+    "stars": "{count, plural, one {The year in the sky is made of # star: one for every person who shares their knowledge on MentorMe.lv.} other {The year in the sky is made of # stars: one for every person who shares their knowledge on MentorMe.lv.}}"
   }
 }
